@@ -1,0 +1,37 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.15. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.15.2"
+product: "rime"
+name: "Rime 2026.12.15.2"
+title: "A phone-relay test no longer fails at random"
+date: "2026-12-14T18:37:34Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "Test-only: no user-visible change."
+predecessor: "2026.12.15"
+provenance:
+  osRevision: "8d5897ad6e26fd4cc4fa2ab9e5e37bec1af0c435"
+  shellRevision: "32013eff206d5b38ead2ca12b8a3aad9d9d3f703"
+  imageDigest: null
+  nixManifest: "sha256:ea8a6940ad4bfd744e2db890bf1c4482d9fa002f4939f22eed82777bb19e64f4"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "a-phone-relay-test-no-longer-fails-at-random"
+changes:
+  - id: "a-phone-relay-test-no-longer-fails-at-random"
+    area: "agents"
+    kind: "fixed"
+    title: "A phone-relay test no longer fails at random"
+    summary: "Test-only: no user-visible change."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/221"
+    breaking: false
+knownIssues: []
+rollback: null
