@@ -1,0 +1,66 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.11.26. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.14"
+product: "rime"
+name: "Rime 2026.12.14"
+title: "Idle dim, idle lock and a batch of fixes from real logs"
+date: "2026-12-14T05:08:56Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+  - "nixos"
+maintenance: false
+summary: "3 changes, to the system and Rime Shell."
+predecessor: "2026.11.26"
+provenance:
+  osRevision: "921eb91eb3025100d03d4b2bf6521b8e757ac656"
+  shellRevision: "bfb39cf8dbc84af106867fc8cc1baf4c555c034d"
+  imageDigest: "sha256:1ae78a644da0021315de8b827dce42e14ed4aed72c343874756cf33e97d24db9"
+  nixManifest: "sha256:134c30566cd4f97c6db31aeae8f4a23b95ab9f64f08095cc6c0517b5ddbc19f2"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/49208391557"
+  iso: null
+  reissues: []
+highlights:
+  - "idle-dim-idle-lock-and-a-batch-of-fixes-from-rea"
+  - "the-screen-comes-back-to-your-brightness-after-a"
+  - "the-dashboard-calendar-shows-today-s-date-and-th"
+changes:
+  - id: "idle-dim-idle-lock-and-a-batch-of-fixes-from-rea"
+    area: "system"
+    kind: "fixed"
+    title: "Idle dim, idle lock and a batch of fixes from real logs"
+    summary: "After an idle dim the screen comes back to your brightness, input wakes a display the idle timer switched off, and a leftover lock configuration that could no longer lock the screen is replaced (a copy is kept)."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/214"
+    breaking: false
+  - id: "the-screen-comes-back-to-your-brightness-after-a"
+    area: "shell"
+    kind: "fixed"
+    title: "The screen comes back to your brightness after an idle dim"
+    summary: "After the screen dims for inactivity, it now always returns to your brightness when you come back, even if an app briefly blocked the screensaver while you were away. The brightness indicator no longer pops up when the screen dims."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/74"
+    breaking: false
+  - id: "the-dashboard-calendar-shows-today-s-date-and-th"
+    area: "shell"
+    kind: "fixed"
+    title: "The dashboard calendar shows today's date, and the Shell does less in the background"
+    summary: "The Dashboard calendar now moves to the new day at midnight and when you reopen it on a later day. The Shell also no longer starts background processes every few seconds for an uptime nobody is looking at or for an agent runtime that is not running."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/75"
+    breaking: false
+knownIssues: []
+rollback: null
