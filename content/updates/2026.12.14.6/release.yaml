@@ -1,0 +1,37 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.14.5. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.14.6"
+product: "rime"
+name: "Rime 2026.12.14.6"
+title: "Opt-in: render the desktop on the GPU that drives the external monitor"
+date: "2026-12-14T13:11:05Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "Laptops whose external monitor is wired to the discrete GPU can opt in to rendering on that GPU, which removes a copy of every frame for that monitor. Nothing changes unless you turn it on."
+predecessor: "2026.12.14.5"
+provenance:
+  osRevision: "e618e02d69906a28cb8f773b2657a0b188cfd490"
+  shellRevision: "bfb39cf8dbc84af106867fc8cc1baf4c555c034d"
+  imageDigest: null
+  nixManifest: "sha256:10505f8b7e39e3dcbf6beebc7e929c9914e37ed704bc95983b52daf3bd862aa3"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "opt-in-render-the-desktop-on-the-gpu-that-drives"
+changes:
+  - id: "opt-in-render-the-desktop-on-the-gpu-that-drives"
+    area: "system"
+    kind: "improved"
+    title: "Opt-in: render the desktop on the GPU that drives the external monitor"
+    summary: "Laptops whose external monitor is wired to the discrete GPU can opt in to rendering on that GPU, which removes a copy of every frame for that monitor. Nothing changes unless you turn it on."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/217"
+    breaking: false
+knownIssues: []
+rollback: null
