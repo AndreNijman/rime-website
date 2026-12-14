@@ -1,0 +1,63 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.15.3. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.15.4"
+product: "rime"
+name: "Rime 2026.12.15.4"
+title: "The fast-login test waits for the login screen before typing"
+date: "2026-12-14T22:35:01Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "4 changes, to the system and Rime Shell."
+predecessor: "2026.12.15.3"
+provenance:
+  osRevision: "8e6d02b011063a70ce0c04fa5c075954e2cb4516"
+  shellRevision: "56521846c646b1083999f9744642696c321acfca"
+  imageDigest: null
+  nixManifest: "sha256:70d10ba1b83968ebf6cb87493319b4998a6171fbdc855b81395bcecfa7098a4f"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "the-fast-login-test-waits-for-the-login-screen-b"
+  - "the-login-and-lock-screens-no-longer-have-a-pale"
+  - "faster-unlock-and-no-pale-frame-around-the-lock"
+changes:
+  - id: "the-fast-login-test-waits-for-the-login-screen-b"
+    area: "system"
+    kind: "fixed"
+    title: "The fast-login test waits for the login screen before typing"
+    summary: "Test-only: no user-facing change."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/222"
+    breaking: false
+  - id: "the-login-and-lock-screens-no-longer-have-a-pale"
+    area: "system"
+    kind: "fixed"
+    title: "The login and lock screens no longer have a pale frame around the edge"
+    summary: "The login screen no longer shows a light border round the edge of the screen."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/223"
+    breaking: false
+  - id: "faster-unlock-and-no-pale-frame-around-the-lock"
+    area: "system"
+    kind: "improved"
+    title: "Faster unlock, and no pale frame around the lock screen"
+    summary: "Unlocking hands the keyboard back as soon as the password is accepted, and the lock screen no longer shows a pale frame around its edge."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/228"
+    breaking: false
+  - id: "the-lock-screen-no-longer-has-a-pale-frame-aroun"
+    area: "shell"
+    kind: "fixed"
+    title: "The lock screen no longer has a pale frame around its edge"
+    summary: "The lock screen no longer shows a light border round the edge of the screen."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/78"
+    breaking: false
+knownIssues: []
+rollback: null
