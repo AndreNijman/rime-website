@@ -1,0 +1,37 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.15.6. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.15.7"
+product: "rime"
+name: "Rime 2026.12.15.7"
+title: "The first terminal after starting up no longer prints rg errors above the greeting"
+date: "2026-12-15T05:01:01Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "Opening the first terminal after starting the computer no longer prints three rg errors above the greeting."
+predecessor: "2026.12.15.6"
+provenance:
+  osRevision: "995f503b0edd0de72b72e92d93ebf8b8cc03083d"
+  shellRevision: "56521846c646b1083999f9744642696c321acfca"
+  imageDigest: null
+  nixManifest: "sha256:841bc7891ff2ab6f67b1c54c523785a7c5305c355afb1c50cde5d315d4cf17d7"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "the-first-terminal-after-starting-up-no-longer-p"
+changes:
+  - id: "the-first-terminal-after-starting-up-no-longer-p"
+    area: "system"
+    kind: "fixed"
+    title: "The first terminal after starting up no longer prints rg errors above the greeting"
+    summary: "Opening the first terminal after starting the computer no longer prints three rg errors above the greeting."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/229"
+    breaking: false
+knownIssues: []
+rollback: null
