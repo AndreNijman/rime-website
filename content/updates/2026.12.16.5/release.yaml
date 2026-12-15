@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.16.4. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.16.5"
+product: "rime"
+name: "Rime 2026.12.16.5"
+title: "Add a notepad that keeps your notes, pictures and files (SUPER+SHIFT+N)"
+date: "2026-12-15T22:19:11Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "2 changes, to the system and Rime Shell."
+predecessor: "2026.12.16.4"
+provenance:
+  osRevision: "26e09b85ef78fc10c4c0ceaffc0a95e5e472746c"
+  shellRevision: "fe1cb253b140f5b962fbcf44c376f2fdcd1c783a"
+  imageDigest: null
+  nixManifest: "sha256:e7cd593b225e85384d4dc1e0f4611a8ba9dbd663041442fd36cae4f1cb67ef84"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "kde-plasma-stops-indexing-files-and-starting-ako"
+  - "add-a-notepad-that-keeps-your-notes-pictures-and"
+changes:
+  - id: "kde-plasma-stops-indexing-files-and-starting-ako"
+    area: "system"
+    kind: "fixed"
+    title: "KDE Plasma stops indexing files and starting Akonadi at login; clearer rime remove and --check messages"
+    summary: "KDE Plasma no longer indexes your files or starts its mail and calendar database at every login: Merkuro (KDE's calendar, contacts and mail apps) is no longer installed with Plasma while KMail and Kontact stay, and if you use KDE and never set File Search yourself, indexing is now off (turn it on in System Settings →…"
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/240"
+    breaking: false
+  - id: "add-a-notepad-that-keeps-your-notes-pictures-and"
+    area: "shell"
+    kind: "new"
+    title: "Add a notepad that keeps your notes, pictures and files (SUPER+SHIFT+N)"
+    summary: "Rime Shell has a notepad: press SUPER+SHIFT+N or tap Notepad on the Dashboard. It keeps your note, pasted pictures and linked files across restarts, and saves a note with pictures as a single page you can open again."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/82"
+    breaking: false
+knownIssues: []
+rollback: null
