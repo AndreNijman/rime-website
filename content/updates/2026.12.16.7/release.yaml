@@ -1,0 +1,37 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.16.6. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.16.7"
+product: "rime"
+name: "Rime 2026.12.16.7"
+title: "Faster shell CI: run the surface lifecycle mutants in parallel"
+date: "2026-12-16T16:12:01Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "No user-visible change."
+predecessor: "2026.12.16.6"
+provenance:
+  osRevision: "a741a56596528e45de20f3be9248bd713f4d2158"
+  shellRevision: "92f2a3a11d34a9b2866128c3c1dafde08bcc4945"
+  imageDigest: null
+  nixManifest: "sha256:0049e9b3fc03efd628b90183c9ee19ce0f225ddd6b2b40d839494d37d3ee841b"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "faster-shell-ci-run-the-surface-lifecycle-mutant"
+changes:
+  - id: "faster-shell-ci-run-the-surface-lifecycle-mutant"
+    area: "shell"
+    kind: "improved"
+    title: "Faster shell CI: run the surface lifecycle mutants in parallel"
+    summary: "No user-visible change."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/85"
+    breaking: false
+knownIssues: []
+rollback: null
