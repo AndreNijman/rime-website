@@ -1,0 +1,37 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.19.10. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.19.11"
+product: "rime"
+name: "Rime 2026.12.19.11"
+title: "COSMIC in Rime Blue, dark Qt apps after an old qt6ct setting, and a check for existing Plasma users"
+date: "2026-12-19T14:14:49Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "- COSMIC uses Rime Blue as its accent, and Rime Blue Deep in light mode. - Plasma users who had picked Breeze Light, the old default, get Rime's dark look once after this update. Picking Breeze Light again sticks. Users who never picked a scheme get Rime's look, and other picked schemes are kept."
+predecessor: "2026.12.19.10"
+provenance:
+  osRevision: "4061c94c35084ab5a4c66a1df0fe262ba0c4cf09"
+  shellRevision: "c84263367ce80ba9b8a613c5fafcdf23ebdebf3a"
+  imageDigest: null
+  nixManifest: "sha256:0509a4c62525fa1c4bb7ee7aff8e433879e15cdee9e9fb17cc019d95267f936b"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "cosmic-in-rime-blue-dark-qt-apps-after-an-old-qt"
+changes:
+  - id: "cosmic-in-rime-blue-dark-qt-apps-after-an-old-qt"
+    area: "system"
+    kind: "new"
+    title: "COSMIC in Rime Blue, dark Qt apps after an old qt6ct setting, and a check for existing Plasma users"
+    summary: "- COSMIC uses Rime Blue as its accent, and Rime Blue Deep in light mode. - Plasma users who had picked Breeze Light, the old default, get Rime's dark look once after this update. Picking Breeze Light again sticks. Users who never picked a scheme get Rime's look, and other picked schemes are kept."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/256"
+    breaking: false
+knownIssues: []
+rollback: null
