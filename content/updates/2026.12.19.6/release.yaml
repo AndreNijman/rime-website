@@ -1,0 +1,55 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.19.5. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.19.6"
+product: "rime"
+name: "Rime 2026.12.19.6"
+title: "Bind the shell's shortcut sheet, quick panel, Agents and Phone"
+date: "2026-12-19T00:43:12Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "2 changes, to the system and agents."
+predecessor: "2026.12.19.5"
+provenance:
+  osRevision: "2c026940c819a0a2dcd4ffec36c71d6d7613ce6d"
+  shellRevision: "eb3f14282f0ae26f5e6923b928515963af528693"
+  imageDigest: "sha256:7138b103e082d71627c34c17d742c4a2e37a7b68b8cc50626ff7d7eebafdf9c9"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/50411588695"
+  iso: null
+  reissues: []
+highlights:
+  - "keep-already-published-blobs-when-pushing-base-a"
+  - "bind-the-shell-s-shortcut-sheet-quick-panel-agen"
+changes:
+  - id: "keep-already-published-blobs-when-pushing-base-a"
+    area: "system"
+    kind: "fixed"
+    title: "Keep already-published blobs when pushing base and the image"
+    summary: "Image builds on main no longer fail, or force a re-download, when recompressing a layer that has not changed produces different bytes: a layer the fleet already has always goes up under the blob it already has. Nothing changes on an installed machine."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/250"
+    breaking: false
+  - id: "bind-the-shell-s-shortcut-sheet-quick-panel-agen"
+    area: "agents"
+    kind: "new"
+    title: "Bind the shell's shortcut sheet, quick panel, Agents and Phone"
+    summary: "On labwc, SUPER+/ now opens the shell's keyboard shortcut sheet and SUPER+ALT+A opens the volume and brightness panel. Agents and Phone, which have no default shortcut, can be bound in Settings → Keybinds and now work on labwc too."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/249"
+    breaking: false
+knownIssues: []
+rollback: null
