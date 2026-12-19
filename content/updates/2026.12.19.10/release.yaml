@@ -1,0 +1,37 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.19.9. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.19.10"
+product: "rime"
+name: "Rime 2026.12.19.10"
+title: "The Drift mark replaces the Origin mark and the spark across the system"
+date: "2026-12-19T12:46:13Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "Rime has a new logo, Drift: an ice hexagon split along its grain. It shows on the boot splash, the login screen, the terminal greeting and the app icons; everything else looks the same."
+predecessor: "2026.12.19.9"
+provenance:
+  osRevision: "b07ffc299d44413ac9dc8b394c56fa791c680c7c"
+  shellRevision: "c84263367ce80ba9b8a613c5fafcdf23ebdebf3a"
+  imageDigest: null
+  nixManifest: "sha256:47807af9f93585994bf79dbf451df54a55685c881c76129565186df533b99b15"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "the-drift-mark-replaces-the-origin-mark-and-the"
+changes:
+  - id: "the-drift-mark-replaces-the-origin-mark-and-the"
+    area: "system"
+    kind: "new"
+    title: "The Drift mark replaces the Origin mark and the spark across the system"
+    summary: "Rime has a new logo, Drift: an ice hexagon split along its grain. It shows on the boot splash, the login screen, the terminal greeting and the app icons; everything else looks the same."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/258"
+    breaking: false
+knownIssues: []
+rollback: null
