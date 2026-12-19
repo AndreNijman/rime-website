@@ -1,0 +1,37 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.19.8. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.19.9"
+product: "rime"
+name: "Rime 2026.12.19.9"
+title: "Groundwork for moving Fedora-edition machines to NixOS by update (switched off)"
+date: "2026-12-19T11:01:25Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "Updates can now move a computer from the old image-based system to Rime OS on NixOS by themselves, keeping your files, accounts and settings; if the new system does not start, or you cannot log in to it, the computer goes back to the old one on its own, and rime migrate back takes you back at any time."
+predecessor: "2026.12.19.8"
+provenance:
+  osRevision: "763e49dab079fff0d5397c46c4a26308c98ab608"
+  shellRevision: "c84263367ce80ba9b8a613c5fafcdf23ebdebf3a"
+  imageDigest: null
+  nixManifest: "sha256:8fe35f3849fff57bf5376a77dee49f2cbbeedfddd041a377705c01979780201e"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "groundwork-for-moving-fedora-edition-machines-to"
+changes:
+  - id: "groundwork-for-moving-fedora-edition-machines-to"
+    area: "system"
+    kind: "new"
+    title: "Groundwork for moving Fedora-edition machines to NixOS by update (switched off)"
+    summary: "Updates can now move a computer from the old image-based system to Rime OS on NixOS by themselves, keeping your files, accounts and settings; if the new system does not start, or you cannot log in to it, the computer goes back to the old one on its own, and rime migrate back takes you back at any time."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/226"
+    breaking: false
+knownIssues: []
+rollback: null
