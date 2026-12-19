@@ -1,0 +1,37 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.20.2. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.20.3"
+product: "rime"
+name: "Rime 2026.12.20.3"
+title: "Releases publish sooner after their builds finish"
+date: "2026-12-19T21:48:09Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "Releases reach the edge channel sooner after the build finishes: the deltas are made with their downloads beside the compression, the publish job uploads them while GitHub Pages deploys the cache, and the bridge payload is built without evaluating every variant."
+predecessor: "2026.12.20.2"
+provenance:
+  osRevision: "10342b666c8cd6876da24516bbbb1ef19aad18d3"
+  shellRevision: "242ecd15663cadb9be3a15197084eaffdbbac28b"
+  imageDigest: null
+  nixManifest: "sha256:906ecbe21576f825fe04b723c14803cfad4a010d6098f3db5fc241ec9e6a74ee"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "releases-publish-sooner-after-their-builds-finis"
+changes:
+  - id: "releases-publish-sooner-after-their-builds-finis"
+    area: "system"
+    kind: "improved"
+    title: "Releases publish sooner after their builds finish"
+    summary: "Releases reach the edge channel sooner after the build finishes: the deltas are made with their downloads beside the compression, the publish job uploads them while GitHub Pages deploys the cache, and the bridge payload is built without evaluating every variant."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/259"
+    breaking: false
+knownIssues: []
+rollback: null
