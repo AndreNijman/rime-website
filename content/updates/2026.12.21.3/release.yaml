@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.21.2. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.21.3"
+product: "rime"
+name: "Rime 2026.12.21.3"
+title: "Keep \\loader\\credentials\\ out of the trial leftovers"
+date: "2026-12-21T15:43:44Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "From rime-os pull request #265."
+predecessor: "2026.12.21.2"
+provenance:
+  osRevision: "794afd7c4d57785a7a073e3521719d60f3828d6f"
+  shellRevision: "242ecd15663cadb9be3a15197084eaffdbbac28b"
+  imageDigest: "sha256:fc04530fd596344404d32845c415b489424473a67b18ec26f894680b34cb5a30"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/50834449368"
+  iso: null
+  reissues: []
+highlights:
+  - "keep-loader-credentials-out-of-the-trial-leftove"
+changes:
+  - id: "keep-loader-credentials-out-of-the-trial-leftove"
+    area: "system"
+    kind: "fixed"
+    title: "Keep \\loader\\credentials\\ out of the trial leftovers"
+    summary: "From rime-os pull request #265."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/265"
+    breaking: false
+knownIssues: []
+rollback: null
