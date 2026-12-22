@@ -1,4 +1,5 @@
-// Plays the provisional Convergence once per browser session.
+// Plays Convergence once per browser session: the hexagon appears whole, then
+// its top plate drifts one lattice step down the cut (see Convergence.astro).
 import { Spring } from "../motion/spring";
 import { BASE, effect, isReduced, spatial } from "../motion/policy";
 
@@ -9,26 +10,23 @@ export function runConvergence(): void {
   let seen = false;
   try { seen = sessionStorage.getItem(KEY) === "1"; sessionStorage.setItem(KEY, "1"); } catch { /* storage blocked: play it */ }
   if (seen || isReduced() || spatial(BASE.hero) === 0) return;
+  const top = el.querySelector<SVGPathElement>('[data-plate="top"]');
+  const plates = [...el.querySelectorAll<SVGPathElement>("[data-plate]")];
+  const [dx, dy] = (el.dataset.step ?? "").split(" ").map(Number);
+  if (!top || plates.length !== 2 || !Number.isFinite(dx) || !Number.isFinite(dy)) return;
   el.dataset.play = "1";
-  const drops = [...el.querySelectorAll<SVGCircleElement>("[data-d]")];
-  const mark = el.querySelector<SVGPathElement>(".conv-mark")!;
-  const group = el.querySelector<SVGGElement>(".conv-drops")!;
-  // Start positions: the mark's four tips, pushed outward.
-  const from: [number, number][] = [[256, 40], [430, 298], [256, 470], [80, 298]];
+  // The top plate starts where it sat in the uncut hexagon.
+  const place = (k: number) => top.setAttribute("transform", `translate(${(dx * (1 - k)).toFixed(3)} ${(dy * (1 - k)).toFixed(3)})`);
+  place(0);
+  const fade = effect(BASE.fadeIn);
+  const shown = plates.map((p) => p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: fade, fill: "forwards" }));
   const s = new Spring({ value: 0, response: BASE.hero / 1000, dampingFraction: 0.92 });
-  s.onStep = () => {
-    const k = s.value;
-    drops.forEach((c, i) => {
-      c.setAttribute("cx", String(from[i][0] + (256 - from[i][0]) * k));
-      c.setAttribute("cy", String(from[i][1] + (298 - from[i][1]) * k));
-    });
+  s.onStep = () => place(s.value);
+  // Hold the whole hexagon for a beat, then let it drift.
+  window.setTimeout(() => s.setTarget(1), fade + 120);
+  s.onSettled = () => {
+    top.removeAttribute("transform");
+    delete el.dataset.play;
+    shown.forEach((a) => a.cancel());
   };
-  s.onStep();
-  requestAnimationFrame(() => s.setTarget(1));
-  // The crisp mark takes over as the drops meet.
-  window.setTimeout(() => {
-    mark.animate([{ opacity: 0 }, { opacity: 1 }], { duration: effect(BASE.fadeIn), fill: "forwards" });
-    group.animate([{ opacity: 1 }, { opacity: 0 }], { duration: effect(BASE.fadeIn), fill: "forwards" })
-      .onfinish = () => { delete el.dataset.play; };
-  }, spatial(BASE.hero) * 0.8);
 }

@@ -1,45 +1,105 @@
 ---
 import Base from "../layouts/Base.astro";
 import RimeMark from "../components/RimeMark.astro";
-import { MARK } from "../brand/mark";
+import RimeLockup from "../components/RimeLockup.astro";
+import { BRAND_COLOURS as C } from "../brand/mark";
+const VARIANTS = [
+  { id: "dark", label: "for dark backgrounds" },
+  { id: "light", label: "for light backgrounds" },
+  { id: "mono-black", label: "one ink, black" },
+  { id: "mono-white", label: "one ink, white" },
+];
+const KINDS = [
+  { id: "symbol", label: "Mark" },
+  { id: "lockup-horizontal", label: "Horizontal lockup" },
+  { id: "lockup-stacked", label: "Stacked lockup" },
+  { id: "wordmark", label: "Wordmark" },
+];
+const SWATCHES = [
+  { cls: "sw-blue", name: "Rime Blue", hex: C.rimeBlue, use: "The mark on dark backgrounds, and the default accent." },
+  { cls: "sw-deep", name: "Rime Blue Deep", hex: C.rimeBlueDeep, use: "The mark on light backgrounds." },
+  { cls: "sw-charcoal", name: "Charcoal", hex: C.charcoal, use: "The wordmark on light backgrounds." },
+  { cls: "sw-offwhite", name: "Off-white", hex: C.offWhite, use: "The wordmark on dark backgrounds." },
+];
 ---
-<Base title="Brand" description="How to write Rime's name, how to use the mark, and why Rime has no brand colour.">
+<Base title="Brand" description="Rime's mark, Drift: what it is, its colours, the wordmark, how to write the name, and the logo files.">
   <header class="container page-hero">
     <p class="eyebrow">Brand</p>
     <h1>Rime, and nothing more.</h1>
     <p class="lead">The name is Rime. "Rime OS" is for when you need to say the operating system specifically, and "Rime Shell" for the desktop. The website is rimeos.com.</p>
   </header>
-  <section class="container section-tight brand-grid">
-    <div class="mark-tile mark-dark"><RimeMark size={120} tone="mono" label="The Rime mark" /></div>
-    <div class="mark-tile mark-light"><RimeMark size={120} tone="mono" label="The Rime mark" /></div>
-    <div class="mark-tile mark-role"><RimeMark size={120} tone="role" label="The Rime mark in the current accent" /></div>
+  <section class="container section-tight brand-grid" aria-label="The mark">
+    <div class="mark-tile on-dark"><RimeMark size={112} tone="role" label="The Rime mark in Rime Blue on a dark tile" /></div>
+    <div class="mark-tile on-light"><RimeMark size={112} tone="role" label="The Rime mark in Rime Blue Deep on a light tile" /></div>
+    <div class="mark-tile on-scene"><RimeMark size={112} tone="role" label="The Rime mark in the current accent" /></div>
   </section>
   <section class="container section-tight prose">
-    {MARK.status === "provisional" && <p class="callout"><strong>The mark is provisional.</strong> The evolved Rime mark and its opening animation are still being designed. Until then this is the spark carried over from APEX-OS, and it will be replaced everywhere at once.</p>}
+    <h2>The mark: Drift</h2>
+    <p>Rime is ice that grows sideways, and the mark is that movement held still. It is one hexagon, point up, cut along a line through its centre. The top plate has slid one step down and to the left along the cut, leaving an open gap. The two plates are the same shape, one turned half a circle from the other.</p>
+    <p>The mark is always one colour. Both plates take the accent, and nothing else in the mark has a colour of its own.</p>
     <h2>Colour</h2>
-    <p>Rime has no brand colour. On the desktop, colour comes from your wallpaper; on this site, from the wallpaper scene you're viewing. The mark takes the current accent in product contexts and plain black or white everywhere else. It must never depend on a particular blue, green or "ice" colour to be recognisable.</p>
+    <p>The mark's own colour is Rime Blue. On the desktop the accent comes from your wallpaper, and the mark follows it; on this site it follows the wallpaper scene you're viewing, which is the third tile above. Where there is no accent to follow, use Rime Blue on dark, Rime Blue Deep on light, or a single black or white ink.</p>
+    <ul class="swatches">
+      {SWATCHES.map((s) => (
+        <li><span class:list={["swatch", s.cls]} aria-hidden="true"></span><span><strong>{s.name}</strong> <code>{s.hex}</code><br /><span class="caption">{s.use}</span></span></li>
+      ))}
+    </ul>
+    <h2>Wordmark and lockups</h2>
+    <p>The wordmark is a lowercase <em>rime</em> in Archivo Expanded SemiBold, with a small hexagon for the dot of the i. It is drawn as outlines, so no font is needed to use it. Don't set it again in another typeface.</p>
+  </section>
+  <section class="container section-tight lockup-grid" aria-label="Lockups">
+    <div class="mark-tile on-dark"><RimeLockup size={56} tone="role" label="The Rime horizontal lockup on a dark tile" /></div>
+    <div class="mark-tile on-light"><RimeLockup size={56} tone="role" label="The Rime horizontal lockup on a light tile" /></div>
+  </section>
+  <section class="container section-tight prose">
+    <h2>Using it</h2>
+    <ul>
+      <li>Leave clear space of a quarter of the mark's height on every side.</li>
+      <li>Keep the mark at least 16 pixels high, and a lockup at least 24.</li>
+      <li>Don't colour the plates differently, close the gap, outline, rotate or mirror the mark, or add effects to it.</li>
+    </ul>
     <h2>Writing the name</h2>
     <ul>
-      <li>Write <strong>Rime</strong>, with a capital R and nothing after it, in headlines and ordinary text.</li>
+      <li>Write <strong>Rime</strong>, with a capital R and nothing after it, in headlines and ordinary text. Only the wordmark is lowercase.</li>
       <li>Use <strong>Rime OS</strong> only when you need to name the operating system as distinct from the desktop, and <strong>Rime Shell</strong> for the desktop.</li>
       <li>Rime was called APEX-OS until 28 September 2026. Say so only where history or migration matters.</li>
       <li>The Rime input method for Chinese, packaged in Fedora as <code>ibus-rime</code>, is an unrelated project.</li>
     </ul>
     <h2>Files</h2>
-    <ul>
-      <li><a href="/brand/rime-mark-black.svg" download>rime-mark-black.svg</a></li>
-      <li><a href="/brand/rime-mark-white.svg" download>rime-mark-white.svg</a></li>
+    <p>SVG, each in four versions.</p>
+    <ul class="files">
+      {KINDS.map((k) => (
+        <li><strong>{k.label}</strong>: {VARIANTS.map((v, i) => (
+          <Fragment>{i > 0 && ", "}<a href={`/brand/rime-${k.id}-${v.id}.svg`} download aria-label={`${k.label}, ${v.label} (SVG)`}>{v.label}</a></Fragment>
+        ))}</li>
+      ))}
+      <li><strong>App icon</strong>: <a href="/brand/rime-app-icon-dark.svg" download aria-label="App icon, dark tile (SVG)">dark tile</a>, <a href="/brand/rime-app-icon-light.svg" download aria-label="App icon, light tile (SVG)">light tile</a>, and as 512 pixel PNG: <a href="/brand/rime-app-icon-dark-512.png" download aria-label="App icon, dark tile (PNG)">dark</a>, <a href="/brand/rime-app-icon-light-512.png" download aria-label="App icon, light tile (PNG)">light</a></li>
     </ul>
+    <p class="caption">Archivo is licensed under the SIL Open Font License 1.1. Every size and accent of the mark is in the <a href="https://github.com/AndreNijman/rime-os/tree/main/files/branding/ridge">rime-os repository</a>.</p>
   </section>
 </Base>
 <style>
   .page-hero { padding-top: calc(var(--notch-h) + clamp(40px, 6vw, 88px)); padding-bottom: clamp(20px, 3vw, 32px); display: grid; gap: 18px; }
   .page-hero .lead { max-width: 60ch; }
   .brand-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  @media (max-width: 760px) { .brand-grid { grid-template-columns: 1fr; } }
-  .mark-tile { aspect-ratio: 4 / 3; border-radius: var(--radius-xl); display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--rime-hairline); }
-  .mark-dark { background: #000; color: #fff; }
-  .mark-light { background: #fff; color: #000; }
-  .mark-role { background: var(--rime-surface-raised); }
-  .prose { padding-bottom: var(--section-pad); }
+  .lockup-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 760px) { .brand-grid, .lockup-grid { grid-template-columns: 1fr; } }
+  .mark-tile { aspect-ratio: 4 / 3; border-radius: var(--radius-xl); display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--rime-hairline); padding: 24px; }
+  .lockup-grid .mark-tile { aspect-ratio: 5 / 2; }
+  .mark-tile :global(svg) { max-width: 100%; height: auto; }
+  /* The brand's own tiles, whatever the scene: these are the fixed colours. */
+  .on-dark { background: #1F2327; color: #FAFAFA; --rime-accent: #91C2DC; }
+  .on-light { background: #FAFAFB; color: #212224; --rime-accent: #3682AA; box-shadow: inset 0 0 0 1px #E2E4E6; }
+  .on-scene { background: var(--rime-surface-raised); }
+  .swatches { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
+  @media (max-width: 620px) { .swatches { grid-template-columns: 1fr; } }
+  .swatches li { display: flex; gap: 14px; align-items: center; }
+  .swatch { flex: none; width: 44px; height: 44px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--rime-hairline); }
+  .sw-blue { background: #91C2DC; }
+  .sw-deep { background: #3682AA; }
+  .sw-charcoal { background: #212224; }
+  .sw-offwhite { background: #FAFAFA; }
+  .files li { line-height: 1.9; }
+  .prose { padding-bottom: clamp(20px, 3vw, 32px); }
+  .prose:last-of-type { padding-bottom: var(--section-pad); }
 </style>

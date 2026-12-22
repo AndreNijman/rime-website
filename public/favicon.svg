@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><style>path{fill:#1b1c1e}@media (prefers-color-scheme:dark){path{fill:#e3e2e5}}</style><path transform="translate(0 -42)" d="M256 82 L292 264 L384 298 L292 332 L256 430 L220 332 L128 298 L220 264 Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46.933 46.933" width="46.933" height="46.933">
+  <title>Rime</title>
+  <style>path{fill:#3682AA}@media (prefers-color-scheme: dark){path{fill:#91C2DC}}</style>
+  <g transform="translate(1.467 5.37) scale(1)"><path id="top" fill="#3682AA" d="M17.327 0L33.804 9.512L0 29.029L0 10.003Z"/><path id="bottom" fill="#3682AA" d="M44 7.165L44 26.191L26.673 36.194L10.196 26.682Z"/></g>
+</svg>
