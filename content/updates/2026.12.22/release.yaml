@@ -1,0 +1,55 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.21.3. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.22"
+product: "rime"
+name: "Rime 2026.12.22"
+title: "Close gaps found after katana's move"
+date: "2026-12-22T04:03:08Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "2 changes, to the system and Rime Shell."
+predecessor: "2026.12.21.3"
+provenance:
+  osRevision: "8239189a165767d29318515bd6b10b83dc68fbe7"
+  shellRevision: "743a32ef4a70d9ba6611d25a73cf574fea9ef5c1"
+  imageDigest: "sha256:4921bcc050c78b97b7ab7aa4023d1819249cd1b6016800cdb70e4bafe7f97b83"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/50966521834"
+  iso: null
+  reissues: []
+highlights:
+  - "close-gaps-found-after-katana-s-move"
+  - "show-the-second-gpu-and-intel-utilisation-from-r"
+changes:
+  - id: "close-gaps-found-after-katana-s-move"
+    area: "system"
+    kind: "fixed"
+    title: "Close gaps found after katana's move"
+    summary: "From rime-os pull request #266."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/266"
+    breaking: false
+  - id: "show-the-second-gpu-and-intel-utilisation-from-r"
+    area: "shell"
+    kind: "fixed"
+    title: "Show the second GPU, and Intel utilisation from RC6"
+    summary: "From rime-shell pull request #91."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/91"
+    breaking: false
+knownIssues: []
+rollback: null
