@@ -1,20 +1,64 @@
-// ─── The Rime mark ───────────────────────────────────────────────────────────
-// PROVISIONAL (spec §2.2): the evolved Rime mark and its new Convergence
-// animation are still being designed. Until they are signed off the site uses
-// the current spark geometry from rime-os files/branding/logos (the four-point
-// star, 512-unit grid) — and nothing else in the site knows its shape. Swap the
-// path here and every mark, favicon and social card follows.
+// ─── The Rime mark: Drift ────────────────────────────────────────────────────
+// One ice hexagon, pointy side up, cut on the 30 degree line through its
+// centre; the top plate has slid one lattice step down and to the left along
+// the cut. Two identical plates, the second turned 180 degrees.
 //
-// Colour: none of its own. It takes a palette role in product contexts and
-// plain currentColor in neutral ones (spec §2.2 LOGO RULE). The source SVG's
-// unused gold gradient is deliberately not carried over.
+// The geometry is copied from rime-os (`source` below; docs/branding.md there
+// is the rule book) and nothing else in the site knows its shape: the header,
+// footer, opening animation, brand page and social cards all read this file.
+// The static files (public/favicon.*, public/apple-touch-icon.png,
+// public/brand/*) are rime-os exports; scripts/brand-assets.mjs re-copies them.
+//
+// Colour: the mark is ONE colour, the accent. On this site that is the current
+// scene's accent role; where there is no scene it is Rime Blue on dark and
+// Rime Blue Deep on light, or a single mono ink. Never split the plates.
 // ─────────────────────────────────────────────────────────────────────────────
 export const MARK = {
-  status: "provisional" as "provisional" | "final",
-  viewBox: "0 0 512 512",
-  // Optical centre of the star is (256, 298); the viewBox is square on it
-  // after `crop` below, so the mark sits centred in a line of text.
-  path: "M256 82 L292 264 L384 298 L292 332 L256 430 L220 332 L128 298 L220 264 Z",
-  crop: "108 72 296 368",
-  source: "rime-os files/branding/logos/mono-white/rime-spark-white.svg @ 2d9c5438a",
+  status: "final" as "provisional" | "final",
+  name: "Drift",
+  viewBox: "0 0 44 36.194",
+  width: 44,
+  height: 36.194,
+  // Above 24 px.
+  path: "M17.327 0L34.654 10.003L0 30.011L0 10.003ZM44 6.183L44 26.191L26.673 36.194L9.346 26.191Z",
+  // 24 px and below: each plate cut back so the gap stays open at 16 px.
+  pathSmall: "M17.327 0L33.804 9.512L0 29.029L0 10.003ZM44 7.165L44 26.191L26.673 36.194L10.196 26.682Z",
+  smallMax: 24,
+  // The two plates on their own, for the opening animation.
+  plates: {
+    top: "M17.327 0L34.654 10.003L0 30.011L0 10.003Z",
+    bottom: "M44 6.183L44 26.191L26.673 36.194L9.346 26.191Z",
+  },
+  // One lattice step along the cut: the top plate's place in the whole hexagon,
+  // before it drifted.
+  step: [17.327, -10.003] as [number, number],
+  source: "rime-os files/branding/ridge/src/rime-drift-symbol{,-small}.svg @ 76c22bd8d",
+};
+
+// The wordmark: a lowercase "rime" in Archivo Expanded SemiBold, outlined, the
+// dot of the i a pointy-top hexagon. Font units; `scale` is the horizontal
+// lockup's (x-height = 0.56 x the symbol's height), `gap` its space after the
+// symbol and `rise` how far the hexagon dot stands above the symbol's top.
+export const WORDMARK = {
+  viewBox: "0 0 2430 765",
+  scale: 0.039,
+  gap: 12.306,
+  rise: 0.784,
+  lockupViewBox: "0 -0.784 149.942 36.978",
+  paths: [
+    "M0 753V226H111L121 319H129Q140 291 161 267Q182 243 213.5 228.5Q245 214 285 214Q303 214 320.5 216.5Q338 219 352 224V345H283Q243 345 215.5 358.5Q188 372 171 395Q154 418 146 445.5Q138 473 138 502V753Z",
+    "M426 753V226H564V753ZM495 0L568.1 42.2L568.1 126.7L495 168.9L421.9 126.7L421.9 42.2Z",
+    "M694 753V226H805L815 316H824Q852 277 888 255Q924 233 964.5 223.5Q1005 214 1043 214Q1117 214 1166 238.5Q1215 263 1237 316H1246Q1275 277 1311.5 255Q1348 233 1388.5 223.5Q1429 214 1468 214Q1538 214 1585.5 237Q1633 260 1657 307Q1681 354 1681 427V753H1543V451Q1543 417 1534 393.5Q1525 370 1508.5 356Q1492 342 1469 336Q1446 330 1418 330Q1376 330 1339 348Q1302 366 1279 398Q1256 430 1256 473V753H1119V451Q1119 417 1110 393.5Q1101 370 1084.5 356Q1068 342 1045 336Q1022 330 993 330Q951 330 914 348Q877 366 854.5 398Q832 430 832 473V753Z",
+    "M2115 765Q2013 765 1939.5 735.5Q1866 706 1826 645Q1786 584 1786 490Q1786 398 1825 336.5Q1864 275 1937 244.5Q2010 214 2110 214Q2215 214 2286.5 244.5Q2358 275 2394 333.5Q2430 392 2430 476V524H1931Q1934 573 1957.5 602.5Q1981 632 2022.5 645Q2064 658 2119 658Q2141 658 2168.5 653Q2196 648 2221.5 638Q2247 628 2265 611.5Q2283 595 2286 571H2426Q2426 611 2405.5 646.5Q2385 682 2345 708.5Q2305 735 2247 750Q2189 765 2115 765ZM1931 432H2284Q2284 403 2270.5 382Q2257 361 2233 347.5Q2209 334 2178 327.5Q2147 321 2112 321Q2061 321 2021.5 333.5Q1982 346 1959 371Q1936 396 1931 432Z"
+  ],
+  source: "rime-os files/branding/ridge/src/rime-wordmark.svg @ 76c22bd8d",
+};
+
+export const BRAND_COLOURS = {
+  rimeBlue: "#91C2DC",
+  rimeBlueDeep: "#3682AA",
+  charcoal: "#212224",
+  offWhite: "#FAFAFA",
+  tileDark: "#1F2327",
+  tileLight: "#FAFAFB",
 };

@@ -1,0 +1,33 @@
+---
+// The horizontal lockup: the mark and the outlined "rime" wordmark, at the
+// proportions rime-os fixes (src/brand/mark.ts). `size` is the mark's height
+// in px. The mark takes the accent (tone="role") or the ink (tone="mono"); the
+// wordmark is always the ink, currentColor.
+import { MARK, WORDMARK } from "../brand/mark";
+interface Props { size?: number; tone?: "role" | "mono"; label?: string; class?: string }
+const { size = 16, tone = "role", label, class: cls } = Astro.props;
+const [, , vw, vh] = WORDMARK.lockupViewBox.split(" ").map(Number);
+const k = size / MARK.height;
+const small = size <= MARK.smallMax;
+---
+<svg
+  class:list={["rime-lockup", `rime-lockup--${tone}`, cls]}
+  viewBox={WORDMARK.lockupViewBox}
+  width={Math.round(vw * k * 100) / 100}
+  height={Math.round(vh * k * 100) / 100}
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+  focusable="false"
+  data-mark={MARK.name.toLowerCase()}
+>
+  <path class="rime-lockup-mark" d={small ? MARK.pathSmall : MARK.path} />
+  <g transform={`translate(${MARK.width + WORDMARK.gap} ${-WORDMARK.rise}) scale(${WORDMARK.scale})`} fill="currentColor">
+    {WORDMARK.paths.map((d) => <path d={d} />)}
+  </g>
+</svg>
+<style>
+  .rime-lockup { flex: none; display: block; }
+  .rime-lockup-mark { fill: currentColor; }
+  .rime-lockup--role .rime-lockup-mark { fill: var(--rime-accent); }
+</style>

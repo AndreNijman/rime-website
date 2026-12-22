@@ -43,6 +43,9 @@ writeFileSync(join(DIST, "_redirects"), [
   `/updates/latest  /updates/${index.latest}  302`,
   `/install  /docs/install  301`,
   `/updates/  /updates  301`,
+  // The mark's files before Drift.
+  `/brand/rime-mark-black.svg  /brand/rime-symbol-mono-black.svg  301`,
+  `/brand/rime-mark-white.svg  /brand/rime-symbol-mono-white.svg  301`,
   "",
 ].join("\n"));
 
@@ -63,7 +66,12 @@ const scenes = JSON.parse(readFileSync(join(ROOT, "src/data/scenes.json"), "utf8
 const def = scenes.scenes.find((s) => s.default);
 const roles = def.dark.roles;
 const field = join(ROOT, "public", def.dark.field.src);
-const MARK = "M256 82 L292 264 L384 298 L292 332 L256 430 L220 332 L128 298 L220 264 Z";
+// The mark's geometry has one home, src/brand/mark.ts.
+const markSrc = readFileSync(join(ROOT, "src/brand/mark.ts"), "utf8");
+const MARK = /\n  path:\s*"([^"]+)"/.exec(markSrc)?.[1];
+const MARK_H = Number(/\n  height:\s*([\d.]+)/.exec(markSrc)?.[1]);
+if (!MARK || !MARK_H) throw new Error("postbuild: no mark path or height in src/brand/mark.ts");
+const MARK_CARD_H = 58; // px on the 1200 x 630 card
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // The title is laid out by MEASURING each line as the renderer draws it, with
 // whatever font this machine has: a character count let a wider fallback font
@@ -108,7 +116,7 @@ async function card(out, kicker, title) {
   const { size, step, lines } = layout;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
     <rect width="1200" height="630" fill="${roles.surfaceBase}"/>
-    <g transform="translate(88 92) scale(0.16)"><path d="${MARK}" transform="translate(-108 -72)" fill="${roles.accent}"/></g>
+    <g transform="translate(88 92) scale(${(MARK_CARD_H / MARK_H).toFixed(4)})"><path d="${MARK}" fill="${roles.accent}"/></g>
     <text x="88" y="250" font-family="JetBrains Mono, monospace" font-size="30" fill="${roles.accentText}">${esc(kicker)}</text>
     ${lines.map((l, i) => titleText(l, size, TITLE_X, TITLE_TOP + i * step, roles.textPrimary)).join("")}
     <text x="88" y="570" font-family="Noto Sans, sans-serif" font-size="28" fill="${roles.textSecondary}">rimeos.com</text>
