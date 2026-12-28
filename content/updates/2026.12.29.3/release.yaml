@@ -1,0 +1,55 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.29.2. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.29.3"
+product: "rime"
+name: "Rime 2026.12.29.3"
+title: "The lock screen and PIN pad in the new look"
+date: "2026-12-28T23:29:49Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "3 changes, to Rime Shell."
+predecessor: "2026.12.29.2"
+provenance:
+  osRevision: "fbfe4c821d496028b3bf824a3455ceb97e58e4c3"
+  shellRevision: "3ecbe88ce39a6236318a5ee8517dceea133eae69"
+  imageDigest: null
+  nixManifest: "sha256:55630ca1f67663b4bd6cd3e6778d7d7cf2f3a40b568291ac5f25380ef42c600a"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "the-lock-screen-and-pin-pad-in-the-new-look"
+  - "rime-apps-and-the-phone-apps-shared-parts-in-the"
+  - "rime-computers-in-the-phone-s-new-look"
+changes:
+  - id: "the-lock-screen-and-pin-pad-in-the-new-look"
+    area: "shell"
+    kind: "new"
+    title: "The lock screen and PIN pad in the new look"
+    summary: "The phone's lock screen, PIN pad and home clock have a new look, and Shift works with Tab in a terminal."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/105"
+    breaking: false
+  - id: "rime-apps-and-the-phone-apps-shared-parts-in-the"
+    area: "shell"
+    kind: "new"
+    title: "Rime Apps and the phone apps' shared parts in the new look"
+    summary: "Rime Apps on the phone has a new look: real screenshots, plain lists and darker pages at night."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/106"
+    breaking: false
+  - id: "rime-computers-in-the-phone-s-new-look"
+    area: "shell"
+    kind: "new"
+    title: "Rime Computers in the phone's new look"
+    summary: "Rime Computers on the phone has the new look, and opens an agent's terminal straight from the computer's page."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/109"
+    breaking: false
+knownIssues: []
+rollback: null
