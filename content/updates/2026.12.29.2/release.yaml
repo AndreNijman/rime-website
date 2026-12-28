@@ -1,0 +1,55 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.29. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.29.2"
+product: "rime"
+name: "Rime 2026.12.29.2"
+title: "Rime's own look, honest controls and lighter drawing without a GPU"
+date: "2026-12-28T21:35:28Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "3 changes, to Rime Shell."
+predecessor: "2026.12.29"
+provenance:
+  osRevision: "ab671b70749115d08b93a382c993f0037b15e322"
+  shellRevision: "f72b9c0fb1ade54e400b9f992c3cfd18eaf336eb"
+  imageDigest: null
+  nixManifest: "sha256:8560701e0887491ef0dbbd8aa557217a425d768431bda08d8719fb44afb03b75"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "rime-s-own-look-honest-controls-and-lighter-draw"
+  - "apps-open-under-the-finger-reach-the-ends-of-the"
+  - "less-delay-under-the-finger-90-hz-and-fixes-from"
+changes:
+  - id: "rime-s-own-look-honest-controls-and-lighter-draw"
+    area: "shell"
+    kind: "new"
+    title: "Rime's own look, honest controls and lighter drawing without a GPU"
+    summary: "The phone's lock screen and home show Rime's default wallpaper with a new clock, and the power and volume keys work while it is locked. The brightness slider no longer lights the torch."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/101"
+    breaking: false
+  - id: "apps-open-under-the-finger-reach-the-ends-of-the"
+    area: "shell"
+    kind: "new"
+    title: "Apps open under the finger, reach the ends of the screen, and touches are felt"
+    summary: "On the phone, apps open without blocking gestures, and the bars above and below an app take its colour. Touches are answered with a short vibration, which Settings can turn down or off."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/103"
+    breaking: false
+  - id: "less-delay-under-the-finger-90-hz-and-fixes-from"
+    area: "shell"
+    kind: "new"
+    title: "Less delay under the finger, 90 Hz, and fixes from the phone"
+    summary: "The phone follows the finger more closely, runs its screen at 90 Hz where it can, and searching for an app works right after unlocking."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/104"
+    breaking: false
+knownIssues: []
+rollback: null
