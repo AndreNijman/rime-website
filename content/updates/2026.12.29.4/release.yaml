@@ -1,0 +1,119 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.29.3. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.29.4"
+product: "rime"
+name: "Rime 2026.12.29.4"
+title: "A faster start for the phone and its shell"
+date: "2026-12-29T01:25:16Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "11 changes, to the system and Rime Shell."
+predecessor: "2026.12.29.3"
+provenance:
+  osRevision: "1ef691e040abbbf1821b4c2e699717287a13ef5a"
+  shellRevision: "e61fb8525fa3f08fd99b68a1705f7944ea2e7182"
+  imageDigest: null
+  nixManifest: "sha256:133babb4fd7103c5f9d0ab1ae5b802a8c087bcfbdcbd1af41e30c83951252d4b"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "a-faster-start-for-the-phone-and-its-shell"
+  - "the-phone-s-starting-apps-checked-at-its-screen"
+  - "wf-1000xm6-controls-on-rime-and-one-pair-moved-b"
+changes:
+  - id: "a-faster-start-for-the-phone-and-its-shell"
+    area: "system"
+    kind: "new"
+    title: "A faster start for the phone and its shell"
+    summary: "Rime's shell opens faster and uses less processor time when it starts. Phones start sooner."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/294"
+    breaking: false
+  - id: "the-phone-s-starting-apps-checked-at-its-screen"
+    area: "system"
+    kind: "new"
+    title: "The phone's starting apps, checked at its screen size"
+    summary: "From rime-os pull request #276."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/276"
+    breaking: false
+  - id: "wf-1000xm6-controls-on-rime-and-one-pair-moved-b"
+    area: "system"
+    kind: "new"
+    title: "WF-1000XM6 controls on Rime, and one pair moved between computers"
+    summary: "Sony WF-1000XM6 earbuds: their controls work on Rime, and rime remote earbuds here moves them between your paired computers."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/277"
+    breaking: false
+  - id: "clock-and-health-in-the-phone-s-new-look"
+    area: "shell"
+    kind: "new"
+    title: "Clock and Health in the phone's new look"
+    summary: "Clock and Health have a new look on the phone, with taller, clearer numbers."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/108"
+    breaking: false
+  - id: "home-controls-notices-icons-and-settings-in-the"
+    area: "shell"
+    kind: "new"
+    title: "Home, Controls, notices, icons and Settings in the new look"
+    summary: "The phone's home screen, app list, Controls, notices, icons and Settings have a new look, animations run at the screen's full refresh rate, and quick flicks are no longer lost."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/107"
+    breaking: false
+  - id: "the-phone-shell-in-its-new-look-moving-with-the"
+    area: "shell"
+    kind: "new"
+    title: "The phone shell in its new look, moving with the finger"
+    summary: "Rime on a phone has a new look, and apps follow your finger from their icon and back into it."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/113"
+    breaking: false
+  - id: "the-phone-apps-new-look-android-repositories-and"
+    area: "shell"
+    kind: "new"
+    title: "The phone apps' new look, Android repositories and app files"
+    summary: "On the phone, Rime Apps and the other Rime apps have a new look with smoother movement. Rime Apps can take Android apps from repositories you choose, and shows what an APK file holds before it installs it."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/111"
+    breaking: false
+  - id: "rime-computers-in-look-4-with-its-movements"
+    area: "shell"
+    kind: "new"
+    title: "Rime Computers in look 4, with its movements"
+    summary: "Rime Computers on the phone has the new look and its movements."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/114"
+    breaking: false
+  - id: "dark-mode-at-once-no-black-behind-the-keyboard-o"
+    area: "shell"
+    kind: "fixed"
+    title: "Dark mode at once, no black behind the keyboard, one card per app"
+    summary: "On the phone, dark mode switches at once, the keyboard slides without a black flash, apps start faster, and an app with two windows shows as one."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/117"
+    breaking: false
+  - id: "the-camera-app-with-looks-films-in-stereo-and-se"
+    area: "shell"
+    kind: "new"
+    title: "The Camera app, with looks, films in stereo and settings by hand"
+    summary: "Rime's phone has its own Camera app: bursts merged into one clean photo, night and long exposures, full manual control, colour looks for photos and films (your own .cube files too), and films with true left and right sound from a stereo microphone."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/116"
+    breaking: false
+  - id: "move-the-earbuds-between-your-computers-with-con"
+    area: "shell"
+    kind: "new"
+    title: "Move the earbuds between your computers, with controls on the desktop"
+    summary: "From rime-shell pull request #102."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/102"
+    breaking: false
+knownIssues: []
+rollback: null
