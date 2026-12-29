@@ -41,7 +41,7 @@ export const MARK = {
 // symbol and `rise` how far the hexagon dot stands above the symbol's top.
 export const WORDMARK = {
   viewBox: "0 0 2430 765",
-  scale: 0.039,
+  scale: 0.0385335,
   gap: 12.306,
   rise: 0.784,
   lockupViewBox: "0 -0.784 149.942 36.978",
