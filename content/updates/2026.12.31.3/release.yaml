@@ -1,11 +1,10 @@
-# Written by scripts/sync-releases.mjs from the published release and the pull
-# requests merged since 2026.12.31.2. Edit freely: the script never
-# touches a record that exists.
+# Written by scripts/sync-releases.mjs, then corrected by hand: the title named
+# an installer that this release doesn't publish.
 schema: 1
 id: "2026.12.31.3"
 product: "rime"
 name: "Rime 2026.12.31.3"
-title: "Install the NixOS edition from one USB stick, with no internet connection"
+title: "The login screen no longer crashes once while the graphics driver starts"
 date: "2026-12-30T22:53:15Z"
 channels:
   - "apex"
@@ -22,7 +21,7 @@ channels:
 editions:
   - "bootc"
 maintenance: false
-summary: "The login screen no longer crashes once on some computers while the graphics driver starts."
+summary: "On some computers the login screen could crash once during start-up, because it opened before the graphics driver was ready. It now waits for the driver."
 predecessor: "2026.12.31.2"
 provenance:
   osRevision: "0b99e304eb98effd9b83da5294f7e745411b065e"
@@ -32,13 +31,13 @@ provenance:
   iso: null
   reissues: []
 highlights:
-  - "install-the-nixos-edition-from-one-usb-stick-wit"
+  - "login-screen-waits-for-the-graphics-driver"
 changes:
-  - id: "install-the-nixos-edition-from-one-usb-stick-wit"
+  - id: "login-screen-waits-for-the-graphics-driver"
     area: "system"
-    kind: "new"
-    title: "Install the NixOS edition from one USB stick, with no internet connection"
-    summary: "The login screen no longer crashes once on some computers while the graphics driver starts."
+    kind: "fixed"
+    title: "The login screen no longer crashes once while the graphics driver starts"
+    summary: "On some computers the login screen could crash once during start-up, because it opened before the graphics driver was ready. It now waits for the driver."
     source:
       - "https://github.com/AndreNijman/rime-os/pull/333"
     breaking: false
