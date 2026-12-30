@@ -6,7 +6,7 @@ export const SITE = {
   url: "https://rimeos.com",
   tagline: "A Linux system that moves as one.",
   description:
-    "Rime is a Linux operating system built as one piece: a signed system that updates in one step and can go back, a desktop coloured by your wallpaper, and coding agents that work in a sandbox and reach root only when you approve it.",
+    "Rime is a Linux operating system built on NixOS as one piece: a signed system that updates in one step and can go back, a desktop coloured by your wallpaper, and coding agents that work in a sandbox and reach root only when you approve it.",
   repos: {
     os: "https://github.com/AndreNijman/rime-os",
     shell: "https://github.com/AndreNijman/rime-shell",

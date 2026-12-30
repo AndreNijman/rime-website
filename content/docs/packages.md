@@ -1,6 +1,6 @@
 ---
 title: "Installing software"
-description: "What rime install accepts on each edition: Rime's catalogue and Flathub on NixOS; Fedora packages, local files and COPRs on the image-based edition. Plus capsules."
+description: "What rime install accepts: Rime's catalogue and Flathub. Plus capsules, and Fedora packages and local files on older, image-based installs."
 section: "Use"
 order: 30
 sources:
@@ -12,7 +12,7 @@ sources:
 verified: "rime-os@865a3f478"
 ---
 
-## On the NixOS edition
+## Install and remove
 
 ```sh
 sudo rime install htop              # a name from Rime's catalogue
@@ -44,10 +44,11 @@ first:
 sudo rime install podman
 ```
 
-Everything from here to [Flatpaks](#flatpaks) describes the **image-based
-edition**. [The move to NixOS](/docs/nixos) says which one you have.
+## On an older, image-based install
 
-## On the image-based edition
+Everything from here to [Flatpaks](#flatpaks) is about machines that have not yet
+[moved to NixOS](/docs/nixos). That page says how to tell. These packages do not
+come along when the machine moves.
 
 ```sh
 sudo rime install android-tools     # a package from Fedora, RPM Fusion or an enabled COPR
@@ -67,7 +68,7 @@ place of `rime`.
 
 ## Why not `rpm-ostree install`
 
-Rime is an image-based system. Layering a package with `rpm-ostree` marks the
+An image-based install is one signed image. Layering a package with `rpm-ostree` marks the
 image as locally modified, and from then on `bootc upgrade` refuses to run:
 installing one tool would stop the machine updating, without a word.
 
@@ -250,6 +251,6 @@ rime env rm ubuntu
 `rime install --source capsule NAME` also installs into a capsule, and it is the
 one form of `rime install` that runs without `sudo`.
 
-Capsules are built on distrobox and podman, which the NixOS edition has only
+Capsules are built on distrobox and podman, which Rime has only
 after `sudo rime install podman`. They are not a security boundary:
 a capsule can reach your files.

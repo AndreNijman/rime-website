@@ -15,7 +15,7 @@ test("home works without JavaScript", async ({ page }) => {
 test("download links straight to the published ISO", async ({ page }) => {
   await page.goto("/download");
   const href = await page.locator("[data-download-start]").first().getAttribute("href");
-  expect(href).toMatch(/^https:\/\/github\.com\/AndreNijman\/rime-os\/releases\/download\/v\d+\.\d+\.\d+\/.+\.iso$/);
+  expect(href).toMatch(/^https:\/\/downloads\.rimeos\.com\/.+\.iso$/);
 });
 test("the Android app links straight to its published, signed release", async ({ page }) => {
   await page.goto("/download#remote");

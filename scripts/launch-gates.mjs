@@ -22,8 +22,8 @@ const osRepo = gh("api", "repos/AndreNijman/rime-os");
 gate("rime-os has a LICENSE file", osRepo?.license, "Commit the MIT licence text the metadata already declares.");
 
 const downloads = JSON.parse(readFileSync("content/downloads.json", "utf8"));
-const iso = downloads.current.artifacts[0];
-gate("the published installer carries the Rime name", /rime/i.test(iso.name) && !/apex/i.test(downloads.current.name),
+const iso = JSON.parse(readFileSync("content/installer.json", "utf8"));
+gate("the published installer carries the Rime name", /rime/i.test(iso.name) && !/apex/i.test(iso.name) && iso.url,
   "Publish an ISO built from rime-os main: it records rime-os:rime and trusts the new signer, which removes the first-update known issue.");
 
 const latest = gh("api", "repos/AndreNijman/rime-os/releases/latest");

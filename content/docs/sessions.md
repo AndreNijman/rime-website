@@ -96,7 +96,7 @@ by pressing it, and window picking for screenshots.
 
 ## GNOME, KDE Plasma and COSMIC
 
-The [NixOS edition](/docs/nixos) can have other desktops beside Rime's own, any
+Rime can have other desktops beside its own, any
 combination of them:
 
 ```sh
@@ -111,7 +111,7 @@ login screen's session list without a restart, and updates with Rime. Rime Shell
 does not run in it: you get that desktop's own panel, settings and shortcuts. The
 current versions are GNOME 51 and COSMIC 1.12.
 
-The image-based edition does not have them.
+[Older, image-based installs](/docs/nixos) do not have them.
 
 ## What is the same everywhere
 

@@ -12,13 +12,13 @@ import { latestRelease } from "../lib/releases";
 const latest = (await latestRelease())!;
 const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
 ---
-<Base title="System" description="Rime is one signed system: updates are staged beside the running one, the Shell moves with it, and you can go back. It runs on NixOS now, and an update moves older installs.">
+<Base title="System" description="Rime is one signed system: updates are staged beside the running one, the Shell moves with it, and you can go back. It is built on NixOS.">
   <header class="container page-hero">
     <p class="eyebrow">System</p>
     <h1>One system. Staged, signed, and reversible.</h1>
-    <p class="lead">The operating system, its drivers and Rime Shell are built together, update together, and roll back together. Rime is built on NixOS now. The installer still puts down the older edition, an image on Fedora's bootc, and <code>sudo rime update</code> moves it over.</p>
+    <p class="lead">The operating system, its drivers and Rime Shell are built together, update together, and roll back together. Rime is built on NixOS.</p>
     <nav class="page-toc" aria-label="On this page">
-      <a href="#editions">Editions</a><a href="#updates">Updates</a><a href="#trust">Signatures</a><a href="#rollback">Rollback</a><a href="#channels">Channels</a>
+      <a href="#editions">Built on NixOS</a><a href="#updates">Updates</a><a href="#trust">Signatures</a><a href="#rollback">Rollback</a><a href="#channels">Channels</a>
       <a href="#packages">Packages</a><a href="#recovery">Recovery</a><a href="#sessions">Sessions</a><a href="#gaming">Gaming</a><a href="#lid">Lid</a>
     </nav>
   </header>
@@ -26,14 +26,14 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
   <section class="section-tight container" id="editions" aria-labelledby="e-h">
     <div class="split-2">
       <div>
-        <h2 id="e-h">From an image to NixOS.</h2>
-        <p class="muted">Rime began as a container image on Fedora's bootc. Since December 2026 a <code>sudo rime update</code> moves those machines to the NixOS edition, in place: your files, accounts, settings and Flatpaks come along, and the old system stays in the boot menu until you remove it. Machines that cannot move keep getting image updates until {SITE.imageEditionUntil}.</p>
+        <h2 id="e-h">Built on NixOS.</h2>
+        <p class="muted">The whole system is one signed release: the kernel, the drivers, the desktop and every tool in it. Rime began as a container image on Fedora's bootc, and that image is being retired. <code>sudo rime update</code> moves a machine that still runs it, in place, at the next restart. Files, accounts, settings and Flatpaks come along. The old system stays in the boot menu, and starts again by itself if the new one doesn't. A machine that can't move is told why, and gets image updates until {SITE.imageEditionUntil}.</p>
       </div>
       <div class="stack">
         <CommandChip cmd="sudo rime migrate check" />
-        <p class="small muted">Says whether this machine can move, and what is in the way if not. It changes nothing. <a href="/docs/nixos">The move to NixOS</a> lists what comes along, what doesn't, and how to go back.</p>
+        <p class="small muted">For an older, image-based install: says whether it can move, and what is in the way if not. It changes nothing. <a href="/docs/nixos">Moving an older install</a> lists what comes along, what doesn't, and how to go back.</p>
         <Evidence links={[{ label: "rime-nixos-move", href: os("files/system/libexec/rime-nixos-move") }, { label: "nixos-move.json", href: os("files/system/nixos-move/nixos-move.json") }]}>
-          The two editions share Rime Shell and the <code>rime</code> command. Where they behave differently, this page and the docs say which one they mean.
+          The rest of this page describes Rime as it is now. The docs say where an older install differs.
         </Evidence>
       </div>
     </div>
@@ -50,7 +50,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
         <ol class="plain-steps">
           <li>Stops if the last update left the machine worse off (a local health check), unless you pass <code>--force</code>.</li>
           <li>Checks the new release's signature (below).</li>
-          <li>Writes the release beside the running one. The Shell is inside it. On NixOS only the parts that changed are downloaded.</li>
+          <li>Writes the release beside the running one. The Shell is inside it. Only the parts that changed are downloaded.</li>
           <li>Updates the software you added, Flatpak apps and firmware. Each has a <code>--skip-…</code> flag.</li>
         </ol>
         <Evidence links={[{ label: "rimed/rime/src/ops.rs", href: os("rimed/rime/src/ops.rs") }, { label: "docs/nixos/update-client.md", href: os("docs/nixos/update-client.md") }]}>
@@ -65,13 +65,13 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     <div class="split-2">
       <div>
         <h2 id="t-h">Every update is checked against Rime's build.</h2>
-        <p class="muted">Every release is signed in CI, keyless, by the workflow that built it. Before installing, <code>rime update</code> verifies that signature against a certificate root pinned inside the system, and refuses anything signed by someone else. On NixOS it also checks every part it downloads against the signed release.</p>
+        <p class="muted">Every release is signed in CI, keyless, by the workflow that built it. Before installing, <code>rime update</code> verifies that signature against a certificate root pinned inside the system, and refuses anything signed by someone else. It also checks every part it downloads against the signed release.</p>
       </div>
       <div class="stack">
         <CommandChip cmd="rime trust --gate" />
-        <p class="small muted">Needs no root and changes nothing. On NixOS it says whether the system you are running is a signed Rime release. On the image-based edition it says whether the next update would be accepted.</p>
+        <p class="small muted">Needs no root and changes nothing. It says whether the system you are running is a signed Rime release.</p>
         <Evidence links={[{ label: "docs/trust-enforcement.md", href: os("docs/trust-enforcement.md") }, { label: "Security page", href: "/security" }]}>
-          What is not checked: the Rekor transparency log. On the image-based edition, running <code>bootc upgrade</code> by hand skips Rime's check entirely; only <code>rime update</code> applies it.
+          What is not checked: the Rekor transparency log. On an older, image-based install, running <code>bootc upgrade</code> by hand skips Rime's check.
         </Evidence>
       </div>
     </div>
@@ -81,7 +81,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     <div class="split-2">
       <div>
         <h2 id="r-h">If an update is wrong, go back.</h2>
-        <p class="muted">NixOS keeps the newest three systems, the one you booted and any you pinned. The image-based edition keeps the one it booted and one more. Rolling back makes the previous one the default for the next boot; you can also pick it in the boot menu. Your home folder, <code>/etc</code> and <code>/var</code> stay as the newer system left them.</p>
+        <p class="muted">Rime keeps the newest three systems, the one you booted and any you pinned. Rolling back makes the previous one the default for the next boot; you can also pick it in the boot menu. Your home folder, <code>/etc</code> and <code>/var</code> stay as the newer system left them.</p>
       </div>
       <div class="stack">
         <CommandChip cmd="sudo rime rollback && sudo systemctl reboot" />
@@ -98,7 +98,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     <div class="split-2">
       <div>
         <h2 id="c-h">One channel today.</h2>
-        <p class="muted">Rime's update client knows four channels (stable, candidate, beta and edge), with staged rollouts and a halt a person can pull. Only <strong>edge</strong> is published so far, for both editions, and switching to another channel is refused until its first promotion.</p>
+        <p class="muted">Rime's update client knows four channels (stable, candidate, beta and edge), with staged rollouts and a halt a person can pull. Only <strong>edge</strong> is published so far, and switching to another channel is refused until its first promotion.</p>
       </div>
       <div class="stack">
         <CommandChip cmd="rime channel status" />
@@ -113,15 +113,15 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     <div class="split-2">
       <div>
         <h2 id="p-h">Add software without touching the system.</h2>
-        <p class="muted">What you install sits beside the system, which stays exactly what was signed, so updates and rollback keep working. On NixOS, <code>rime install</code> takes names from Rime's own catalogue, then from Flathub. On the image-based edition it takes Fedora packages and puts them in one system extension.</p>
+        <p class="muted">What you install sits beside the system, which stays exactly what was signed, so updates and rollback keep working. <code>rime install</code> takes names from Rime's own catalogue, then from Flathub.</p>
       </div>
       <div class="stack">
         <CommandChip cmd="sudo rime install htop" />
         <CommandChip cmd="sudo rime install org.gimp.GIMP" />
         <CommandChip cmd="rime env create fedora" />
-        <p class="small muted">A reverse-DNS ID installs from Flathub. <code>rime env</code> makes rootless containers for other distributions, with GPU access if you ask; on NixOS, run <code>sudo rime install podman</code> first. Local <code>.rpm</code>, <code>.deb</code> and AppImage files work on the image-based edition only.</p>
+        <p class="small muted">A reverse-DNS ID installs from Flathub. <code>rime env</code> makes rootless containers for other distributions, with GPU access if you ask; run <code>sudo rime install podman</code> first. It does not take <code>.rpm</code>, <code>.deb</code> or AppImage files.</p>
         <Evidence links={[{ label: "docs/packages.md", href: os("docs/packages.md") }, { label: "Packages, in the docs", href: "/docs/packages" }]}>
-          On the image-based edition the sources are Fedora, RPM Fusion and any COPR you enable, and kernels, glibc, systemd and the boot stack are refused.
+          An older, image-based install takes Fedora packages instead. They do not come along when it moves.
         </Evidence>
       </div>
     </div>
@@ -152,7 +152,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
       <div class="sess"><h3>Rime Floating</h3><p class="caption mono">labwc</p><p>Classic overlapping windows with title bars, themed from the same palette.</p></div>
       <div class="sess"><h3>Rime Gaming Mode</h3><p class="caption mono">gamescope + Steam</p><p>Appears once Steam and gamescope are installed.</p></div>
     </div>
-    <p class="muted">On the NixOS edition, GNOME, KDE Plasma and COSMIC can sit beside them: <code>sudo rime install gnome</code>, <code>kde</code> or <code>cosmic</code>, or Settings, System, Desktops. <a href="/docs/sessions#gnome-kde-plasma-and-cosmic">What they change</a>.</p>
+    <p class="muted">GNOME, KDE Plasma and COSMIC can sit beside them: <code>sudo rime install gnome</code>, <code>kde</code> or <code>cosmic</code>, or Settings, System, Desktops. <a href="/docs/sessions#gnome-kde-plasma-and-cosmic">What they change</a>.</p>
   </section>
 
   <section class="section-tight container" id="gaming" aria-labelledby="g-h">

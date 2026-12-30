@@ -1,0 +1,14 @@
+{
+  "$comment": "The published Rime installer, served from downloads.rimeos.com, and the only place the site takes it from. The build fails until version, publishedAt, url, bytes and sha256 are filled in (src/lib/installer.ts). checksumUrl, notesUrl and windowsApp may stay null. attested is true only when `gh attestation verify` passes for this exact file. disk is rime-os nix/release/floors.nix, published and publishedPartition.",
+  "version": null,
+  "publishedAt": null,
+  "name": "rime-os-x86_64.iso",
+  "url": null,
+  "bytes": null,
+  "sha256": null,
+  "checksumUrl": null,
+  "notesUrl": null,
+  "attested": false,
+  "disk": { "plain": 16, "gaming": 19, "partitionPlain": 14, "partitionGaming": 16 },
+  "windowsApp": null
+}

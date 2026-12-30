@@ -1,6 +1,6 @@
 ---
-title: "The move to NixOS"
-description: "Rime is built on NixOS now. What sudo rime update does to an older install, what comes along, what does not, and how to go back."
+title: "Moving an older install"
+description: "Rime is built on NixOS. How sudo rime update moves an older, image-based install to it, what comes along, what does not, and how to go back."
 section: "Start"
 order: 15
 sources:
@@ -14,31 +14,24 @@ sources:
 verified: "rime-os@865a3f478"
 ---
 
-## Two editions, for now
+## Who this is for
 
-Rime began as a container image built on Fedora's bootc. Since 22 December 2026
-it moves to a system built on **NixOS**, and that is where it continues. Until
-the move is over there are two editions:
+Rime is built on **NixOS**. Installs made with the [current installer](/download)
+already are, and need nothing from this page.
 
-| | NixOS edition | Image-based edition |
-|---|---|---|
-| Built on | NixOS | Fedora, delivered with bootc |
-| Who has it | every machine that has moved | every new install, until its first updates |
-| Updates | yes | until 21 January 2027 |
+Until the end of 2026 Rime was a container image built on Fedora's bootc. That
+image is being retired: its last updates are published on **21 January 2027**.
+Machines that still run it move to the current system through an ordinary update.
 
-Rime Shell and the `rime` command are the same in both. You can tell which one a
-machine runs with:
+To see which one a machine runs:
 
 ```sh
-grep ^ID= /etc/os-release     # ID=nixos on the NixOS edition
+grep ^ID= /etc/os-release     # ID=nixos means it is on the current system
 ```
-
-The [installer](/download) still puts down the image-based edition. No NixOS
-installer has been published.
 
 ## How a machine moves
 
-You start it, by updating as usual:
+Update as usual, and restart:
 
 ```sh
 sudo rime update
@@ -46,12 +39,12 @@ sudo systemctl reboot
 ```
 
 If a newer image is waiting, `rime update` takes that first. The next
-`sudo rime update` after the restart moves the machine. So on a new install you
-update and restart twice.
+`sudo rime update` after the restart moves the machine.
 
 The move downloads about 4.5 GB, builds the NixOS system beside the old one, and
-starts it at the next restart. It never begins on its own, only inside an update
-you typed. It waits for a later update if the laptop is on battery, if the
+starts it at the next restart. The old system stays in the boot menu, and starts
+again by itself if the new one does not. The move never begins on its own, only
+inside an update you typed. It waits for a later update if the laptop is on battery, if the
 battery is under 30 %, or if the machine is offline. A move that fails removes
 what it made, and the machine carries on as it was. That update then keeps the
 old system up to date, and the failed move is not tried again on its own.
@@ -68,7 +61,7 @@ sudo rime migrate check
 usual ones:
 
 - **Not enough space.** It needs 19 GB free plus the size of the old system, and
-  room for the download. On a new install that is about 33 GB.
+  room for the download.
 - **Another system's boot loader**, such as Windows', on the same boot partition
   as Rime's.
 - **LVM, RAID or a separate `/home` filesystem.**
@@ -76,8 +69,9 @@ usual ones:
   Boot off.
 
 A machine that cannot move keeps receiving image updates until **21 January
-2027**. After that date no more images are published. To stay on Rime, clear what
-`check` names before then.
+2027**. After that date no more images are published. Clear what `check` names before
+then, or reinstall from the [current installer](/download): it erases the disk,
+so copy your files off first.
 
 ## What comes along
 
@@ -128,7 +122,7 @@ The old system stays on the disk and in the boot menu.
 
 ## What is different afterwards
 
-| | NixOS edition | Image-based edition |
+| | Rime now | Older, image-based install |
 |---|---|---|
 | Download for an update | only the parts that changed | image layers |
 | Systems kept to go back to | the newest three, the one you booted, and pinned ones | the one you booted and one more, and pinned ones |

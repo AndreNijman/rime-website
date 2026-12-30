@@ -30,19 +30,19 @@ which is the way back when the new one does not reach a desktop.
 The graphics driver is part of the system, so a rollback also takes back the
 driver.
 
-This page covers both editions of Rime. To leave NixOS for the image-based
-edition you came from, use `sudo rime migrate back` instead; see
-[The move to NixOS](/docs/nixos#if-nixos-does-not-work-out).
+If an update has just [moved the machine to NixOS](/docs/nixos) and you want the
+older system back, use `sudo rime migrate back` instead; see
+[If NixOS does not work out](/docs/nixos#if-nixos-does-not-work-out).
 
 On a machine that has not taken its first update since the rename, the command
 is `sudo apex rollback`.
 
 ## Keep a known-good system
 
-**NixOS edition:** Rime keeps the newest three systems and the one you booted, and
+Rime keeps the newest three systems and the one you booted, and
 removes older ones once a day. `sudo rime gc` does the same at once.
 
-**Image-based edition:** it keeps two images, the one you booted and one more.
+An older, image-based install keeps two images: the one you booted and one more.
 
 A run of bad updates can therefore push out the last one that worked. Before
 anything risky, pin the one you are running:
@@ -51,9 +51,9 @@ anything risky, pin the one you are running:
 sudo rime pin
 ```
 
-It stays until you unpin it. On the image-based edition that is `ostree admin pin
---unpin` and its index, as `ostree admin status` lists it. The NixOS edition has
-no command to unpin a system yet. (`rime update --unpin` is something else: it
+It stays from then on: Rime has no command to unpin a system yet. On an older,
+image-based install, `ostree admin pin --unpin` and its index does it, as
+`ostree admin status` lists it. (`rime update --unpin` is something else: it
 ends a hold on one release.)
 
 ## What a rollback puts back, and what it leaves
@@ -61,8 +61,8 @@ ends a hold on one release.)
 A rollback takes back the OS, the kernel and its modules, the graphics
 drivers, Rime Shell, the login screen and the boot splash.
 
-It leaves these as the newer system left them. On the NixOS edition the parts of
-`/etc` that belong to Rime go back too; your own settings there stay.
+It leaves these as the newer system left them. The parts of `/etc`
+that belong to Rime go back too; your own settings there stay.
 
 | Kept as it is | What that means |
 |---|---|
@@ -70,7 +70,7 @@ It leaves these as the newer system left them. On the NixOS edition the parts of
 | `/var`, including home directories | Your files and every setting in your home directory. |
 | Software from `rime install` | It has its own rollback, `sudo rime pkg rollback`. |
 | Flatpak applications | Managed by Flatpak, not by the system. |
-| AppImages (image-based edition) | Pinned to the file you installed. |
+| AppImages (older, image-based installs) | Pinned to the file you installed. |
 
 Settings written by a newer Rime can meet an older Rime after a rollback. To see
 which stores on your machine that applies to, and whether the older image can

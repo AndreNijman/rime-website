@@ -74,8 +74,9 @@ Agents and Phone can have shortcuts too; they have none until you set one.
 | SUPER+L | Lock the screen |
 
 The screen reader shortcut runs a system command instead of going through the
-shell, so it works even when Rime Shell has crashed or not started. On the NixOS
-edition it also works at the login screen and in KDE Plasma.
+shell, so it works even when Rime Shell has crashed or not started. It also
+works at the login screen and in KDE Plasma, except on
+[older, image-based installs](/docs/nixos).
 
 ## Applications
 

@@ -38,6 +38,14 @@ for (const r of index.releases) {
   if (existsSync(page) && !readFileSync(page, "utf8").includes(r.provenance.osRevision)) fail(`release ${r.id}: page does not show its OS revision`);
 }
 
+// ── the installer's file name in the docs is the one that is published ─────────
+const installer = JSON.parse(readFileSync(join(ROOT, "content/installer.json"), "utf8"));
+for (const f of html.filter((f) => rel(f).startsWith("/docs/"))) {
+  for (const [iso] of readFileSync(f, "utf8").matchAll(/[\w.-]+\.iso\b/g)) {
+    if (iso !== installer.name) fail(`${rel(f)}: names ${iso}, but content/installer.json publishes ${installer.name}`);
+  }
+}
+
 // ── _redirects (Cloudflare Pages; other hosts use the fallback pages) ─────────
 writeFileSync(join(DIST, "_redirects"), [
   `/updates/latest  /updates/${index.latest}  302`,

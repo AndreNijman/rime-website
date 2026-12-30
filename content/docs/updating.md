@@ -32,12 +32,8 @@ together. Rime Shell has no updater of its own.
 Rime looks for a new release shortly after it starts and every six hours, and
 tells you when there is one. It never installs one on its own.
 
-`rime update` works differently inside the two editions of Rime.
-[The move to NixOS](/docs/nixos) says which one you have.
+## What `sudo rime update` does, in order
 
-## On the NixOS edition
-
-`sudo rime update`, in order:
 
 1. **Reads the signed channel document**, which names the current release, then
    that release's own signed list of parts. Both must carry the signature of
@@ -62,12 +58,15 @@ tells you when there is one. It never installs one on its own.
 
 `rime live status` says what was switched over and what waits for a restart. To
 undo an update, use `sudo rime rollback`; `rime live apply` and
-`rime live rollback` belong to the image-based edition.
+`rime live rollback` belong to older, image-based installs.
 
-The rest of this page describes the **image-based edition**, down to
-[How much it downloads](#how-much-it-downloads). On that edition `rime update`
-also performs the [move to NixOS](/docs/nixos), once the machine is on the newest
-image.
+## On an older, image-based install
+
+Rime used to be a container image built on Fedora. A machine that still runs it
+is moved to the current system by `sudo rime update`: see
+[Moving an older install](/docs/nixos), which also says how to tell. Images are
+published until 21 January 2027. The rest of this page is about such a machine,
+down to [How much it downloads](#how-much-it-downloads).
 
 On a machine installed from an APEX-OS ISO (v2.1.0 or older) that has not
 taken its first update yet, the command is `apex`, and that first update needs
@@ -118,7 +117,7 @@ tag your machine follows, fetches the signature for whatever that tag points at
 now, and prints the decision `rime update` would reach. It exits 1 if the update
 would be refused.
 
-## What `sudo rime update` does, in order (image-based)
+## The update, step by step (image-based)
 
 1. **Checks the last update.** If the machine came back from its previous update
    with a regression, it stops here. See *The regression stop* below.
@@ -130,7 +129,7 @@ would be refused.
 4. **Records what is running**, so the next update can tell whether this one
    caused a problem.
 5. **Moves the machine to NixOS**, if no newer image is waiting and the machine
-   can move. The update then ends there. See [The move to NixOS](/docs/nixos).
+   can move. The update then ends there. See [Moving an older install](/docs/nixos).
 6. **Stages the new image** with `bootc upgrade`. A machine still following an
    `apex-os` tag moves to the `rime-os` name instead (see below).
 7. **Updates the rest:** the packages you added with `rime install`, then

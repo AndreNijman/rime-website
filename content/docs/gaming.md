@@ -37,7 +37,7 @@ They keep updating with `sudo rime update`. See
 [Installing software](/docs/packages). A machine that has just
 [moved to NixOS](/docs/nixos) starts without them, so run the command once more.
 
-Sunshine is not in any enabled repository. On the image-based edition it needs a
+Sunshine is not in any enabled repository. On an older, image-based install it needs a
 COPR or a downloaded `.rpm`.
 
 ## Is this machine ready?
@@ -182,8 +182,8 @@ discrete GPU. `switcheroo-control` is installed and enabled.
 
 ## The scheduler and the kernel
 
-The NixOS edition runs Linux 7.3.10 with NVIDIA driver 620.85.02. The image-based
-edition stays on Linux 7.2.11.
+Rime runs Linux 7.3.10 with NVIDIA driver 620.85.02. Older,
+[image-based installs](/docs/nixos) stay on Linux 7.2.11.
 
 Rime builds its own kernel from CachyOS's sources, with the BORE scheduler and
 sched-ext support. Game mode keeps the kernel's own scheduler, BORE: no

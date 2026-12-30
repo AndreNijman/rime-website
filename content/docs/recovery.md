@@ -49,9 +49,9 @@ It reports eight components, each with a state and the command that addresses
 it: the current image, the previous image, Secure Boot, the filesystem, the GPU
 driver, Rime Shell, the network and your packages.
 
-The rows were written for the image-based edition. On the
-[NixOS edition](/docs/nixos) the current and previous image read `unavailable`;
-that is not a fault. Use `sudo rime rollback` there as usual.
+The current and previous image read `unavailable`. That is not a fault: those rows
+were written for [older, image-based installs](/docs/nixos). `sudo rime rollback`
+works as usual.
 
 | State | Means |
 |---|---|
@@ -135,8 +135,9 @@ graphics driver, the compositor configuration or Rime Shell is broken. It is a
 labwc session with its own read-only configuration, so nothing in your
 `~/.config` can break it. It does not start Rime Shell. It opens one terminal.
 
-The commands below use the image-based edition's paths. On the NixOS edition,
-write `/run/current-system/sw/libexec/` where they say `/usr/libexec/`.
+Where a command below says `/usr/libexec/`, write
+`/run/current-system/sw/libexec/`. `/usr/libexec/` is the path on
+[older, image-based installs](/docs/nixos).
 
 **From the login screen.** Pick **Rime Safe Graphics** in the session list.
 
@@ -199,8 +200,8 @@ sets no root password, so give root one while the machine still works
    `linux`.
 3. Press Ctrl+X to boot it.
 
-The change lasts for that one boot. For a permanent menu entry on the image-based
-edition, add one
+The change lasts for that one boot. For a permanent menu entry on an older,
+image-based install, add one
 to `/etc/grub.d/40_custom` and regenerate the GRUB configuration yourself; back
 up `/boot/grub2/grub.cfg` first. Rime does not do this for you.
 

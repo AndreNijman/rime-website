@@ -17,14 +17,13 @@ import Icon from "./Icon.astro";
 import * as Geo from "../vendor/rime-shell/geometry.mjs";
 import { T1 } from "../geometry/theme.mjs";
 import { NAV, sectionFor } from "../data/site";
-import downloads from "../../content/downloads.json";
+import { installer as iso } from "../lib/installer";
 import { latestRelease } from "../lib/releases";
 
 const path = Astro.url.pathname;
 const section = sectionFor(path);
 const latest = await latestRelease();
-const iso = downloads.current.artifacts.find((a) => a.kind === "iso")!;
-const win = downloads.current.artifacts.find((a) => a.kind === "windows-installer");
+const win = iso.windowsApp;
 const gb = (b: number) => (b / 1e9).toFixed(1).replace(/\.0$/, "") + " GB";
 
 // Server-rendered bar at a nominal 1440 px. frame.ts replaces it on load.
@@ -118,16 +117,15 @@ const ssrLine = Geo.barHairline({ w: W0, strip: T1.borderWidth, h: T1.notchHeigh
   <svg class="fluid-shape" aria-hidden="true" focusable="false"><path data-path /></svg>
   <div class="fluid-reveal" data-reveal>
     <div class="fluid-content pour-content" data-content>
-      <p class="eyebrow">Installer · {iso.arch}</p>
+      <p class="eyebrow">Installer · x86_64</p>
       <h2 class="pour-title">Get Rime</h2>
       <p class="pour-note">
-        The published installer is the <strong>{downloads.current.name.split(" — ")[0]}</strong> network installer.
-        It installs the signed system image and needs a connection while it runs.
+        The whole system on one USB stick. It installs without a connection.
       </p>
       <dl class="pour-facts">
         <div><dt>File</dt><dd class="mono">{iso.name}</dd></div>
         <div><dt>Size</dt><dd class="tnum">{gb(iso.bytes)}</dd></div>
-        <div><dt>Published</dt><dd class="tnum">{downloads.current.publishedAt.slice(0, 10)}</dd></div>
+        <div><dt>Published</dt><dd class="tnum">{iso.publishedAt.slice(0, 10)}</dd></div>
       </dl>
       <div class="pour-sha">
         <span class="caption">SHA-256</span>

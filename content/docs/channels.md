@@ -14,15 +14,14 @@ verified: "rime-os@865a3f478"
 
 ## Where things stand
 
-Every Rime machine is on **edge**, and edge is the only channel that exists, for
-both [editions of Rime](/docs/nixos).
+Every Rime machine is on **edge**, and edge is the only channel that exists.
 
-On the **NixOS edition** a channel is a signed document that names the current
+A channel is a signed document that names the current
 release. `sudo rime update` reads it, and the staged rollout below is part of it.
-A machine that moves to NixOS stays on edge.
+An older install that [moves to NixOS](/docs/nixos) stays on edge.
 
-The rest of this page describes the **image-based edition**, where a channel is
-an image tag.
+The rest of this page describes [older, image-based installs](/docs/nixos), where
+a channel is an image tag.
 
 The image tags in use (`rime`, `apex`, `daily`, `gaming-mesa`, `gaming-nvidia`
 and `edge`, under both `ghcr.io/andrenijman/rime-os` and the old
