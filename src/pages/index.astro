@@ -19,7 +19,7 @@ const latest = (await latestRelease())!;
 const src = (p: string) => `${SITE.repos.shell}/blob/${SITE.pinned.shell}/${p}`;
 const osrc = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
 ---
-<Base schema={[software({ version: latest.id })]} description="Rime is a Linux operating system built as one piece: a signed image that updates in one step and can always go back, a desktop coloured by your wallpaper, and coding agents that work in a sandbox and reach root only with your password.">
+<Base schema={[software({ version: latest.id })]} description={SITE.description}>
   <!-- 0 — Entry -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="container-wide hero-grid">
@@ -32,7 +32,7 @@ const osrc = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
           <span class="hero-line">A Linux system</span>
           <span class="hero-line">that moves as one.</span>
         </h1>
-        <p class="lead hero-lead">One signed image that updates in one step and can always go back. A desktop that grows from its own notches. Agents that work for you, fenced in.</p>
+        <p class="lead hero-lead">One signed system that updates in one step and can go back. A desktop that grows from its own notches. Agents that work for you, fenced in.</p>
         <div class="hero-actions">
           <a href="/download" class="btn btn-primary btn-lg"><Icon name="download" /> Download Rime</a>
           <a href="/why" class="btn btn-lg">Why Rime <Icon name="arrow-right" /></a>
@@ -40,7 +40,7 @@ const osrc = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
       </div>
     </div>
     <div class="container-wide hero-stage">
-      <ProductStage id="hero-stage" tour eager acts={["dashboard", "agents", "network", "notifications"]} caption="The real Rime Shell, recorded at 3840 × 2400 and played back as you use it. Click the centre notch, the Wi-Fi icon or the bell." />
+      <ProductStage id="hero-stage" tour eager acts={["dashboard", "agents", "network", "notifications"]} caption={`The real Rime Shell, recorded at 3840 × 2400 in ${SITE.recorded.when} and played back as you use it. The Dashboard has been tidied since. Click the centre notch, the Wi-Fi icon or the bell.`} />
     </div>
   </section>
 
@@ -49,27 +49,27 @@ const osrc = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     <div class="container-wide">
       <div class="section-head">
         <h2 id="why-title">One operating system, not a pile of parts.</h2>
-        <p class="lead">Many distributions hand you a base and leave the rest to you. Rime builds the system, the desktop, the agent runtime and the gaming stack as one image, tests them together, signs the result, and updates it in one step.</p>
+        <p class="lead">Many distributions hand you a base and leave the rest to you. Rime builds the system, the desktop, the agent runtime and the gaming stack as one system, tests them together, signs the result, and updates it in one step.</p>
       </div>
       <div class="pillars">
         <a class="pillar" href="/system#updates">
-          <h3>One image, updated live or staged</h3>
-          <p>When it can, an update switches parts that can change in place, such as Rime Shell and Rime's own services, over while you work, and puts them back if a check fails. The kernel and system libraries wait for your next reboot. The previous image stays, one command away.</p>
+          <h3>One system, updated live or staged</h3>
+          <p>When it can, an update switches parts that can change in place, such as Rime Shell and Rime's own services, over while you work, and puts them back if a check fails. The kernel and system libraries wait for your next reboot. The previous system stays, one command away.</p>
         </a>
         <a class="pillar" href="/security#updates">
           <h3>Checked before it's installed</h3>
-          <p><code>rime update</code> refuses an image that Rime's own build workflow did not sign. <code>rime trust --gate</code> says why before you commit.</p>
+          <p><code>rime update</code> refuses a release that Rime's own build workflow did not sign, and says why.</p>
         </a>
         <a class="pillar" href="/agents">
           <h3>Agents, built in and fenced in</h3>
-          <p>Claude Code, Codex and others run as sessions the system tracks: sandboxed, root only with your password, using credentials they can never read.</p>
+          <p>Claude Code, Codex and others run as sessions the system tracks: sandboxed, root only when you approve it, using credentials they can never read.</p>
         </a>
         <a class="pillar" href="/system#packages">
           <h3>Software that doesn't block updates</h3>
-          <p>Packages from Fedora, COPR, <code>.deb</code> files and AppImages go into an extension beside the image. Flathub and dev capsules cover the rest.</p>
+          <p>What you install sits beside the system, not inside it: programs from Rime's catalogue, everything else from Flathub.</p>
         </a>
         <a class="pillar" href="/system#gaming">
-          <h3>Gaming, set up in the image</h3>
+          <h3>Gaming, set up in the system</h3>
           <p>Rime builds its own CachyOS kernel with the BORE scheduler and NTSYNC for Windows games. The NVIDIA driver ships signed for GTX 16, RTX 20 and newer; AMD and Intel run on Mesa.</p>
         </a>
         <a class="pillar" href="/shell">
@@ -86,7 +86,7 @@ const osrc = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     <div class="container-wide">
       <div class="section-head">
         <h2 id="system-title">A new system is staged beside the one you are using.</h2>
-        <p class="lead">Rime is one signed image. An update puts the next image next to the running one. Rime Shell and Rime's own services can switch over at once; the rest moves when you reboot. If it's wrong, the previous one is still there.</p>
+        <p class="lead">Rime is one signed system. An update puts the next one beside the one that is running. Rime Shell and Rime's own services can switch over at once; the rest moves when you reboot. If it's wrong, the previous one is still there.</p>
       </div>
       <DeploymentFlow from={latest.predecessor ?? "2026.09.28.3"} to={latest.id} />
       <div class="sys-foot">
@@ -94,9 +94,9 @@ const osrc = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
           { label: "docs/trust-enforcement.md", href: osrc("docs/trust-enforcement.md") },
           { label: "docs/rollback.md", href: osrc("docs/rollback.md") },
           { label: "docs/live-update.md", href: osrc("docs/live-update.md") },
-          { label: "Containerfile.base", href: osrc("Containerfile.base") },
+          { label: "docs/nixos/update-client.md", href: osrc("docs/nixos/update-client.md") },
         ]}>
-          <code>rime update</code> checks the image's cosign signature against Rime's build identity before it deploys anything. The Shell is built into the image, so the desktop moves forward and back with the system. A part switched over live is checked once it runs, and put back if the check fails. Updates never run on their own: you start them.
+          <code>rime update</code> checks the release's signature against Rime's build identity before it installs anything. The Shell is part of the system, so the desktop moves forward and back with the system. A part switched over live is checked once it runs, and put back if the check fails. Updates never run on their own: you start them.
         </Evidence>
         <a href="/system" class="more">How the system works <Icon name="arrow-right" size={16} /></a>
       </div>
@@ -112,10 +112,10 @@ const osrc = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
       <div class="stack">
         <p class="lead">Rime runs coding agents as sessions the system keeps track of. Type <code>a</code> and Claude Code, Codex, OpenCode, Gemini or Kimi starts in a sandbox that holds your project and nothing else. The Agent Center puts every session that needs you at the top. When an agent needs the system changed, it asks, and you approve it at the machine.</p>
         <ul class="agent-facts">
-          <li><strong>Root only when you say so.</strong> A closed list of eight requests, each approved with your password, never from inside the agent's terminal. Lifting a session's sandbox takes your administrator password too, and has a time limit.</li>
+          <li><strong>Root only when you say so.</strong> A closed list of eight requests, each approved by you at the machine, never from inside the agent's terminal. Lifting a session's sandbox takes your administrator password too, and has a time limit.</li>
           <li><strong>Credentials it can use, never read.</strong> Git pushes and deploys run through a root broker that does the work itself and returns only the result, never the credential.</li>
           <li><strong>Close the lid, keep working.</strong> A laptop with live sessions stays awake with the lid shut, VPN included, and still suspends if it gets too hot or too low.</li>
-          <li><strong>Rime Remote</strong> puts the sessions on your Android phone: watch, reply, pause, stop, start. It also brings the phone's notifications, messages, calls and photos to the computer. It is end-to-end encrypted; the relay carries only ciphertext. {remote ? <a href="/agents#remote">Get it for Android</a> : "The app is finished but not yet released."}</li>
+          <li><strong>Rime Remote</strong> puts the sessions on your Android phone: watch, reply, pause, stop, start. It also brings the phone's notifications, messages, calls and photos to the computer. It is end-to-end encrypted; the relay carries only ciphertext. {remote && <a href="/agents#remote">Get it for Android</a>}</li>
         </ul>
         <p><a href="/agents" class="more">Everything about agents on Rime <Icon name="arrow-right" size={16} /></a></p>
       </div>
@@ -183,16 +183,16 @@ const osrc = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
       <div class="work">
         <article class="work-row">
           <h3>Three ways to arrange windows</h3>
-          <p>Rime Tiling (Hyprland) is the default. Rime Scrolling (niri) and Rime Floating (labwc) are one choice away at the login screen, with the same Shell on top.</p>
+          <p>Rime Tiling (Hyprland) is the default. Rime Scrolling (niri) and Rime Floating (labwc) are one choice away at the login screen, with the same Shell on top. GNOME, KDE Plasma and COSMIC can be added beside them.</p>
         </article>
         <article class="work-row">
           <h3>Packages that don't block updates</h3>
-          <p>Extra packages go into a system extension beside the image, not into it, so updates and rollback keep working. Flathub apps install by their ID.</p>
+          <p>Extra software goes beside the system, not into it, so updates and rollback keep working. Flathub apps install by their ID.</p>
           <CommandChip cmd="sudo rime install htop" />
         </article>
         <article class="work-row">
           <h3>Development capsules</h3>
-          <p>Rootless containers for other distributions and toolchains, with GPU access when you ask for it.</p>
+          <p>Rootless containers for other distributions and toolchains, with GPU access when you ask for it. On the NixOS edition they need <code>sudo rime install podman</code> first.</p>
           <CommandChip cmd="rime env create fedora" />
         </article>
         <article class="work-row">
@@ -202,7 +202,7 @@ const osrc = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
         </article>
         <article class="work-row">
           <h3>Ready when you log in</h3>
-          <p>Firefox, Thunar, mpv and the codecs, printing, input methods and the Orca screen reader are in the image. Toolchains come per project from <code>rime env</code>. The Claude and ChatGPT desktop apps install with one command, checked against their makers' signing keys pinned in Rime.</p>
+          <p>Firefox, Thunar, mpv and the codecs, printing, input methods and the Orca screen reader are there from the start. The Claude desktop app installs with one command, checked against its maker's signing key pinned in Rime.</p>
           <CommandChip cmd="sudo rime install claude-desktop" />
         </article>
         <article class="work-row">

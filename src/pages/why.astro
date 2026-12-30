@@ -46,7 +46,7 @@ const n = (i: number) => `<a href="#src-${i}" class="fn" aria-label="source ${i}
   <header class="container page-hero">
     <p class="eyebrow">Why Rime</p>
     <h1>What Rime puts together.</h1>
-    <p class="lead">Other distributions do parts of what Rime does, and some do those parts better. What Rime offers is all of it as one system: the image, the desktop, the agents and the games are built together, checked before they arrive, and updated in one step. Here is what that means, how it compares, and where Rime is still young.</p>
+    <p class="lead">Other distributions do parts of what Rime does, and some do those parts better. What Rime offers is all of it as one system: the base, the desktop, the agents and the games are built together, checked before they arrive, and updated in one step. Here is what that means, how it compares, and where Rime is still young.</p>
   </header>
 
   <section class="container section-tight" id="one" aria-labelledby="one-h">
@@ -54,11 +54,11 @@ const n = (i: number) => `<a href="#src-${i}" class="fn" aria-label="source ${i}
     <div class="grid-2">
       <article>
         <h3>The desktop moves with the system</h3>
-        <p class="muted">Rime Shell is built into the image, not installed on top of it. An update that changes the desktop and the system changes both at once, and a rollback takes both back together.</p>
+        <p class="muted">Rime Shell is built into the system, not installed on top of it. An update that changes the desktop and the system changes both at once, and a rollback takes both back together.</p>
       </article>
       <article>
         <h3>One command updates everything</h3>
-        <p class="muted"><code>sudo rime update</code> checks the next image's signature, stages it, rebuilds your extra packages against it, and updates Flatpaks and firmware. Nothing updates on its own while you work.</p>
+        <p class="muted"><code>sudo rime update</code> checks the next release's signature, puts it beside the running one, and updates the software you added, Flatpaks and firmware. Rime tells you when an update is waiting; nothing installs on its own.</p>
       </article>
       <article>
         <h3>The agents know the machine</h3>
@@ -78,50 +78,50 @@ const n = (i: number) => `<a href="#src-${i}" class="fn" aria-label="source ${i}
   <section class="container-wide section-tight" id="compare" aria-labelledby="cmp-h">
     <div class="container-inner">
       <h2 id="cmp-h" class="h2s">How it compares</h2>
-      <p class="muted cmp-lead">Topic by topic, against the distributions people usually weigh Rime against. Every statement about another distribution links to its own documentation or code; numbers in the table are the sources at the end of the page, checked on 29 September 2026.</p>
+      <p class="muted cmp-lead">Topic by topic, against the distributions people usually weigh Rime against. Every statement about another distribution links to its own documentation or code; numbers in the table are the sources at the end of the page, checked on 29 September 2026. The Rime column was checked again on 30 December 2026.</p>
     </div>
     <table class="compare" role="table">
       <thead><tr role="row"><th scope="col" role="columnheader">Topic</th><th scope="col" role="columnheader">Rime</th><th scope="col" role="columnheader">Elsewhere</th><th scope="col" role="columnheader">Where that leaves Rime</th></tr></thead>
       <tbody>
         <tr role="row">
           <th scope="row" role="rowheader">Updates and rollback</th>
-          <td role="cell" data-label="Rime">One image, staged beside the running one; the previous image is kept, and <code>rime pin</code> keeps more. Updates only when you start them.</td>
+          <td role="cell" data-label="Rime">One system, staged beside the running one. Rime is built on NixOS now, keeps the newest three systems and any you pin, and lists them in the boot menu. Updates install only when you start them.</td>
           <td role="cell" data-label="Elsewhere">Fedora Atomic keeps the previous deployment to roll back to <Fragment set:html={n(1)} />. Bazzite can rebase to any build from the last 90 days <Fragment set:html={n(2)} />. NixOS lists every generation in the boot menu <Fragment set:html={n(3)} />, and openSUSE rolls back through snapshots <Fragment set:html={n(4)} />. Universal Blue updates automatically, and waits when the battery is low or the machine is busy <Fragment set:html={n(5)} />.</td>
-          <td role="cell" data-label="Where that leaves Rime">Level with Fedora Atomic. NixOS and openSUSE keep more points to go back to; Universal Blue automates more.</td>
+          <td role="cell" data-label="Where that leaves Rime">The going back comes from NixOS, and plain NixOS or openSUSE can keep more points. Universal Blue automates more.</td>
         </tr>
         <tr role="row">
           <th scope="row" role="rowheader">Checking what you install</th>
-          <td role="cell" data-label="Rime">A keyless cosign signature tied to Rime's own build workflow, a signed bill of materials, and a gate in <code>rime update</code> that refuses an unsigned image and says why.</td>
+          <td role="cell" data-label="Rime">A keyless signature tied to Rime's own build workflow, and a gate in <code>rime update</code> that refuses an unsigned release and says why. The image-based edition also has a signed bill of materials.</td>
           <td role="cell" data-label="Elsewhere">Universal Blue signs its images, publishes a bill of materials and SLSA build provenance, and enforces signatures through the container policy <Fragment set:html={n(6)} /> <Fragment set:html={n(7)} />. Fedora's own container images are unsigned, and the default policy accepts any image <Fragment set:html={n(8)} />. NixOS and Vanilla OS work on reproducible images <Fragment set:html={n(9)} /> <Fragment set:html={n(10)} />.</td>
-          <td role="cell" data-label="Where that leaves Rime">Universal Blue is ahead on the supply chain, NixOS and Vanilla OS on reproducibility. Rime's addition is the readout before you update.</td>
+          <td role="cell" data-label="Where that leaves Rime">Universal Blue is ahead on the supply chain, NixOS and Vanilla OS on reproducibility. Rime's addition is saying what it checked, and why it refused.</td>
         </tr>
         <tr role="row">
           <th scope="row" role="rowheader">Installing more software</th>
-          <td role="cell" data-label="Rime">A system extension, built on your machine, from Fedora, RPM Fusion and COPR packages or a local <code>.rpm</code>, <code>.deb</code> or AppImage, whose install scripts never run. Flathub apps by ID. <code>rime resolve</code> says which way fits.</td>
+          <td role="cell" data-label="Rime">One command, <code>rime install</code>: names from Rime's own catalogue, then Flathub. It does not take <code>.rpm</code>, <code>.deb</code> or AppImage files; the image-based edition does, along with Fedora and COPR packages.</td>
           <td role="cell" data-label="Elsewhere">Fedora Atomic layers packages with rpm-ostree, alongside Toolbox and Flatpak <Fragment set:html={n(1)} />. System extensions are not new: fedora-sysexts and KDE Linux use them <Fragment set:html={n(11)} /> <Fragment set:html={n(12)} />. Universal Blue images add Homebrew <Fragment set:html={n(13)} />.</td>
-          <td role="cell" data-label="Where that leaves Rime">Not a new mechanism. Rime adds <code>.deb</code> and AppImage files to the same extension, and one command that tells you how to install something.</td>
+          <td role="cell" data-label="Where that leaves Rime">Not a new mechanism, and a much shorter list than Fedora's or NixOS's own. Anything in neither the catalogue nor Flathub goes in a <code>rime env</code> container.</td>
         </tr>
         <tr role="row">
           <th scope="row" role="rowheader">Gaming</th>
-          <td role="cell" data-label="Rime">Rime's own build of the CachyOS kernel with the BORE scheduler, and NTSYNC loaded for Windows games. The NVIDIA driver is in every image, with its kernel modules signed for Secure Boot, for GTX 16 and RTX 20 cards and newer. AMD and Intel run on Mesa.</td>
+          <td role="cell" data-label="Rime">Rime's own build of the CachyOS kernel with the BORE scheduler, and NTSYNC loaded for Windows games. The NVIDIA driver is in every release, with its kernel modules signed for Secure Boot, for GTX 16 and RTX 20 cards and newer. AMD and Intel run on Mesa.</td>
           <td role="cell" data-label="Elsewhere">CachyOS builds kernels tuned for newer CPUs and offers a scheduler switcher, with no sched-ext scheduler by default <Fragment set:html={n(14)} />. Bazzite turns LAVD on by default only on its handheld images <Fragment set:html={n(15)} />, and SteamOS 3.8 makes it opt-in <Fragment set:html={n(16)} />. Fedora's kernel supports sched-ext, but few schedulers are packaged <Fragment set:html={n(17)} />.</td>
-          <td role="cell" data-label="Where that leaves Rime">CachyOS tunes its kernel further, and Bazzite has far more players. Rime's claim is narrower: the kernel, NTSYNC and a signed NVIDIA driver come set up in one image. NVIDIA cards older than the GTX 16 series get no driver on Rime.</td>
+          <td role="cell" data-label="Where that leaves Rime">CachyOS tunes its kernel further, and Bazzite has far more players. Rime's claim is narrower: the kernel, NTSYNC and a signed NVIDIA driver come set up in one system. NVIDIA cards older than the GTX 16 series get no driver on Rime.</td>
         </tr>
         <tr role="row">
           <th scope="row" role="rowheader">Coding agents and AI</th>
-          <td role="cell" data-label="Rime">An agent runtime in every install: sandboxed sessions, privilege requests approved at the machine, a credential broker, the lid kept open for live work. Claude Code and the Claude and ChatGPT desktop apps install with one command, the desktop apps checked against their makers' signing keys pinned in Rime.</td>
+          <td role="cell" data-label="Rime">An agent runtime in every install: sandboxed sessions, privilege requests approved at the machine, a credential broker, the lid kept open for live work. Claude Code and the Claude desktop app install with one command, the desktop app checked against its maker's signing key pinned in Rime.</td>
           <td role="cell" data-label="Elsewhere">Bluefin installs AI tools when you ask <Fragment set:html={n(13)} />. Fedora packages an MCP server for looking into the system <Fragment set:html={n(18)} />. Ubuntu 26.04 turns nothing on by default <Fragment set:html={n(19)} />.</td>
           <td role="cell" data-label="Where that leaves Rime">Of the distributions checked, only Rime ships an agent runtime with a permission model. It is also the newest part of Rime.</td>
         </tr>
         <tr role="row">
           <th scope="row" role="rowheader">Your phone</th>
-          <td role="cell" data-label="Rime">Rime Remote: your agent sessions on an Android phone, end-to-end encrypted. Watch, reply, pause, stop and start; approving anything root is left to the machine. {remote ? `Version ${remote.versionName.split("+")[0]}, released.` : "Finished, not yet released."}</td>
+          <td role="cell" data-label="Rime">Rime Remote: your agent sessions on an Android phone, end-to-end encrypted. Watch, reply, pause, stop and start; approving anything root is left to the machine. It also carries the phone's notifications, messages, calls, photos, files and clipboard. {remote && `Version ${remote.versionName.split("+")[0]}.`}</td>
           <td role="cell" data-label="Elsewhere">KDE Connect and GSConnect link a phone to the desktop for files, notifications and input <Fragment set:html={n(20)} />.</td>
-          <td role="cell" data-label="Where that leaves Rime">{remote ? "Different jobs: KDE Connect links a phone to the desktop in general and has for years; Rime Remote does one thing, your agents, and is at its first release." : "Nothing to compare until the app is out."}</td>
+          <td role="cell" data-label="Where that leaves Rime">KDE Connect has linked phones to desktops for years, on far more systems. Rime Remote covers much of the same ground on Rime only, and adds the agents.</td>
         </tr>
         <tr role="row">
           <th scope="row" role="rowheader">The desktop</th>
-          <td role="cell" data-label="Rime">One Shell on Hyprland, niri and labwc, and the same design on the login screen, lock screen and boot splash, coloured from your wallpaper.</td>
+          <td role="cell" data-label="Rime">One Shell on Hyprland, niri and labwc, and the same design on the login screen, lock screen and boot splash, coloured from your wallpaper. GNOME, KDE Plasma and COSMIC can be added beside it.</td>
           <td role="cell" data-label="Elsewhere">GNOME, KDE Plasma and COSMIC (in Pop!_OS 24.04 <Fragment set:html={n(21)} />) are complete desktops with years of work behind them and far more users.</td>
           <td role="cell" data-label="Where that leaves Rime">Rime's desktop is more of a single design, and much younger.</td>
         </tr>
@@ -135,10 +135,11 @@ const n = (i: number) => `<a href="#src-${i}" class="fn" aria-label="source ${i}
     <ul class="facts">
       <li><strong>It is new and small.</strong> Rime OS's history starts in July 2026, and it has been tested on a handful of machines. Bazzite alone reports tens of thousands of active devices <Fragment set:html={n(22)} />.</li>
       <li><strong>No certified hardware.</strong> Framework and the Ubuntu Certified programme test specific laptops with Ubuntu and Fedora <Fragment set:html={n(23)} /> <Fragment set:html={n(24)} />. Rime has no such list yet.</li>
-      <li><strong>One update channel.</strong> Every build of Rime's main branch that passes CI is what every machine updates to. There is no slower stable channel yet.</li>
+      <li><strong>One update channel.</strong> Every published release goes to every machine. There is no slower stable channel yet.</li>
+      <li><strong>It has just changed its base.</strong> Rime moved from a Fedora image to NixOS in December 2026. The installer still installs the image, and the first updates move it. Some disk layouts can't move, and image updates end on {SITE.imageEditionUntil}. <a href="/docs/nixos">The move</a></li>
       <li><strong>No automatic rollback.</strong> Going back is one command and a reboot; nothing notices a bad boot and does it for you yet.</li>
       <li><strong>Secure Boot and encryption.</strong> Rime's kernel does not enforce module signatures or lockdown under Secure Boot; Fedora's kernel does. TPM unlock is offered only with Secure Boot enforcing, and an encrypted install on real hardware has not been verified end to end. Ubuntu 26.04 ships TPM-backed encryption as a supported feature <Fragment set:html={n(25)} />.</li>
-      {remote ? <li><strong>Rime Remote is at its first release.</strong> Version {remote.versionName.split("+")[0]}, for Android only; there is no iPhone app.</li> : <li><strong>Rime Remote is not released.</strong> The phone app is finished but has no public build yet.</li>}
+      <li><strong>Rime Remote is Android only.</strong> {remote && `It is at version ${remote.versionName.split("+")[0]}. `}There is no iPhone app.</li>
     </ul>
     <Evidence links={[{ label: "docs/update-channels.md", href: os("docs/update-channels.md") }, { label: "docs/rollback.md", href: os("docs/rollback.md") }, { label: "docs/disk-encryption.md", href: os("docs/disk-encryption.md") }]}>
       Each of these is in Rime's own documentation, not only on this page.

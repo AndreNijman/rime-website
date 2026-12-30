@@ -1,17 +1,55 @@
 ---
 title: "Installing software"
-description: "rime install for Fedora packages, Flatpaks, local .rpm, .deb and AppImage files, COPRs and capsules, and what it refuses."
+description: "What rime install accepts on each edition: Rime's catalogue and Flathub on NixOS; Fedora packages, local files and COPRs on the image-based edition. Plus capsules."
 section: "Use"
 order: 30
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/docs/packages.md"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/rimed/rime/src/main.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/files/system/libexec/rime-pkg"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/README.md"
-verified: "rime-os@2d9c5438a"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/packages.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/main.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/libexec/rime-pkg"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/README.md"
+verified: "rime-os@865a3f478"
 ---
 
-## The commands
+## On the NixOS edition
+
+```sh
+sudo rime install htop              # a name from Rime's catalogue
+sudo rime install org.gimp.GIMP     # a reverse-DNS id installs the Flatpak from Flathub
+sudo rime remove htop
+rime search wireshark               # the catalogue and Flathub
+rime pkg list                       # what you asked for
+sudo rime pkg rollback              # the previous set
+```
+
+`rime install` looks in Rime's own catalogue first, then on Flathub. The catalogue
+is short. It holds:
+
+- **command-line tools**, such as `htop`, `neovim`, `android-tools`,
+  `wireguard-tools`, `usbutils`, `clang`, `go`, `rust` and `java`;
+- **apps**, such as `claude-desktop`, `helium`, `equibop`, `wine` and
+  `llama-cpp`, and short names for Flatpaks, such as `gimp`, `blender`,
+  `libreoffice`, `obs-studio`, `discord`, `spotify` and `zen`;
+- **`claude-code`**, which npm delivers;
+- **features of the system**: `steam`, `gamescope` and `gamemode`; `podman`,
+  `docker`, `qemu` and `libvirt`; and the desktops `gnome`, `kde` and `cosmic`.
+
+**`chatgpt` is in the catalogue but cannot be installed at the moment.** The check
+of its maker's signature fails, and Rime refuses it.
+
+What it does not take: `.rpm`, `.deb` and AppImage files, Fedora packages, COPRs,
+and `github:OWNER/REPO`. For software that is on neither list, use a
+[capsule](#capsules-software-that-expects-a-mutable-system). Install podman
+first:
+
+```sh
+sudo rime install podman
+```
+
+Everything from here to [Flatpaks](#flatpaks) describes the **image-based
+edition**. [The move to NixOS](/docs/nixos) says which one you have.
+
+## On the image-based edition
 
 ```sh
 sudo rime install android-tools     # a package from Fedora, RPM Fusion or an enabled COPR
@@ -185,9 +223,9 @@ COPR or a Flatpak, use that instead.
 
 ## Flatpaks
 
-Flathub is the only Flatpak remote Rime configures, added at first boot. Zen
-Browser is installed from it at first boot; Firefox stays the default browser.
-Bazaar, a graphical store for Flatpaks, is in the image.
+Flathub is the only Flatpak remote Rime configures, added at first boot. Firefox
+is the default browser, and no Flatpak is installed for you. Bazaar, a graphical
+store for Flatpaks, comes with Rime.
 
 `rime update` also updates Flatpak applications, system-wide and for you. Skip
 that with `--skip-flatpak`.
@@ -214,5 +252,6 @@ rime env rm ubuntu
 `rime install --source capsule NAME` also installs into a capsule, and it is the
 one form of `rime install` that runs without `sudo`.
 
-Capsules are built on distrobox and podman. They are not a security boundary:
+Capsules are built on distrobox and podman, which the NixOS edition has only
+after `sudo rime install podman`. They are not a security boundary:
 a capsule can reach your files.

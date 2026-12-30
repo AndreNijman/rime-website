@@ -4,35 +4,70 @@ description: "What sudo rime update does, in order, every flag it takes, and wha
 section: "Use"
 order: 10
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/rimed/rime/src/main.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/rimed/rime/src/ops.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/README.md"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/docs/trust-enforcement.md"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/docs/update-channels.md"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/files/system/libexec/rime-boot-migrate"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/Containerfile.core"
-  - "https://github.com/AndreNijman/rime-os/blob/a1128b8ba/docs/live-update.md"
-verified: "rime-os@2d9c5438a"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/main.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/ops.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/README.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/trust-enforcement.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/update-channels.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/libexec/rime-boot-migrate"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/Containerfile.core"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/live-update.md"
+verified: "rime-os@865a3f478"
 ---
 
 ## The short version
 
 ```sh
-sudo rime update          # download and stage the newest image, then packages, Flatpaks, firmware
-sudo systemctl reboot     # start the new image
-sudo rime rollback        # if something broke: go back to the previous image at the next boot
+sudo rime update          # the newest release, then your software, Flatpaks and firmware
+sudo systemctl reboot     # start it, if the update says a restart is needed
+sudo rime rollback        # if something broke: go back to the previous one at the next boot
 ```
 
-Rime is one signed system image. An update downloads the new image beside the
-one you are running and stages it; you use all of it after a restart. When it
-can, `rime update` also switches some parts over straight away (see
-[What changes without a restart](#what-changes-without-a-restart)). Nothing updates
-on its own: the image masks the automatic update timer it inherits from Fedora,
-so every update is one you started.
-
-The OS, the kernel, the graphics drivers, Rime Shell, the login screen and the
-boot splash all ship in that image, so they update together and roll back
+Rime is one signed system. An update puts the new release beside the one you are
+running, and switches over what it safely can straight away. The rest waits for a
+restart. The OS, the kernel, the graphics drivers, Rime Shell, the login screen
+and the boot splash belong to one release, so they update together and roll back
 together. Rime Shell has no updater of its own.
+
+Rime looks for a new release shortly after it starts and every six hours, and
+tells you when there is one. It never installs one on its own.
+
+`rime update` works differently inside the two editions of Rime.
+[The move to NixOS](/docs/nixos) says which one you have.
+
+## On the NixOS edition
+
+`sudo rime update`, in order:
+
+1. **Reads the signed channel document**, which names the current release, then
+   that release's own signed list of parts. Both must carry the signature of
+   Rime's release workflow.
+2. **Downloads only the parts you don't have**, as small differences where it
+   can. Every part must match its hash in the release and carry the signature of
+   Rime's or NixOS's build cache.
+3. **Installs the release for the next start**, and switches it over live when
+   that is safe. It does not do so while a game runs or the screen is locked. A
+   new kernel, NVIDIA driver, glibc or systemd always waits for the restart.
+4. **Updates the rest:** software from `rime install`, Flatpak apps and firmware.
+
+| Flag | What it does |
+|---|---|
+| `--check` | Report what is available. Installs nothing. |
+| `--plan` | Show what the update would do. |
+| `--download-only` | Fetch the release and stop. |
+| `--no-live` | Leave everything for the next start. |
+| `--no-deltas` | Download whole parts instead of differences. |
+| `--pin RELEASE`, `--unpin` | Stay on one release, or follow the channel again. |
+| `--skip-firmware`, `--skip-flatpak` | Leave those out. |
+
+`rime live status` says what was switched over and what waits for a restart. To
+undo an update, use `sudo rime rollback`; `rime live apply` and
+`rime live rollback` belong to the image-based edition.
+
+The rest of this page describes the **image-based edition**, down to
+[How much it downloads](#how-much-it-downloads). On that edition `rime update`
+also performs the [move to NixOS](/docs/nixos), once the machine is on the newest
+image.
 
 On a machine installed from an APEX-OS ISO (v2.1.0 or older) that has not
 taken its first update yet, the command is `apex`, and that first update needs
@@ -40,7 +75,7 @@ extra steps. See
 [Installed from an APEX-OS ISO](/docs/install#installed-from-an-apex-os-iso). `apex` keeps working on Rime as another name for
 `rime`, and prints a one-line note when you use it.
 
-## What changes without a restart
+## What changes without a restart (image-based)
 
 After the new image is checked and staged, `rime update` works out which parts
 of it can run now, and switches only those over:
@@ -70,7 +105,7 @@ sudo rime live rollback   # put the switched parts back
 Machines installed with the composefs storage backend do not switch anything
 over yet; everything waits for the restart.
 
-## Before you update
+## Before you update (image-based)
 
 ```sh
 sudo rime update --check   # is there an update? downloads nothing
@@ -83,7 +118,7 @@ tag your machine follows, fetches the signature for whatever that tag points at
 now, and prints the decision `rime update` would reach. It exits 1 if the update
 would be refused.
 
-## What `sudo rime update` does, in order
+## What `sudo rime update` does, in order (image-based)
 
 1. **Checks the last update.** If the machine came back from its previous update
    with a regression, it stops here. See *The regression stop* below.
@@ -94,13 +129,8 @@ would be refused.
    anything. See [Update channels](/docs/channels).
 4. **Records what is running**, so the next update can tell whether this one
    caused a problem.
-5. **Tries to move the boot path.** Installs from the published ISO boot GRUB.
-   If the machine passes a safety precheck, the update converts it in place to
-   systemd-boot, keeps GRUB as a fallback, and changes nothing else in the image
-   on that run. The precheck refuses with Secure Boot on, on a disk whose boot
-   partition belongs to Windows, when space is short, when an update is already
-   staged, or after a previous attempt failed. A refusal is not an error: the
-   machine stays on GRUB. `rime boot status` says which path this machine is on.
+5. **Moves the machine to NixOS**, if no newer image is waiting and the machine
+   can move. The update then ends there. See [The move to NixOS](/docs/nixos).
 6. **Stages the new image** with `bootc upgrade`. A machine still following an
    `apex-os` tag moves to the `rime-os` name instead (see below).
 7. **Updates the rest:** the packages you added with `rime install`, then
@@ -110,7 +140,7 @@ would be refused.
 If rpm-ostree layered packages block the image step, the update says so and
 points at `sudo rime pkg adopt`. See [Installing software](/docs/packages).
 
-## Flags
+## Flags (image-based)
 
 | Flag | What it does |
 |---|---|
@@ -123,7 +153,7 @@ points at `sudo rime pkg adopt`. See [Installing software](/docs/packages).
 | `--allow-unverified` | Deploy once even though the image's signature does not verify. It prints the full refusal first. |
 | `--fsync` | Keep ostree's per-object fsync on during the download. About half the speed (8 MiB/s against 14.6 MiB/s, measured), in exchange for durability if power fails mid-update. |
 
-## After the update
+## After the update (image-based)
 
 Restart to use the new image:
 

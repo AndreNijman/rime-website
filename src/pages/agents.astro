@@ -1,8 +1,7 @@
 ---
 // /agents (spec §6.4): the agent runtime, its permission model, the Agent
-// Center and Rime Remote (released 2026-09-29, the download read from
-// content/downloads.json) — only what rime-os@a1128b8ba and the Shell the site
-// pins actually do. Where rime-os's own README says more (phone "approvals",
+// Center and Rime Remote (the download read from content/downloads.json):
+// only what the rime-os and Shell revisions in SITE.pinned actually do. Where rime-os's own README says more (phone "approvals",
 // "off until you turn it on", "no server of ours in the middle"), the code
 // wins and this page says what the code does.
 import Base from "../layouts/Base.astro";
@@ -16,16 +15,16 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
 const sh = (p: string) => `${SITE.repos.shell}/blob/${SITE.pinned.shell}/${p}`;
 const AGENTS = ["Claude Code", "Codex", "OpenCode", "Gemini CLI", "Kimi CLI"];
 ---
-<Base title="Agents" description="Rime runs command-line coding agents as sessions the system tracks: sandboxed by default, root only with your password, with the ones that need you first, credentials they can use but never read, and Rime Remote on your phone.">
+<Base title="Agents" description="Rime runs command-line coding agents as sessions the system tracks: sandboxed by default, root only when you approve it, with the ones that need you first, credentials they can use but never read, and Rime Remote on your phone.">
   <header class="container page-hero">
     <p class="eyebrow">Agents</p>
     <h1>Coding agents, run by the system.</h1>
-    <p class="lead">Claude Code, Codex, OpenCode, Gemini and Kimi run on Rime as sessions the operating system keeps track of. Each one starts in a sandbox, none of them can become root without your password, and the ones waiting for you are always at the top of the list.</p>
+    <p class="lead">Claude Code, Codex, OpenCode, Gemini and Kimi run on Rime as sessions the operating system keeps track of. Each one starts in a sandbox, none of them can become root unless you approve it, and the ones waiting for you are always at the top of the list.</p>
   </header>
 
   <section class="container-wide agents-stage" aria-label="The Agent Center">
     <ProductStage id="agents-stage" tour acts={["dashboard", "agents"]} still="agents" label="Recording of the Rime Shell Agent Center"
-      caption="The real Agent Center, the Dashboard's Agents tab, recorded from Rime Shell. Click Agents, or the Dashboard's tabs. The sessions are a fixture; everything drawn is the Shell's." />
+      caption={`The real Agent Center, recorded from Rime Shell in ${SITE.recorded.when}, when Agents was a tab of its own; it is under More now. Click Agents, or the Dashboard's tabs. The sessions are a fixture; everything drawn is the Shell's.`} />
   </section>
 
   <section class="container section-tight" id="sessions" aria-labelledby="s-h">
@@ -53,7 +52,7 @@ const AGENTS = ["Claude Code", "Codex", "OpenCode", "Gemini CLI", "Kimi CLI"];
     <div class="split-2">
       <div>
         <h2 id="c-h" class="h2s">What needs you comes first</h2>
-        <p class="muted">The Agents tab of the Dashboard is the Agent Center. A privilege request waiting for your decision sits at the top, then every session that is waiting for you or needs a permission, then the rest, most recently active first. Each row says which project and worktree the agent is in, how long it has been running, what it started, and, for Claude, the model, how much context is used, and how much of your five-hour and seven-day allowance is left.</p>
+        <p class="muted">The Agent Center is a page of the Dashboard, under More. A privilege request waiting for your decision sits at the top, then every session that is waiting for you or needs a permission, then the rest, most recently active first. Each row says which project and worktree the agent is in, how long it has been running, what it started, and, for Claude, the model, how much context is used, and how much of your five-hour and seven-day allowance is left.</p>
       </div>
       <div class="stack">
         <ul class="facts">
@@ -96,7 +95,7 @@ const AGENTS = ["Claude Code", "Codex", "OpenCode", "Gemini CLI", "Kimi CLI"];
     <div class="split-2">
       <div>
         <h2 id="p-h" class="h2s">Root only when you say so, at the machine.</h2>
-        <p class="muted">Inside a session <code>sudo</code> does not work: no process in it can gain privileges. When an agent needs something from the system, it asks, in a closed vocabulary of eight requests (install, remove, upgrade, rebuild or roll back packages, pin, roll back the system, update). There is no request that runs a command. The agent waits, the request appears at the top of the Agent Center, and you approve it with your own password.</p>
+        <p class="muted">Inside a session <code>sudo</code> does not work: no process in it can gain privileges. When an agent needs something from the system, it asks, in a closed vocabulary of eight requests (install, remove, upgrade, rebuild or roll back packages, pin, roll back the system, update). There is no request that runs a command. The agent waits, the request appears at the top of the Agent Center, and you approve it from your own terminal. On the image-based edition <code>sudo</code> asks for your password there; on the NixOS edition an administrator's terminal doesn't ask.</p>
         <p class="muted">One thing sits outside the list, for when you need it: break-glass lifts one session's sandbox so it can become root. It takes your administrator password every time, cannot be granted from a remote or inactive session, and lasts an hour at most: when it runs out, the session ends.</p>
       </div>
       <div class="stack">
@@ -167,8 +166,8 @@ issue-221  agent/issue-221  2f +19/-3    1 file(s)  failed  would conflict</code
         <p class="muted">Rime reaches your other machines over your own SSH configuration. Run a build on the desktop from the laptop, or start, list and attach to agent sessions on another Rime machine as if they were local. The Agent Center lists them under Remote devices.</p>
       </div>
       <div class="stack">
-        <CommandChip cmd="rime host run katana -- make -j20" />
-        <CommandChip cmd="rime agent list --host katana" />
+        <CommandChip cmd="rime host run desktop -- make -j20" />
+        <CommandChip cmd="rime agent list --host desktop" />
       </div>
     </div>
   </section>
@@ -199,7 +198,7 @@ issue-221  agent/issue-221  2f +19/-3    1 file(s)  failed  would conflict</code
   <section class="container section-tight" id="limits" aria-labelledby="x-h">
     <h2 id="x-h" class="h2s">What agents on Rime don't get</h2>
     <ul class="limits">
-      <li><strong>Root, unless you give it.</strong> Not by asking, not from a phone. You approve each privileged operation with your password, at the machine.</li>
+      <li><strong>Root, unless you give it.</strong> Not by asking, not from a phone. You approve each privileged operation yourself, at the machine.</li>
       <li><strong>Your credentials.</strong> They can use the ones you grant through the broker; they can never read them.</li>
       <li><strong>Your home directory.</strong> Only the project they were started in.</li>
       <li><strong>A guarantee against a kernel exploit.</strong> The sandbox is for mistakes, and Rime says so.</li>

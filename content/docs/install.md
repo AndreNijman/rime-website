@@ -4,24 +4,26 @@ description: "Download and check the installer, write it to a USB stick, and ins
 section: "Start"
 order: 10
 sources:
-  - "https://github.com/AndreNijman/rime-os/releases/tag/v3.1.0"
-  - "https://github.com/AndreNijman/rime-os/blob/7e125d2e0/installer/rime-install"
-  - "https://github.com/AndreNijman/rime-os/blob/7e125d2e0/installer/build-live-iso.sh"
-  - "https://github.com/AndreNijman/rime-os/blob/7e125d2e0/installer/rime-installer-gui"
-  - "https://github.com/AndreNijman/rime-os/blob/7e125d2e0/.github/workflows/build-installer-iso.yml"
+  - "https://github.com/AndreNijman/rime-os/releases/tag/v3.2.2"
+  - "https://github.com/AndreNijman/rime-os/blob/3bdb14ea8/installer/rime-install"
+  - "https://github.com/AndreNijman/rime-os/blob/3bdb14ea8/installer/build-live-iso.sh"
+  - "https://github.com/AndreNijman/rime-os/blob/3bdb14ea8/installer/rime-installer-gui"
+  - "https://github.com/AndreNijman/rime-os/blob/3bdb14ea8/.github/workflows/build-installer-iso.yml"
   - "https://github.com/AndreNijman/rime-os/releases/tag/v2.1.0"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/README.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/README.md"
   - "https://github.com/AndreNijman/rime-os/blob/1672d059/README.md"
   - "https://github.com/AndreNijman/rime-os/blob/1672d059/installer/build-live-iso.sh"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/docs/trust-enforcement.md"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/rimed/rime/src/trust.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/rimed/rime/src/ops.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/files/system/libexec/rime-migrate-from-apex"
-verified: "rime-os@f639de2fa"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/trust-enforcement.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/trust.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/ops.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/libexec/rime-migrate-from-apex"
+verified: "rime-os@865a3f478"
 ---
 
 The installer is a network installer: a small ISO that boots a live
-installer and downloads the signed Rime OS image while it installs. To install
+installer and downloads the signed Rime OS image while it installs. It installs
+Rime's image-based edition; your first updates then
+[move the machine to NixOS](/docs/nixos). To install
 beside Windows without a USB stick, use the
 [Rime installer for Windows](#from-windows-without-a-usb-stick) instead.
 
@@ -34,11 +36,11 @@ older)? Skip to [Installed from an APEX-OS ISO](#installed-from-an-apex-os-iso).
 - A USB stick of 4 GB or more. Writing the ISO erases it.
 - At least **12 GB** of disk. The installer refuses a smaller disk before it
   erases anything. Rime takes 5.4 GB once installed.
-- **20 GB recommended.** Rime keeps the previous version for rollback, and an
-  update that replaces the whole system downloads about 5 GB before it can
-  start. After one such update the system and its rollback copy take about
-  9 GB, so on a smaller disk the next one can stop with "Insufficient free
-  space" until you free some.
+- **50 GB recommended.** Rime keeps the previous version for rollback: after one
+  full update the system and its rollback copy take about 9 GB. The
+  [move to NixOS](/docs/nixos) then wants about 33 GB free. A smaller disk
+  works, but that machine cannot move, and image updates end on 21 January
+  2027.
 - A network connection for the whole install. The OS downloads during it.
 - About 30 minutes, most of it waiting.
 
@@ -53,11 +55,11 @@ The installer cannot handle three things yet:
 ## Download and check it
 
 Take both files from the [download page](/download) or the
-[v3.1.0 release](https://github.com/AndreNijman/rime-os/releases/tag/v3.1.0):
+[v3.2.2 release](https://github.com/AndreNijman/rime-os/releases/tag/v3.2.2):
 
 | File | Size | SHA-256 |
 |---|---|---|
-| `rime-os-netinstall-x86_64.iso` | 1,893,881,856 bytes | `5343270084faf45a2f7e962a52d3a8c8169bf1b3f412bbf071d06d106311d341` |
+| `rime-os-netinstall-x86_64.iso` | 1,986,983,936 bytes | `7fc69c27d8b3c53abbfe765f7b6f753dbeda0e2c80b67d14a9bb6e042c26b910` |
 | `rime-os-netinstall-x86_64.iso.sha256` | | |
 
 Check the download before you write it. A truncated ISO fails much later, in
@@ -130,8 +132,10 @@ the same release as the ISO) does the Windows half of an install and lets Rime's
 own installer do the rest:
 
 1. **Shrink C:.** Right-click Start, Disk Management, right-click `C:`,
-   *Shrink Volume*, at least 30,000 MB. Leave the space **Unallocated**: do not
-   create a volume in it.
+   *Shrink Volume*, at least 30,000 MB, or 50,000 MB to leave room for the
+   [move to NixOS](/docs/nixos). Leave the space **Unallocated**, or make an empty
+   partition in it: the installer takes either. It refuses a partition that
+   holds data.
 2. **Run the installer** (it asks for administrator rights) and choose that
    space. It downloads the ISO it was built for, checks its SHA-256, makes Rime
    its own boot partition in the space, and asks the firmware to start Rime's
@@ -161,8 +165,9 @@ Windows for you. Do that from Windows first:
    power buttons do*, untick **Turn on fast startup**. Fast Startup leaves the
    Windows partition half-hibernated, which is unsafe to resize.
 3. **Shrink C:.** Right-click Start, Disk Management, right-click `C:`,
-   *Shrink Volume*. Give Rime at least 10 GB; 18 GB leaves room for updates
-   (see [What you need](#what-you-need)).
+   *Shrink Volume*. Give Rime at least 10 GB; 18 GB leaves room for image
+   updates (see [What you need](#what-you-need)). A machine that shares its boot
+   partition with Windows cannot move to NixOS.
 4. **Create a partition in the free space.** Right-click the unallocated space,
    *New Simple Volume*, accept the defaults. The installer lists partitions,
    not unallocated space.
@@ -270,11 +275,11 @@ Log in with the account you created.
 
 ## Updates
 
-The installed machine follows `ghcr.io/andrenijman/rime-os:rime`. It starts on
-the exact build the installer was tested with, and `sudo rime update` brings it
-current. Every update, the first one included, is checked against the image's
-signature before it is staged. `rime trust --gate` shows what the next update
-would do without doing it. See [Updating](/docs/updating).
+The installed machine starts on the exact build the installer was tested with.
+`sudo rime update` and a restart bring it to the newest image. The next
+`sudo rime update` moves it to the NixOS edition, if the machine can move. Every
+update, the first one included, is checked against its signature before it is
+installed. See [Updating](/docs/updating) and [The move to NixOS](/docs/nixos).
 
 ## Installed from an APEX-OS ISO
 

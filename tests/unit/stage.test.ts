@@ -1,6 +1,6 @@
 // The published recordings (src/data/stage.json, scripts/build-stage.mjs):
 // what the stages need to exist, exists, and was recorded from the Shell the
-// site says it describes.
+// site says it shows.
 import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -16,8 +16,8 @@ const CORE = ["rest-dashboard", "dashboard-rest", "rest-network", "network-rest"
 const pub = (p: string) => join(__dirname, "../../public", p);
 
 describe("recorded stage", () => {
-  it("was recorded from the Shell revision the site pins", () => {
-    expect(stage.shell.startsWith(SITE.pinned.shell)).toBe(true);
+  it("was recorded from the Shell revision the site says it shows", () => {
+    expect(stage.shell.startsWith(SITE.recorded.shell)).toBe(true);
   });
 
   it("has every published scene, dark and light, with its stills and core transitions", () => {

@@ -4,13 +4,13 @@ description: "Your agent sessions on an Android phone, and the phone working wit
 section: "Use"
 order: 65
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/76c22bd8d/docs/remote.md"
-  - "https://github.com/AndreNijman/rime-os/blob/76c22bd8d/docs/android-app.md"
-  - "https://github.com/AndreNijman/rime-os/blob/76c22bd8d/android/signing-certificate.sha256"
-  - "https://github.com/AndreNijman/rime-os/blob/76c22bd8d/rimed/rime/src/remote.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/76c22bd8d/files/system/units/rime-remoted.service"
-  - "https://github.com/AndreNijman/rime-os/blob/76c22bd8d/relay/wrangler.jsonc"
-verified: "rime-os@76c22bd8d"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/remote.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/android-app.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/android/signing-certificate.sha256"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/remote.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/units/rime-remoted.service"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/relay/wrangler.jsonc"
+verified: "rime-os@865a3f478"
 ---
 
 ## What it is
@@ -32,7 +32,7 @@ Each one is off until you turn it on.
 
 It cannot approve anything that needs root. The phone shows what is waiting at
 the machine, and can revoke permissions already given, but the approval itself
-is always made at the computer, with your password. There is no setting that
+is always made at the computer. There is no setting that
 changes this.
 
 ## Install it
@@ -175,8 +175,11 @@ Rime Remote's service, `rime-remoted`, runs in every account and keeps one
 connection open to the relay. To turn it off for your account:
 
 ```sh
-systemctl --user disable --now rime-remoted
+systemctl --user mask --now rime-remoted.service
 ```
+
+A `disable` would last only until your next login, because the service is
+switched on for every account.
 
 It also starts Rime's agent runtime. If you still want agent sessions, or
 [Closing the lid](/docs/lid) to keep working, run `rime agent enable`.
