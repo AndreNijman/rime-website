@@ -1,0 +1,45 @@
+# Written by scripts/sync-releases.mjs, then corrected by hand: the title named
+# an installer that this release doesn't publish.
+schema: 1
+id: "2026.12.31.3"
+product: "rime"
+name: "Rime 2026.12.31.3"
+title: "The login screen no longer crashes once while the graphics driver starts"
+date: "2026-12-30T22:53:15Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "On some computers the login screen could crash once during start-up, because it opened before the graphics driver was ready. It now waits for the driver."
+predecessor: "2026.12.31.2"
+provenance:
+  osRevision: "0b99e304eb98effd9b83da5294f7e745411b065e"
+  shellRevision: "e8eccbbfe5aece413607ee0534110c0460e7d12d"
+  imageDigest: "sha256:7df662c7f44dc38e7509098dad111ee84bef57a6a6c9aed1e4bc491b9ad37407"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/52854801841"
+  iso: null
+  reissues: []
+highlights:
+  - "login-screen-waits-for-the-graphics-driver"
+changes:
+  - id: "login-screen-waits-for-the-graphics-driver"
+    area: "system"
+    kind: "fixed"
+    title: "The login screen no longer crashes once while the graphics driver starts"
+    summary: "On some computers the login screen could crash once during start-up, because it opened before the graphics driver was ready. It now waits for the driver."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/333"
+    breaking: false
+knownIssues: []
+rollback: null
