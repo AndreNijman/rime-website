@@ -1,23 +1,23 @@
 ---
 title: "Desktop sessions"
-description: "Rime Tiling, Rime Scrolling, Rime Floating, Rime Gaming Mode and Rime Safe Graphics: what each is, how to pick one, and what differs."
+description: "Rime Tiling, Scrolling, Floating, Gaming Mode and Safe Graphics, plus GNOME, KDE Plasma and COSMIC: what each is, how to pick one, and what differs."
 section: "Use"
 order: 40
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/README.md"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/Containerfile.base"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/files/desktop/rime-greet/GreetContext.qml"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/files/desktop/wayland-sessions/rime-gaming.desktop"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/docs/gaming-and-sessions.md"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/docs/recovery.md"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/files/desktop/labwc/rc.xml"
-  - "https://github.com/AndreNijman/rime-shell/blob/6289d1f8/README.md"
-  - "https://github.com/AndreNijman/rime-shell/blob/6289d1f8/src/services/compositor/CompositorService.qml"
-  - "https://github.com/AndreNijman/rime-shell/blob/6289d1f8/src/services/config_tab/KeybindService.qml"
-verified: "rime-os@2d9c5438a"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/README.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/Containerfile.base"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/desktop/rime-greet/GreetContext.qml"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/desktop/wayland-sessions/rime-gaming.desktop"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/gaming-and-sessions.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/recovery.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/desktop/labwc/rc.xml"
+  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/README.md"
+  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/src/services/compositor/CompositorService.qml"
+  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/src/services/config_tab/KeybindService.qml"
+verified: "rime-os@865a3f478"
 ---
 
-## The five sessions
+## Rime's five sessions
 
 | Session | What it is | Runs Rime Shell |
 |---|---|---|
@@ -27,7 +27,7 @@ verified: "rime-os@2d9c5438a"
 | **Rime Gaming Mode** | Steam Big Picture inside gamescope, with no desktop underneath. Appears after you install gamescope. | no |
 | **Rime Safe Graphics** | A minimal recovery desktop that renders on the CPU. | no |
 
-All five ship in the image except Gaming Mode's packages, which you install
+All five come with Rime except Gaming Mode's packages, which you install
 yourself. See [Gaming](/docs/gaming).
 
 ## Picking one at the login screen
@@ -93,9 +93,27 @@ Not available here: moving a window to another workspace from the shell, the
 scratchpad, the tiling layout indicator, the Filter tile, recording a shortcut
 by pressing it, and window picking for screenshots.
 
+## GNOME, KDE Plasma and COSMIC
+
+The [NixOS edition](/docs/nixos) can have other desktops beside Rime's own, any
+combination of them:
+
+```sh
+sudo rime install gnome
+sudo rime install kde
+sudo rime install cosmic
+sudo rime remove gnome
+```
+
+Settings, **System, Desktops** does the same. An installed desktop appears in the
+login screen's session list without a restart, and updates with Rime. Rime Shell
+does not run in it: you get that desktop's own panel, settings and shortcuts.
+
+The image-based edition does not have them.
+
 ## What is the same everywhere
 
-On all three desktops you get the top bar, the Dashboard, the notification and
+On Rime Tiling, Scrolling and Floating you get the top bar, the Dashboard, the notification and
 network panels, the volume and brightness display in the notch, the lock screen,
 the workspace indicator, idle inhibit (Caffeine), Night Light, screenshots and
 screen recording. Shortcuts are edited in one place, Settings, **Keybinds**, and

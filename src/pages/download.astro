@@ -26,7 +26,7 @@ const schema = [
   <section class="container dl-hero">
     <p class="eyebrow">Download</p>
     <h1>Get Rime.</h1>
-    <p class="lead">A network installer for 64-bit PCs. It downloads the signed system image while it installs. After that, <code>sudo rime update</code> takes each new release, checked against its signature first.</p>
+    <p class="lead">A network installer for 64-bit PCs. It downloads the signed system while it installs. After that, <code>sudo rime update</code> takes each new release, checked against its signature first.</p>
 
     <div class="dl-card">
       <div class="dl-main">
@@ -48,6 +48,7 @@ const schema = [
         <p class="caption">From GitHub's own record of the file, and it matches the published <code>.sha256</code>.</p>
       </div>
     </div>
+    <p class="caption measure">This installer puts down Rime's image-based edition. Run <code>sudo rime update</code> and restart until it says you are up to date: the first run brings the newest image, and the next one moves the machine to the NixOS edition, which is where Rime continues. <a href="/docs/nixos">The move to NixOS</a>.</p>
   </section>
 
   <section class="container section-tight" id="requirements" aria-labelledby="req-h">
@@ -56,7 +57,7 @@ const schema = [
         <h2 id="req-h">Requirements</h2>
         <dl class="req-list">
           <div><dt>Computer</dt><dd>A 64-bit PC with UEFI. Legacy BIOS can also boot the stick.</dd></div>
-          <div><dt>Disk</dt><dd>At least 12 GB (a 10 GB partition beside Windows). 20 GB recommended: Rime keeps the previous version for rollback, and an update that replaces the whole system downloads about 5 GB before it can start.</dd></div>
+          <div><dt>Disk</dt><dd>At least 12 GB (a 10 GB partition beside Windows). 50 GB recommended: Rime keeps the previous version for rollback, and the move to NixOS wants about 33 GB free on a new install.</dd></div>
           <div><dt>Network</dt><dd>A connection during the install.</dd></div>
           <div><dt>USB stick</dt><dd>One that holds {gb(iso.bytes)}. It is overwritten.</dd></div>
           <div><dt>Secure Boot</dt><dd>Optional. The installer offers to enrol Rime's Secure Boot key; with Secure Boot on, the Rime kernel boots only after that key is enrolled. You can skip it and leave Secure Boot off.</dd></div>
@@ -68,7 +69,7 @@ const schema = [
           <li>Wi-Fi networks with a captive portal (sign-in page) don't work in the installer. Use a normal network or Ethernet.</li>
           <li>USB Wi-Fi adapters that need out-of-tree drivers don't work in the installer.</li>
           <li>Tablets without a keyboard can't complete the account page.</li>
-          <li>NVIDIA's driver is part of the image and signed with Rime's key, so it loads with Secure Boot on once that key is enrolled. It supports GTX 16 and RTX 20 cards and newer; older NVIDIA cards (GTX 750 to GTX 1080 Ti) get no driver, so a desktop with only such a card runs without graphics acceleration.</li>
+          <li>NVIDIA's driver is part of the system and signed with Rime's key, so it loads with Secure Boot on once that key is enrolled. It supports GTX 16 and RTX 20 cards and newer; older NVIDIA cards (GTX 750 to GTX 1080 Ti) get no driver, so a desktop with only such a card runs without graphics acceleration.</li>
           <li>Xbox wireless dongles need their firmware fetched once after install; it can't be redistributed.</li>
         </ul>
       </div>
@@ -86,7 +87,7 @@ const schema = [
         <CommandChip cmd={`gh attestation verify ${iso.name} -R ${downloads.repo.replace("https://github.com/", "")}`} />
       </>
     )}
-    <p class="muted measure">The system image the ISO downloads is signed too, and <code>rime update</code> checks that signature on every update. <a href="/docs/verify">How verification works</a></p>
+    <p class="muted measure">The system image the ISO downloads is signed too, and <code>rime update</code> checks the signature of every update. <a href="/docs/verify">How verification works</a></p>
   </section>
 
   <section class="container section-tight" id="install" aria-labelledby="inst-h">
@@ -95,7 +96,7 @@ const schema = [
       <li><strong>Write the ISO to a USB stick</strong> with a USB image writer. Everything on the stick is replaced.</li>
       <li><strong>Boot from the stick</strong> from your firmware's boot menu.</li>
       <li><strong>Follow the installer.</strong> Keyboard and time zone come first. The disk you pick is erased only after you type ERASE for that exact disk. Whole-disk encryption is on by default; write down the recovery key it shows you.</li>
-      <li><strong>Reboot into Rime.</strong> Encrypted disks ask for the passphrase before anything else. Updates come with <code>sudo rime update</code>, which checks each image's signature first.</li>
+      <li><strong>Reboot into Rime.</strong> Encrypted disks ask for the passphrase before anything else. Updates come with <code>sudo rime update</code>, which checks each release's signature first.</li>
     </ol>
     <p><a class="btn" href="/docs/install">Full install guide <Icon name="arrow-right" /></a></p>
     <p class="caption measure">Installing beside Windows from a USB stick: shrink Windows yourself first, then choose the installer's option to install into an existing partition. Or skip the stick and use the Windows app below.</p>
@@ -126,7 +127,7 @@ const schema = [
         </div>
       </div>
       <ol class="steps steps--plain">
-        <li><strong>Make room.</strong> Right-click Start, open Disk Management, right-click C: and choose Shrink Volume. Shrink it by at least 30,000 MB and leave the new space Unallocated.</li>
+        <li><strong>Make room.</strong> Right-click Start, open Disk Management, right-click C: and choose Shrink Volume. Shrink it by at least 30,000 MB, or 50,000 MB to leave room for the move to NixOS. Leave the new space Unallocated, or as an empty partition.</li>
         <li><strong>Run the installer</strong> and choose that space. It names the disk by model and serial number; check it is the one you meant.</li>
         <li><strong>Restart.</strong> Rime's installer starts once, by itself. Choose your keyboard, connect to the internet, create your account and confirm.</li>
         <li><strong>Afterwards</strong> the computer starts Rime. Windows is in Rime's boot menu, or, if Windows uses BitLocker or Device encryption, in your firmware's boot menu (usually F12, F11, F9 or Esc), so BitLocker never asks for its recovery key.</li>

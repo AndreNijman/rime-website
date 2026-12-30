@@ -46,16 +46,16 @@ const text = (r: (typeof all)[number]) => [r.name, r.title, r.summary, ...r.chan
         </fieldset>
       </form>
     </div>
-    <p class="caption upd-channels">Only the <strong>edge</strong> channel exists today: every published image tag is the same build. Stable, candidate and beta are designed and will appear here when the first promotion runs. <a href="/docs/channels">About channels</a></p>
+    <p class="caption upd-channels">Only the <strong>edge</strong> channel exists today, for both editions. Stable, candidate and beta are designed and will appear here when the first promotion runs. <a href="/docs/channels">About channels</a></p>
     <p class="upd-empty" data-f-empty hidden>No release notes match.</p>
 
     <ol class="upd-list" data-f-list>
       {rime.map((r) => (
-        <li class="upd-item" data-release={r.id} data-channel={channelOf(r.channels).label} data-text={text(r)}>
+        <li class="upd-item" data-release={r.id} data-channel={channelOf(r.channels, r.editions).label} data-text={text(r)}>
           <a href={`/updates/${r.id}`} class="upd-link">
             <span class="mono upd-id">{r.name}</span>
             <strong class="upd-title">{r.title}</strong>
-            <span class="caption upd-date">{formatDate(r.date)} · {channelOf(r.channels).label}</span>
+            <span class="caption upd-date">{formatDate(r.date)} · {channelOf(r.channels, r.editions).label}</span>
           </a>
           <ul class="upd-changes">
             {r.changes.map((c) => (
@@ -70,11 +70,11 @@ const text = (r: (typeof all)[number]) => [r.name, r.title, r.summary, ...r.chan
     <p class="caption upd-before-note">Rime was called APEX-OS until 28 September 2026. Its releases stay here so an update from an APEX machine can show everything it crossed.</p>
     <ol class="upd-list upd-list--quiet" data-f-list>
       {apex.map((r) => (
-        <li class="upd-item" data-release={r.id} data-channel={channelOf(r.channels).label} data-text={text(r)}>
+        <li class="upd-item" data-release={r.id} data-channel={channelOf(r.channels, r.editions).label} data-text={text(r)}>
           <a href={`/updates/${r.id}`} class="upd-link">
             <span class="mono upd-id">{r.name}</span>
             <strong class="upd-title">{r.title}</strong>
-            <span class="caption upd-date">{formatDate(r.date)} · {channelOf(r.channels).label}</span>
+            <span class="caption upd-date">{formatDate(r.date)} · {channelOf(r.channels, r.editions).label}</span>
           </a>
           <ul class="upd-changes">
             {r.changes.map((c) => (
@@ -94,7 +94,7 @@ const text = (r: (typeof all)[number]) => [r.name, r.title, r.summary, ...r.chan
       <li><a href="/updates/feed.json"><Icon name="rss" size={16} />JSON Feed</a><span class="mono caption">/updates/feed.json</span></li>
       <li><a href="/updates/index.json"><Icon name="code" size={16} />Release index</a><span class="mono caption">/updates/index.json</span></li>
     </ul>
-    <p class="caption feeds-note">Each release also has a machine-readable record at <code>/updates/&lt;id&gt;.json</code>. These files explain releases. What a machine installs is decided by the registry and the image signature, never by this site.</p>
+    <p class="caption feeds-note">Each release also has a machine-readable record at <code>/updates/&lt;id&gt;.json</code>. These files explain releases. What a machine installs is decided by the signed release, never by this site.</p>
   </section>
 </Base>
 

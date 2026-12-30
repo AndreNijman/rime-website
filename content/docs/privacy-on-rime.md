@@ -4,18 +4,17 @@ description: "Every network contact a stock Rime install makes without being ask
 section: "Reference"
 order: 40
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/files/system/units/rime-remoted.service"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/docs/remote.md"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/relay/wrangler.jsonc"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/files/system/NetworkManager/21-rime-connectivity.conf"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/files/system/units/10-rime-countme-nonfatal.conf"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/files/system/units/rime-flatpak-preinstall.service"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/docs/update-channels.md"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/rimed/rime/src/qualify.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/Containerfile.core"
-  - "https://github.com/AndreNijman/rime-shell/blob/6289d1f8/src/services/UpdateService.qml"
-  - "https://github.com/AndreNijman/rime-shell/blob/6289d1f8/src/services/config_tab/pages/MiscPage.qml"
-verified: "rime-os@2d9c5438a"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/units/rime-remoted.service"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/remote.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/relay/wrangler.jsonc"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/NetworkManager/21-rime-connectivity.conf"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/units/10-rime-countme-nonfatal.conf"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/units/rime-update-check.timer"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/update-channels.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/qualify.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/Containerfile.core"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/nixos/fedora-defaults.md"
+verified: "rime-os@865a3f478"
 ---
 
 ## The short version
@@ -23,21 +22,22 @@ verified: "rime-os@2d9c5438a"
 Rime runs no telemetry service. It collects no usage data, sends no crash
 reports and never updates the OS on its own. It does run one service, the relay for Rime
 Remote, and a stock install connects to it. A few other contacts are on by
-default, most of them inherited from Fedora. Each is listed below with how to
+default. Each is listed below with how to
 turn it off.
 
 ## Contacts made without you asking
 
 | What | Who receives it | When | Turn it off |
 |---|---|---|---|
-| Rime Remote relay | Rime's relay on Cloudflare | always, per account | `systemctl --user disable --now rime-remoted.service` |
+| Rime Remote relay | Rime's relay on Cloudflare | always, per account | `systemctl --user mask --now rime-remoted.service` |
+| Update check | GitHub's container registry | 2 minutes after start, then every 6 hours | mask its timer |
 | Connectivity check | Fedora | every 5 minutes while online | a NetworkManager setting |
-| Count Me | Fedora's mirrors | weekly | mask Fedora's timer |
-| Flathub setup and Zen Browser | Flathub | once, at first boot | runs once |
-| Rime Shell's update check | Cloudflare DNS (a ping) | 30 seconds after each login | a Settings switch |
+| Count Me (image-based edition only) | Fedora's mirrors | weekly | mask Fedora's timer |
+| Flathub setup | Flathub | once, at first boot | runs once |
+| Clock | a public time server pool | while online | your system's time setting |
 
-Clock synchronisation follows Fedora's default. Rime adds no configuration for
-it.
+The clock uses NixOS's servers (`nixos.pool.ntp.org`) on the
+[NixOS edition](/docs/nixos) and Fedora's default on the image-based one.
 
 ### Rime Remote relay
 
@@ -59,14 +59,15 @@ no phone is paired. It reconnects if the connection drops.
   starts, to offer an update. Apart from that and a UnifiedPush distributor if
   you install one, the phone contacts only your paired computers and the relay.
 
-The phone app has not been released, so nobody can pair a phone yet without
-building the app themselves.
-
 To turn it off for your account:
 
 ```sh
-systemctl --user disable --now rime-remoted.service
+systemctl --user mask --now rime-remoted.service
 ```
+
+Use `mask`, not `disable`: the service is switched on for every account, and a
+`disable` lasts only until your next login. `systemctl --user unmask
+rime-remoted.service` allows it again.
 
 To keep it but stay on your local network only, drop the relay:
 
@@ -82,9 +83,26 @@ ExecStart=
 ExecStart=/usr/bin/rime-remoted
 ```
 
+On the NixOS edition the program is
+`/run/current-system/sw/bin/rime-remoted`.
+
 Rime Remote also starts Rime's agent runtime. If you turn Rime Remote off and
 still want agent sessions, or want [Closing the lid](/docs/lid) to keep working,
 run `rime agent enable`.
+
+### The update check
+
+Two minutes after the machine starts, and every six hours after that, Rime asks
+GitHub's container registry (`ghcr.io`) for a small file that names the newest
+release, and tells you if there is one. It downloads no update and installs
+nothing. On the image-based edition you can stop it with:
+
+```sh
+sudo systemctl mask --now rime-update-check.timer
+```
+
+On the NixOS edition system units are read-only, so that command does not work
+there, and Rime has no setting for it yet.
 
 ### NetworkManager's connectivity check
 
@@ -106,7 +124,7 @@ show as a connection that does not load.
 
 ### Fedora Count Me
 
-rpm-ostree's Count Me sends Fedora's mirrors a weekly anonymous ping so Fedora
+This applies to the image-based edition only. rpm-ostree's Count Me sends Fedora's mirrors a weekly anonymous ping so Fedora
 can count installations. Rime leaves it on and only stops a failed ping from
 marking the system as degraded. To turn it off, mask Fedora's timer:
 
@@ -114,29 +132,20 @@ marking the system as degraded. To turn it off, mask Fedora's timer:
 sudo systemctl mask rpm-ostree-countme.timer
 ```
 
-### First boot: Flathub and Zen Browser
+### First boot: Flathub
 
-Once the machine is online after the first boot, it adds the Flathub remote and
-installs Zen Browser from it, in the background. Each runs once. Firefox stays
-the default browser.
-
-### Rime Shell's own update check
-
-Thirty seconds after Rime Shell starts, it pings `1.1.1.1` (Cloudflare's DNS
-service) once to see whether the network is up, then tries to fetch updates for
-itself from its source repository. On an installed system that fetch cannot
-succeed, because the image carries no repository for it: the shell updates only
-with the OS image. The ping still goes out.
-
-Turn it off in Settings, **Misc, Updates, Automatic updates**. This switch
-affects only the shell's check. OS updates are separate and never automatic.
+Once the machine is online after the first boot, it adds the Flathub remote, once.
+It installs nothing from it.
 
 ## Contacts only when you ask
 
-- **`rime update`** downloads the image from GitHub's container registry
-  (`ghcr.io`), checks packages and Flatpaks, and asks fwupd for firmware.
-- **`rime install`** and **`rime search`** reach Fedora, RPM Fusion, any COPR you
-  enabled, and Flathub.
+- **`rime update`** updates Flatpaks and asks fwupd for firmware. The system itself
+  comes from GitHub's container registry (`ghcr.io`) on the image-based edition,
+  and from Rime's build cache (`cache.rimeos.com`), NixOS's (`cache.nixos.org`) and
+  GitHub on the NixOS edition.
+- **`rime install`** and **`rime search`** reach Flathub, and Rime's and NixOS's
+  build caches on the NixOS edition or Fedora, RPM Fusion and any COPR you enabled
+  on the image-based one.
 - **Rime Search answers** (queries starting with `?`) go to Wolfram|Alpha only
   when local arithmetic cannot answer and you have supplied your own Wolfram|Alpha
   AppID.
@@ -152,8 +161,7 @@ affects only the shell's check. OS updates are separate and never automatic.
 - **Firefox** keeps Mozilla's defaults. Rime's policy sets only dark mode and
   the home page.
 
-The OS image never updates on its own: the automatic update timer inherited
-from Fedora is masked. Rime does not change Fedora's default for fwupd's
+The system never updates on its own. Rime does not change the default of fwupd's
 metadata refresh timer.
 
 ## What stays on the machine

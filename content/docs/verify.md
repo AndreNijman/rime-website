@@ -4,23 +4,23 @@ description: "Check the installer download, verify the system image and its SBOM
 section: "Reference"
 order: 10
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/docs/trust-enforcement.md"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/rimed/rime/src/trust.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/rimed/rime/src/main.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/.github/workflows/build-image.yml"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/files/system/trust/enforcement.conf"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/Containerfile.core"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/README.md"
-  - "https://github.com/AndreNijman/rime-os/releases/tag/v3.1.0"
-  - "https://github.com/AndreNijman/rime-os/blob/7e125d2e0/.github/workflows/build-installer-iso.yml"
-verified: "rime-os@2d9c5438a"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/trust-enforcement.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/trust.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/main.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/.github/workflows/build-image.yml"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/trust/enforcement.conf"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/Containerfile.core"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/README.md"
+  - "https://github.com/AndreNijman/rime-os/releases/tag/v3.2.2"
+  - "https://github.com/AndreNijman/rime-os/blob/3bdb14ea8/.github/workflows/build-installer-iso.yml"
+verified: "rime-os@865a3f478"
 ---
 
 ## The installer download
 
-The published installer is `rime-os-netinstall-x86_64.iso` (Rime OS v3.1.0),
-1,893,881,856 bytes, SHA-256
-`5343270084faf45a2f7e962a52d3a8c8169bf1b3f412bbf071d06d106311d341`.
+The published installer is `rime-os-netinstall-x86_64.iso` (Rime OS v3.2.2),
+1,986,983,936 bytes, SHA-256
+`7fc69c27d8b3c53abbfe765f7b6f753dbeda0e2c80b67d14a9bb6e042c26b910`.
 
 ```sh
 sha256sum -c rime-os-netinstall-x86_64.iso.sha256
@@ -47,16 +47,37 @@ machine checks it before it boots. Secure Boot checks the boot chain on the
 stick (Fedora's signed shim and kernel), not the rest of the ISO.
 
 **What it installs.** The ISO downloads the system image by digest,
-`sha256:65c6d0a1d3f866c927cfc69e007b25fa9173fe7713dea68f61d147c4839e6afe`, pinned in the registry as
-`ghcr.io/andrenijman/rime-os:netinstall-v3.1.0`. The workflow that gives a
+`sha256:eeb25d821aed993c467a64cfb3e12df84ab814a0c5ef8039279440333a27d073`, pinned in the registry as
+`ghcr.io/andrenijman/rime-os:netinstall-v3.2.2`. The workflow that gives a
 release image that permanent tag checks its signature first. You can check the
 signature yourself:
 
 ```sh
-cosign verify ghcr.io/andrenijman/rime-os:netinstall-v3.1.0 \
+cosign verify ghcr.io/andrenijman/rime-os:netinstall-v3.2.2 \
   --certificate-identity-regexp '^https://github\.com/AndreNijman/(apex|rime)-os/\.github/workflows/build-image\.yml@' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
+
+## On the NixOS edition
+
+```sh
+rime trust --gate     # is the system I am running a signed Rime release?
+```
+
+It needs no root, asks for the signed list of the release you are running, and
+exits 0 only if this system is in it. The signer it expects is:
+
+```text
+https://github.com/AndreNijman/rime-os/.github/workflows/nix-release.yml@refs/heads/main
+```
+
+`sudo rime update` checks the same signature on the next release before it
+installs anything, and every part it downloads against that release. See
+[Updating](/docs/updating#on-the-nixos-edition).
+
+The rest of this page, except [the kernel at run
+time](#what-it-does-not-check), describes the **image-based edition**.
+[The move to NixOS](/docs/nixos) says which one you have.
 
 ## The system image
 

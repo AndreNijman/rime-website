@@ -1,5 +1,5 @@
 ---
-// /shell — Rime Shell (spec §6.1). Facts from rime-shell@9161e30c.
+// /shell — Rime Shell (spec §6.1). Facts from the Shell revision in SITE.pinned.
 import Base from "../layouts/Base.astro";
 import ProductStage from "../components/ProductStage.astro";
 import MotionLab from "../components/MotionLab.astro";
@@ -14,7 +14,7 @@ const families = [
   ["NOTCH_EXTRUDE", "Settings (the Nexus)", "A broad neck comes down from the notch, swells into a flask and becomes the window.", "640 / 520 ms"],
   ["LENS_REVEAL", "Rime Search", "The field is there from the first frame; results reveal beneath it as one group.", "400 ms reveal"],
   ["LEFT_SPILL", "Power menu", "A short bar extrudes from the left edge, then unfolds up and down.", "360 / 240 ms"],
-  ["EDGE_SPILL", "Volume and brightness controls", "Out of the right edge on hover; the top settles early, the bottom drips late.", "360 / 240 ms"],
+  ["EDGE_SPILL", "Volume and brightness controls", "Out of the right edge; the top settles early, the bottom drips late.", "360 / 240 ms"],
   ["BOTTOM_RISE", "Wallpaper picker", "The bottom edge swells along its length, then the body rises.", "520 / 380 ms"],
   ["CORNER_RISE", "Clipboard history", "Rises up the right edge, then pours left along the bottom.", "520 / 380 ms"],
   ["STACK_REFLOW", "The notification stack", "Cards arrive, leave and make room as objects, not list rows.", "420 ms reflow"],
@@ -30,16 +30,16 @@ const families = [
   </header>
 
   <section class="container-wide" id="frame" aria-label="Try the Shell">
-    <ProductStage id="shell-stage" caption="Try it: the centre notch opens the Dashboard; the Wi-Fi icon and the bell open panes of one right-hand surface. Switch between them while one is open." />
+    <ProductStage id="shell-stage" caption={`Try it: the centre notch opens the Dashboard; the Wi-Fi icon and the bell open panes of one right-hand surface. Switch between them while one is open. Recorded in ${SITE.recorded.when}: the Dashboard has fewer tabs and tiles now, as described below.`} />
   </section>
 
   <section class="container section-tight" aria-labelledby="anat-h">
     <h2 id="anat-h" class="h2s">The frame</h2>
     <div class="anat">
       <div><h3>Left notch</h3><p>The Rime mark, in your accent colour, opens the power menu. Beside it are workspace dots: only the ones that have windows, the focused one and any that need you, each with its number. On Rime Tiling, a small picture of how windows are arranged follows them; click it to choose Split, Main + stack, One at a time or Scrolling, each with a line on what it does.</p></div>
-      <div><h3>Centre notch</h3><p>The focused app's name, or music, a timer, a stopwatch or a recording as they become active. Volume and brightness levels appear here too. Click it for the Dashboard.</p></div>
+      <div><h3>Centre notch</h3><p>The focused window's title, or music, a timer, a stopwatch or a recording as they become active. Volume and brightness levels appear here too. Click it for the Dashboard.</p></div>
       <div><h3>Right notch</h3><p>Network, Bluetooth, VPN and hotspot when they're in use, volume, battery, the clock and the notification bell. Each opens its pane of the right-hand panel.</p></div>
-      <div><h3>The edges</h3><p>A thin frame runs down the sides and along the bottom, its corners concentric with window corners. Hover the right edge for volume and brightness; the bottom edge opens the wallpaper picker and, at the corner, the clipboard.</p></div>
+      <div><h3>The edges</h3><p>A thin frame runs down the sides and along the bottom, its corners concentric with window corners. They only draw: nothing opens because the pointer touched an edge. When a window goes fullscreen, the frame and the bar leave that screen.</p></div>
     </div>
     <Evidence links={[{ label: "TopBar.qml", href: s("src/windows/TopBar.qml") }, { label: "Border.qml", href: s("src/windows/Border.qml") }, { label: "ThemeSet.qml", href: s("src/theme/ThemeSet.qml") }]}>
       The bar and every surface that grows out of it are drawn from one set of geometry functions, so at the start of an animation the surface is the notch, to the pixel.
@@ -48,11 +48,12 @@ const families = [
 
   <section class="container section-tight" id="dashboard" aria-labelledby="dash-h">
     <div class="split-2">
-      <div><h2 id="dash-h" class="h2s">Dashboard</h2><p class="muted">Six tabs across the top: Home, System, Agents, Tasks and Apps, and Settings at the end, which opens the settings window. Home has your profile, a calendar, a clock with timer, alarm and stopwatch, the media player, brightness and eleven quick settings.</p></div>
+      <div><h2 id="dash-h" class="h2s">Dashboard</h2><p class="muted">Home, System and Apps across the top, then More, with Agents, Tasks, Phone, and Volume &amp; brightness, and Settings, which opens the settings window. Home has your profile, a calendar, a clock with timer, alarm and stopwatch, the music player, brightness and eight quick settings, with the rest behind a More row.</p></div>
       <ul class="facts">
         <li><kbd>Super</kbd> <kbd>D</kbd> opens Home; <kbd>Alt</kbd> <kbd>Space</kbd> opens Apps; <kbd>Super</kbd> <kbd>Z</kbd> opens Tasks.</li>
         <li>The width follows the page: 900 px for Home, 560 for Apps. Changing page while it is open reshapes it on a spring.</li>
         <li>System shows CPU, memory and integrated GPU gauges, network, the power profile and disks. Tasks is a board with To Do, Ongoing and Done.</li>
+        <li>The player shows music only. A video in a browser tab leaves it alone.</li>
       </ul>
     </div>
   </section>
@@ -72,7 +73,7 @@ const families = [
     <div class="split-2">
       <div><h2 id="right-h" class="h2s">One surface on the right</h2><p class="muted">Wi-Fi, Bluetooth, VPN, hotspot, audio, the notification centre and incoming toasts are panes of one surface under the right notch. Switching from Wi-Fi to notifications keeps it open: its width and depth retarget on a spring and the panes cross-fade.</p></div>
       <ul class="facts">
-        <li>Panes: network 480 px wide, notifications 400, audio 200 (300 for the mixer).</li>
+        <li>Panes: network 480 px wide, notifications 400, audio 200 (300 for its Devices page).</li>
         <li>The notch itself never moves; the panel draws the band that joins them, in the same frame as its body.</li>
         <li><kbd>Super</kbd> <kbd>N</kbd> notifications · <kbd>Super</kbd> <kbd>Alt</kbd> <kbd>W</kbd> Wi-Fi · <kbd>Super</kbd> <kbd>A</kbd> audio.</li>
       </ul>
@@ -85,21 +86,21 @@ const families = [
       <ul class="facts">
         <li>Drag a card sideways to dismiss it: past 40 % of its width, or flicked faster than 600 px/s. Otherwise it settles back.</li>
         <li>Toasts show one at a time for five seconds; the rest queue, and ones their app has already withdrawn are dropped.</li>
-        <li>Do Not Disturb keeps notifications in the centre and stops toasts.</li>
+        <li>Do Not Disturb keeps notifications in the centre, stops toasts and clears the one that is showing.</li>
       </ul>
     </div>
   </section>
 
   <section class="container section-tight" id="nexus" aria-labelledby="nx-h">
     <div class="split-2">
-      <div><h2 id="nx-h" class="h2s">Settings, from the notch</h2><p class="muted">The settings window — the Nexus — is a real window with sixteen pages in five groups. It extrudes from the centre notch: a broad neck comes down, swells into a flask and becomes the window, then the neck thins and draws back. Closing, the content goes first and the mass is drawn back up into the notch.</p></div>
+      <div><h2 id="nx-h" class="h2s">Settings, from the notch</h2><p class="muted">The settings window, the Nexus, is a real window with nineteen pages in five groups. It extrudes from the centre notch: a broad neck comes down, swells into a flask and becomes the window, then the neck thins and draws back. Closing, the content goes first and the mass is drawn back up into the notch.</p></div>
       <ul class="facts">
         <li><strong>Look &amp; feel:</strong> Appearance, Layout &amp; Behavior, Display.</li>
         <li><strong>Input:</strong> Input, Keybinds.</li>
         <li><strong>Privacy &amp; agents:</strong> Privacy &amp; Permissions, Firewall, Agents.</li>
         <li><strong>Devices:</strong> Pair a device, Paired devices.</li>
-        <li><strong>System:</strong> Data &amp; Storage, Closing the Lid, Gaming, Recovery, Blueprint, Misc.</li>
-        <li>Open with <kbd>Super</kbd> <kbd>C</kbd>, or <code>rime shell nexus</code>.</li>
+        <li><strong>System:</strong> Data &amp; Storage, Closing the Lid, Gaming, Power, Desktops, Updates, Recovery, Blueprint, Misc.</li>
+        <li>Open with <kbd>Super</kbd> <kbd>C</kbd>, or <code>rime shell settings</code>.</li>
       </ul>
     </div>
   </section>

@@ -6,17 +6,22 @@ export const SITE = {
   url: "https://rimeos.com",
   tagline: "A Linux system that moves as one.",
   description:
-    "Rime is a Linux operating system built as one piece: a signed image that updates in one step and can always go back, a desktop coloured by your wallpaper, and coding agents that work in a sandbox and reach root only with your password.",
+    "Rime is a Linux operating system built as one piece: a signed system that updates in one step and can go back, a desktop coloured by your wallpaper, and coding agents that work in a sandbox and reach root only when you approve it.",
   repos: {
     os: "https://github.com/AndreNijman/rime-os",
     shell: "https://github.com/AndreNijman/rime-shell",
     website: "https://github.com/AndreNijman/rime-website",
   },
   // The OS and Shell revisions this site's product claims were checked against.
-  pinned: { os: "a1128b8ba", shell: "9161e30c" },
-  // Spec §6.4 held /agents back until the product was ready; Andre published it
-  // on 2026-09-29. Rime Remote (the phone app) is described as unreleased until
-  // it has a public build.
+  pinned: { os: "865a3f478", shell: "e8eccbbf" },
+  // The Shell revision the recordings show (src/data/stage.json). Older than
+  // `pinned` until the stages are recorded again, so every stage says so.
+  recorded: { shell: "9161e30c", when: "September 2026" },
+  // The last day the image-based (bootc) edition is published: rime-os
+  // files/system/nixos-move/nixos-move.json, `bootc_until`.
+  imageEditionUntil: "21 January 2027",
+  // Spec §6.4 held /agents back until the product was ready; it was published
+  // on 2026-09-29.
   agentsPublished: true,
 };
 

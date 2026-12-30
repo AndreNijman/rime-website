@@ -4,17 +4,25 @@ description: "Only the edge channel exists today. What the channel design is, wh
 section: "Reference"
 order: 20
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/docs/update-channels.md"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/rimed/rime/src/channel.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/rimed/rimed-core/src/channel.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/.github/workflows/build-image.yml"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/.github/workflows/promote-channel.yml"
-verified: "rime-os@2d9c5438a"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/update-channels.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/channel.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rimed-core/src/channel.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/.github/workflows/build-image.yml"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/.github/workflows/promote-channel.yml"
+verified: "rime-os@865a3f478"
 ---
 
 ## Where things stand
 
-Every Rime machine is on **edge**, and edge is the only channel that exists.
+Every Rime machine is on **edge**, and edge is the only channel that exists, for
+both [editions of Rime](/docs/nixos).
+
+On the **NixOS edition** a channel is a signed document that names the current
+release. `sudo rime update` reads it, and the staged rollout below is part of it.
+A machine that moves to NixOS stays on edge.
+
+The rest of this page describes the **image-based edition**, where a channel is
+an image tag.
 
 The image tags in use (`rime`, `apex`, `daily`, `gaming-mesa`, `gaming-nvidia`
 and `edge`, under both `ghcr.io/andrenijman/rime-os` and the old

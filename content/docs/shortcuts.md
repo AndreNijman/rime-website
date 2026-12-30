@@ -4,12 +4,12 @@ description: "Rime Shell's default shortcuts, what differs between the three des
 section: "Reference"
 order: 30
 sources:
-  - "https://github.com/AndreNijman/rime-shell/blob/6289d1f8/src/services/config_tab/KeybindService.qml"
-  - "https://github.com/AndreNijman/rime-shell/blob/6289d1f8/README.md"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/files/desktop/hypr/rime/keybindings.lua"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/files/desktop/labwc/rc.xml"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/files/system/libexec/rime-shell-firstrun"
-verified: "rime-os@2d9c5438a"
+  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/src/services/config_tab/KeybindService.qml"
+  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/README.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/desktop/hypr/rime/keybindings.lua"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/desktop/labwc/rc.xml"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/libexec/rime-shell-firstrun"
+verified: "rime-os@865a3f478"
 ---
 
 ## Changing them
@@ -38,6 +38,8 @@ key with the Windows or Command logo.
 | SUPER+Z | Dashboard: Tasks |
 | SUPER+C | Settings |
 
+Agents and Phone can have shortcuts too; they have none until you set one.
+
 ## Panels
 
 | Shortcut | Opens |
@@ -53,7 +55,10 @@ key with the Windows or Command logo.
 | SUPER+ALT+H | Network: Hotspot |
 | SUPER+A | Audio: Output |
 | SUPER+ALT+I | Audio: Input |
-| SUPER+M | Audio: Mixer |
+| SUPER+M | Audio: Devices |
+| SUPER+ALT+A | Volume and brightness |
+| SUPER+SHIFT+N | Notepad |
+| SUPER+/ | The list of shortcuts |
 
 ## Quick actions
 
@@ -114,14 +119,15 @@ action they have, or none.
 
 ## Only on Rime Tiling
 
-These are part of the Hyprland configuration in the image, not the shell's
-table:
+The mouse shortcuts are part of the Hyprland configuration and cannot be changed
+in Settings. The other two can:
 
 | Shortcut | Does |
 |---|---|
 | SUPER + left mouse drag | Move a window |
 | SUPER + right mouse drag | Resize a window |
 | SUPER + scroll wheel | Next or previous workspace |
+| SUPER+TAB | Workspace overview (on Rime Scrolling, niri's own overview) |
 | ALT+TAB, ALT+SHIFT+TAB | Rime's window switcher: hold ALT, tap TAB, release ALT to switch |
 | ALT+ESCAPE (while switching) | Cancel the switch |
 

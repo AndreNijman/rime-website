@@ -4,24 +4,24 @@ description: "Install Steam and Gaming Mode, check the machine is ready, use rim
 section: "Use"
 order: 50
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/README.md"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/Containerfile.rime"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/Containerfile.core"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/docs/gaming-and-sessions.md"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/docs/modes-and-workloads.md"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/rimed/rime/src/main.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/rimed/rime/src/gaming.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/files/system/libexec/rime-gaming-session"
-  - "https://github.com/AndreNijman/rime-shell/blob/6289d1f8/src/scripts/desktop-launch.sh"
-  - "https://github.com/AndreNijman/rime-shell/blob/6289d1f8/src/services/PowerMenu.qml"
-  - "https://github.com/AndreNijman/rime-os/blob/a1128b8ba/rimed/rimed-core/src/profile.rs"
-verified: "rime-os@2d9c5438a"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/README.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/Containerfile.rime"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/Containerfile.core"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/gaming-and-sessions.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/modes-and-workloads.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/main.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/gaming.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/libexec/rime-gaming-session"
+  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/src/scripts/desktop-launch.sh"
+  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/src/services/PowerMenu.qml"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rimed-core/src/profile.rs"
+verified: "rime-os@865a3f478"
 ---
 
 ## What ships, and what you install
 
-The image already carries the parts that must be signed to load under Secure
-Boot: the NVIDIA driver (580 series), `xone` for Xbox One and Series
+Rime already carries the parts that must be signed to load under Secure
+Boot: the NVIDIA driver, `xone` for Xbox One and Series
 controllers, and `xpadneo` for Xbox controllers over Bluetooth. CI builds them
 against Rime's kernel and signs them with the same key as the kernel, so the key
 you enrolled at install covers them.
@@ -32,9 +32,12 @@ The gaming programs install when you want them:
 sudo rime install steam gamescope mangohud gamemode
 ```
 
-They go into Rime's system extension, like any other package, and keep updating
-with `sudo rime update`. See [Installing software](/docs/packages). Sunshine is
-not in any enabled repository; it needs a COPR or a downloaded `.rpm`.
+They keep updating with `sudo rime update`. See
+[Installing software](/docs/packages). A machine that has just
+[moved to NixOS](/docs/nixos) starts without them, so run the command once more.
+
+Sunshine is not in any enabled repository. On the image-based edition it needs a
+COPR or a downloaded `.rpm`.
 
 ## Is this machine ready?
 
@@ -82,6 +85,9 @@ rime game attach 12345        # add another process to a running session
 rime game status
 rime game stop                # restore everything game mode changed
 ```
+
+`rime game stop` is refused while the machine's mode is `gaming`: set
+`rime mode set daily` instead.
 
 Game mode moves the game onto the performance cores, steers interrupts away
 from them, locks GPU clocks, selects the highest power tier. It leaves the CPU scheduler to the kernel's

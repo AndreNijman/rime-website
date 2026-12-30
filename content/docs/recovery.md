@@ -4,27 +4,27 @@ description: "What to do when an update misbehaves or the desktop will not start
 section: "Troubleshooting"
 order: 10
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/docs/recovery.md"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/rimed/rime/src/recover.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/rimed/rime/src/main.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/docs/rollback.md"
-  - "https://github.com/AndreNijman/rime-os/blob/2d9c5438a/Containerfile.base"
-  - "https://github.com/AndreNijman/rime-shell/blob/6289d1f8/src/nexus/PageRegistry.qml"
-verified: "rime-os@2d9c5438a"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/recovery.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/recover.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/main.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/rollback.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/Containerfile.base"
+  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/src/nexus/PageRegistry.qml"
+verified: "rime-os@865a3f478"
 ---
 
 ## When an update misbehaves
 
-Most problems after an update are fixed by going back to the image that worked.
-The graphics driver is part of the image, so this also rolls back a driver.
+Most problems after an update are fixed by going back to the system that worked.
+The graphics driver is part of it, so this also rolls back a driver.
 
 ```sh
 sudo rime rollback
 sudo systemctl reboot
 ```
 
-If the machine does not reach a desktop, pick the previous image from the boot
-menu instead. Before your next update, pin the image that works:
+If the machine does not reach a desktop, pick the previous system from the boot
+menu instead. Before your next update, pin the one that works:
 
 ```sh
 sudo rime pin
@@ -34,8 +34,7 @@ Your next `sudo rime update` refuses to run while the machine is in a state the
 last update could have caused, and tells you so. `--force` overrides that. It
 never turns off the signature check; that takes `--allow-unverified`.
 
-Rollback puts back `/usr` and leaves `/etc`, `/var` and your home directory as
-they are. See [Rollback](/docs/rollback) for what that means.
+A rollback leaves `/var` and your home directory as they are. See [Rollback](/docs/rollback) for what that means.
 
 On a machine that has not taken its first update since the rename, these
 commands are `apex …` rather than `rime …`.
@@ -48,7 +47,11 @@ rime recover status
 
 It reports eight components, each with a state and the command that addresses
 it: the current image, the previous image, Secure Boot, the filesystem, the GPU
-driver, Rime Shell, the network and your package extension.
+driver, Rime Shell, the network and your packages.
+
+The rows were written for the image-based edition. On the
+[NixOS edition](/docs/nixos) the current and previous image read `unavailable`;
+that is not a fault. Use `sudo rime rollback` there as usual.
 
 | State | Means |
 |---|---|
@@ -132,6 +135,9 @@ graphics driver, the compositor configuration or Rime Shell is broken. It is a
 labwc session with its own read-only configuration, so nothing in your
 `~/.config` can break it. It does not start Rime Shell. It opens one terminal.
 
+The commands below use the image-based edition's paths. On the NixOS edition,
+write `/run/current-system/sw/libexec/` where they say `/usr/libexec/`.
+
 **From the login screen.** Pick **Rime Safe Graphics** in the session list.
 
 **The login screen offers it for you.** If your session dies within 45 seconds
@@ -193,7 +199,8 @@ sets no root password, so give root one while the machine still works
    `linux`.
 3. Press Ctrl+X to boot it.
 
-The change lasts for that one boot. For a permanent menu entry, add one
+The change lasts for that one boot. For a permanent menu entry on the image-based
+edition, add one
 to `/etc/grub.d/40_custom` and regenerate the GRUB configuration yourself; back
 up `/boot/grub2/grub.cfg` first. Rime does not do this for you.
 
