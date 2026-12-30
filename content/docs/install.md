@@ -31,14 +31,14 @@ current, and moves an older, image-based one to the same system: see
   run Rime.
 - A USB stick that holds the ISO. The [download page](/download#requirements)
   names the size. Writing the ISO erases the stick.
-- **16 GB** of disk, or **19 GB** with gaming. The installer refuses a smaller
+- **17 GB** of disk, or **19 GB** with gaming. The installer refuses a smaller
   disk before it erases anything. That covers the system and room for one update
   beside it. Your files, apps and games come on top.
 
 | You install | Whole disk | Into an existing partition |
 |---|---|---|
-| Rime | 16 GB | 14 GB |
-| Rime with gaming | 19 GB | 16 GB |
+| Rime | 17 GB | 15 GB |
+| Rime with gaming | 19 GB | 17 GB |
 
 You need a connection afterwards, for updates and apps.
 
