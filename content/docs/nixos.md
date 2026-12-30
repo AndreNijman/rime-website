@@ -4,7 +4,8 @@ description: "Rime is built on NixOS now. What sudo rime update does to an older
 section: "Start"
 order: 15
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/nixos-move.md"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/libexec/rime-nixos-move"
+  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/libexec/rime-migrate"
   - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/nixos-move/nixos-move.json"
   - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/nixos/bridge.md"
   - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/nixos/update-client.md"
@@ -52,7 +53,8 @@ The move downloads about 4.5 GB, builds the NixOS system beside the old one, and
 starts it at the next restart. It never begins on its own, only inside an update
 you typed. It waits for a later update if the laptop is on battery, if the
 battery is under 30 %, or if the machine is offline. A move that fails removes
-what it made, and the machine carries on as it was.
+what it made, and the machine carries on as it was. That update then keeps the
+old system up to date, and the failed move is not tried again on its own.
 
 To ask first, without changing anything:
 
@@ -62,7 +64,8 @@ sudo rime migrate check
 
 ### What can stop it
 
-`check` names the reason. The usual ones:
+`rime update` names the reason and what to do about it, and so does `check`. The
+usual ones:
 
 - **Not enough space.** It needs 19 GB free plus the size of the old system, and
   room for the download. On a new install that is about 33 GB.

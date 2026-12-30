@@ -32,7 +32,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
       <div class="stack">
         <CommandChip cmd="sudo rime migrate check" />
         <p class="small muted">Says whether this machine can move, and what is in the way if not. It changes nothing. <a href="/docs/nixos">The move to NixOS</a> lists what comes along, what doesn't, and how to go back.</p>
-        <Evidence links={[{ label: "docs/nixos-move.md", href: os("docs/nixos-move.md") }, { label: "nixos-move.json", href: os("files/system/nixos-move/nixos-move.json") }]}>
+        <Evidence links={[{ label: "rime-nixos-move", href: os("files/system/libexec/rime-nixos-move") }, { label: "nixos-move.json", href: os("files/system/nixos-move/nixos-move.json") }]}>
           The two editions share Rime Shell and the <code>rime</code> command. Where they behave differently, this page and the docs say which one they mean.
         </Evidence>
       </div>
