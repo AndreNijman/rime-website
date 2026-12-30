@@ -1,0 +1,37 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.31. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.31.2"
+product: "rime"
+name: "Rime 2026.12.31.2"
+title: "Maintenance build"
+date: "2026-12-30T21:26:40Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: true
+summary: "A maintenance build: newer packages and build fixes, with no change you would notice in Rime."
+predecessor: "2026.12.31"
+provenance:
+  osRevision: "2e7fa739b3c14439028bc88d4c2e16b3e37b3b70"
+  shellRevision: "e8eccbbfe5aece413607ee0534110c0460e7d12d"
+  imageDigest: "sha256:dcebe345d4829e2aaa17e989f1c601508f71b319fa2416b085479695954fb54f"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/52835862180"
+  iso: null
+  reissues: []
+highlights: []
+changes: []
+knownIssues: []
+rollback: null
