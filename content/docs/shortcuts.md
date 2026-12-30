@@ -4,6 +4,7 @@ description: "Rime Shell's default shortcuts, what differs between the three des
 section: "Reference"
 order: 30
 sources:
+  - "https://github.com/AndreNijman/rime-os/blob/f57aba29a/nix/modules/screen-reader-session.nix"
   - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/src/services/config_tab/KeybindService.qml"
   - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/README.md"
   - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/desktop/hypr/rime/keybindings.lua"
@@ -73,7 +74,8 @@ Agents and Phone can have shortcuts too; they have none until you set one.
 | SUPER+L | Lock the screen |
 
 The screen reader shortcut runs a system command instead of going through the
-shell, so it works even when Rime Shell has crashed or not started.
+shell, so it works even when Rime Shell has crashed or not started. On the NixOS
+edition it also works at the login screen and in KDE Plasma.
 
 ## Applications
 

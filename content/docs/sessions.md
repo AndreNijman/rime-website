@@ -4,6 +4,7 @@ description: "Rime Tiling, Scrolling, Floating, Gaming Mode and Safe Graphics, p
 section: "Use"
 order: 40
 sources:
+  - "https://github.com/AndreNijman/rime-os/blob/f57aba29a/flake.lock"
   - "https://github.com/AndreNijman/rime-os/blob/865a3f478/README.md"
   - "https://github.com/AndreNijman/rime-os/blob/865a3f478/Containerfile.base"
   - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/desktop/rime-greet/GreetContext.qml"
@@ -107,7 +108,8 @@ sudo rime remove gnome
 
 Settings, **System, Desktops** does the same. An installed desktop appears in the
 login screen's session list without a restart, and updates with Rime. Rime Shell
-does not run in it: you get that desktop's own panel, settings and shortcuts.
+does not run in it: you get that desktop's own panel, settings and shortcuts. The
+current versions are GNOME 51 and COSMIC 1.12.
 
 The image-based edition does not have them.
 
