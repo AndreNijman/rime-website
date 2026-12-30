@@ -4,6 +4,7 @@ description: "What rime install accepts on each edition: Rime's catalogue and Fl
 section: "Use"
 order: 30
 sources:
+  - "https://github.com/AndreNijman/rime-os/blob/f57aba29a/nix/pkgs/rime-vendor-apps/pins.nix"
   - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/packages.md"
   - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/main.rs"
   - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/libexec/rime-pkg"
@@ -27,15 +28,12 @@ is short. It holds:
 
 - **command-line tools**, such as `htop`, `neovim`, `android-tools`,
   `wireguard-tools`, `usbutils`, `clang`, `go`, `rust` and `java`;
-- **apps**, such as `claude-desktop`, `helium`, `equibop`, `wine` and
+- **apps**, such as `claude-desktop`, `chatgpt`, `helium`, `equibop`, `wine` and
   `llama-cpp`, and short names for Flatpaks, such as `gimp`, `blender`,
   `libreoffice`, `obs-studio`, `discord`, `spotify` and `zen`;
 - **`claude-code`**, which npm delivers;
 - **features of the system**: `steam`, `gamescope` and `gamemode`; `podman`,
   `docker`, `qemu` and `libvirt`; and the desktops `gnome`, `kde` and `cosmic`.
-
-**`chatgpt` is in the catalogue but cannot be installed at the moment.** The check
-of its maker's signature fails, and Rime refuses it.
 
 What it does not take: `.rpm`, `.deb` and AppImage files, Fedora packages, COPRs,
 and `github:OWNER/REPO`. For software that is on neither list, use a

@@ -186,7 +186,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     <div class="split-2">
       <div>
         <h2 id="i-h">Ready when you log in.</h2>
-        <p class="muted">Rime carries what most people need first, and little else: Firefox, Thunar and mpv with the codecs, printing, input methods and the Orca screen reader, plus Node and GCC. A project's toolchain comes from <code>rime env</code> or <code>rime install</code>. <code>sudo rime install claude-desktop</code> adds the Claude desktop app, checked against its maker's signing key pinned in Rime; <code>rime install claude-code</code> adds Claude Code.</p>
+        <p class="muted">Rime carries what most people need first, and little else: Firefox, Thunar and mpv with the codecs, printing, input methods and the Orca screen reader, plus Node and GCC. A project's toolchain comes from <code>rime env</code> or <code>rime install</code>. <code>sudo rime install claude-desktop</code> and <code>sudo rime install chatgpt</code> add the desktop apps, checked against their makers' signing keys pinned in Rime; <code>rime install claude-code</code> adds Claude Code.</p>
       </div>
       <div class="stack">
         <Evidence links={[{ label: "nix/modules/desktop.nix", href: os("nix/modules/desktop.nix") }, { label: "Containerfile.core", href: os("Containerfile.core") }]}>

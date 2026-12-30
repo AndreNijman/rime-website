@@ -4,6 +4,7 @@ description: "Install Steam and Gaming Mode, check the machine is ready, use rim
 section: "Use"
 order: 50
 sources:
+  - "https://github.com/AndreNijman/rime-os/blob/f57aba29a/nix/pkgs/kernel/sources.nix"
   - "https://github.com/AndreNijman/rime-os/blob/865a3f478/README.md"
   - "https://github.com/AndreNijman/rime-os/blob/865a3f478/Containerfile.rime"
   - "https://github.com/AndreNijman/rime-os/blob/865a3f478/Containerfile.core"
@@ -180,6 +181,9 @@ discrete GPU. `switcheroo-control` is installed and enabled.
   and correct stick mapping.
 
 ## The scheduler and the kernel
+
+The NixOS edition runs Linux 7.3.10 with NVIDIA driver 620.85.02. The image-based
+edition stays on Linux 7.2.11.
 
 Rime builds its own kernel from CachyOS's sources, with the BORE scheduler and
 sched-ext support. Game mode keeps the kernel's own scheduler, BORE: no
