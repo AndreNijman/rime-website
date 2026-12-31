@@ -213,9 +213,9 @@ stays locked until you tick that you have written it down. The key opens the
 disk when the passphrase does not, including when the keyboard produces the
 wrong characters.
 
-A stick written from the ISO is read-only, so the installer cannot keep a copy
-on it. The last page offers to save the key to **another** USB stick. Keep that
-stick away from the computer.
+The installer does not keep a copy of the key. The last page offers to save it to
+a USB stick you choose. Anyone who has that stick can read the key and unlock the
+disk, so keep it away from the computer.
 
 ### If the install fails
 
