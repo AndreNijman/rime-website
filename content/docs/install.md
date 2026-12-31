@@ -20,7 +20,7 @@ The installer is one USB stick with the whole system on it, both the plain one
 and the one with gaming. It installs without a connection.
 
 Already running Rime? You don't need it. `sudo rime update` keeps an install
-current, and moves an older, image-based one to the same system: see
+current. For an older, image-based one, see
 [Moving an older install](/docs/nixos). Only a machine installed from an old
 **APEX-OS** ISO (v2.1.0 or older) needs
 [an extra step](#installed-from-an-apex-os-iso).

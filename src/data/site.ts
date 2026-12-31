@@ -17,9 +17,6 @@ export const SITE = {
   // The Shell revision the recordings show (src/data/stage.json). Older than
   // `pinned` until the stages are recorded again, so every stage says so.
   recorded: { shell: "9161e30c", when: "September 2026" },
-  // The last day the image-based (bootc) edition is published: rime-os
-  // files/system/nixos-move/nixos-move.json, `bootc_until`.
-  imageEditionUntil: "21 January 2027",
   // Spec §6.4 held /agents back until the product was ready; it was published
   // on 2026-09-29.
   agentsPublished: true,

@@ -20,8 +20,14 @@ Rime is built on **NixOS**. Installs made with the [current installer](/download
 already are, and need nothing from this page.
 
 Until the end of 2026 Rime was a container image built on Fedora's bootc. That
-image is being retired: its last updates are published on **21 January 2027**.
-Machines that still run it move to the current system through an ordinary update.
+image is being retired, and machines that still run it move to the current system
+through an ordinary update.
+
+> **The move is paused since 30 December 2026.** It could not finish on some
+> computers with an encrypted disk. Until it starts again, `sudo rime update`
+> keeps an older install up to date and does not move it. The date given here
+> earlier for its last updates, 21 January 2027, no longer applies. A new one is
+> announced at least 30 days before.
 
 To see which one a machine runs:
 
@@ -31,7 +37,7 @@ grep ^ID= /etc/os-release     # ID=nixos means it is on the current system
 
 ## How a machine moves
 
-Update as usual, and restart:
+This is how it works when it is not paused. Update as usual, and restart:
 
 ```sh
 sudo rime update
@@ -68,10 +74,9 @@ usual ones:
 - **Secure Boot is on and Rime's key is not enrolled.** Enrol it, or turn Secure
   Boot off.
 
-A machine that cannot move keeps receiving image updates until **21 January
-2027**. After that date no more images are published. Clear what `check` names before
-then, or reinstall from the [current installer](/download): it erases the disk,
-so copy your files off first.
+A machine that cannot move keeps receiving image updates until they end. Clear
+what `check` names, or reinstall from the [current installer](/download): it
+erases the disk, so copy your files off first.
 
 ## What comes along
 

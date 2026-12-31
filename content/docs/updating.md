@@ -63,9 +63,9 @@ undo an update, use `sudo rime rollback`; `rime live apply` and
 ## On an older, image-based install
 
 Rime used to be a container image built on Fedora. A machine that still runs it
-is moved to the current system by `sudo rime update`: see
-[Moving an older install](/docs/nixos), which also says how to tell. Images are
-published until 21 January 2027. The rest of this page is about such a machine,
+is moved to the current system by `sudo rime update`. That move is paused at the
+moment, and image updates continue. [Moving an older install](/docs/nixos) has
+the details, and says how to tell. The rest of this page is about such a machine,
 down to [How much it downloads](#how-much-it-downloads).
 
 On a machine installed from an APEX-OS ISO (v2.1.0 or older) that has not

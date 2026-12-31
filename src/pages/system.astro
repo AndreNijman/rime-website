@@ -27,7 +27,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     <div class="split-2">
       <div>
         <h2 id="e-h">Built on NixOS.</h2>
-        <p class="muted">The whole system is one signed release: the kernel, the drivers, the desktop and every tool in it. Rime began as a container image on Fedora's bootc, and that image is being retired. <code>sudo rime update</code> moves a machine that still runs it, in place, at the next restart. Files, accounts, settings and Flatpaks come along. The old system stays in the boot menu, and starts again by itself if the new one doesn't. A machine that can't move is told why, and gets image updates until {SITE.imageEditionUntil}.</p>
+        <p class="muted">The whole system is one signed release: the kernel, the drivers, the desktop and every tool in it. Rime began as a container image on Fedora's bootc, and that image is being retired. <code>sudo rime update</code> moves a machine that still runs it in place: files, accounts, settings and Flatpaks come along, and the old system stays in the boot menu. That move is paused for now, and those machines keep getting updates.</p>
       </div>
       <div class="stack">
         <CommandChip cmd="sudo rime migrate check" />
