@@ -129,6 +129,7 @@ once gamescope is installed:
 
 ```sh
 sudo rime install steam gamescope mangohud gamemode
+sudo rime update      # installs the system that has them
 ```
 
 Start it from the login screen, or from the power menu (the Rime mark at the

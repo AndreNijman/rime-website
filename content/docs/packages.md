@@ -34,6 +34,7 @@ is short. It holds:
 - **`claude-code`**, which npm delivers;
 - **features of the system**: `steam`, `gamescope` and `gamemode`; `podman`,
   `docker`, `qemu` and `libvirt`; and the desktops `gnome`, `kde` and `cosmic`.
+  Steam, containers and virtual machines arrive with the next `sudo rime update`.
 
 What it does not take: `.rpm`, `.deb` and AppImage files, Fedora packages, COPRs,
 and `github:OWNER/REPO`. For software that is on neither list, use a
@@ -42,6 +43,7 @@ first:
 
 ```sh
 sudo rime install podman
+sudo rime update      # installs the system that has it
 ```
 
 ## On an older, image-based install

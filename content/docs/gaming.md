@@ -27,10 +27,12 @@ controllers, and `xpadneo` for Xbox controllers over Bluetooth. CI builds them
 against Rime's kernel and signs them with the same key as the kernel, so the key
 you enrolled at install covers them.
 
-The gaming programs install when you want them:
+The gaming programs belong to the system, so the update after the install brings
+them. Skip this if you chose gaming in the installer:
 
 ```sh
 sudo rime install steam gamescope mangohud gamemode
+sudo rime update      # installs the system that has them
 ```
 
 They keep updating with `sudo rime update`. See

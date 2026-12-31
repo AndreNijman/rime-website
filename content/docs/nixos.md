@@ -89,7 +89,8 @@ so copy your files off first.
   are. Install what you need again; see [Installing software](/docs/packages).
   `/var/lib/rime/carry/var-report.txt` lists what was left behind.
 - **Gaming and virtualisation.** Both start switched off:
-  `sudo rime install steam` and `sudo rime install podman` bring them back.
+  `sudo rime install steam` or `sudo rime install podman`, then `sudo rime update`,
+  brings them back.
 
 ## If NixOS does not work out
 
