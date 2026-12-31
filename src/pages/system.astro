@@ -27,7 +27,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     <div class="split-2">
       <div>
         <h2 id="e-h">From an image to NixOS.</h2>
-        <p class="muted">Rime began as a container image on Fedora's bootc. Since December 2026 a <code>sudo rime update</code> moves those machines to the NixOS edition, in place: your files, accounts, settings and Flatpaks come along, and the old system stays in the boot menu until you remove it. Machines that cannot move keep getting image updates until {SITE.imageEditionUntil}.</p>
+        <p class="muted">Rime began as a container image on Fedora's bootc. In December 2026 <code>sudo rime update</code> began moving those machines to the NixOS edition, in place: your files, accounts, settings and Flatpaks come along, and the old system stays in the boot menu until you remove it. The move is paused for now, and machines on the image keep getting updates.</p>
       </div>
       <div class="stack">
         <CommandChip cmd="sudo rime migrate check" />
