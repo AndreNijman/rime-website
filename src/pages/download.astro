@@ -95,7 +95,7 @@ const schema = [
     <ol class="steps steps--plain">
       <li><strong>Write the ISO to a USB stick</strong> with a USB image writer. Everything on the stick is replaced.</li>
       <li><strong>Boot from the stick</strong> from your firmware's boot menu.</li>
-      <li><strong>Follow the installer.</strong> Keyboard and time zone come first. <strong>Pick the disk or partition yourself:</strong> in this version the first one in the list is already selected when the page opens, so check it before you continue. The disk you pick is erased only after you type ERASE for that exact disk. Whole-disk encryption is on by default; write down the recovery key it shows you.</li>
+      <li><strong>Follow the installer.</strong> Keyboard and time zone come first. <strong>Pick the disk or partition yourself:</strong> in this version the first one in the list is already selected when the page opens, so check it before you continue. The disk you pick is erased only after you type ERASE for that exact disk. Whole-disk encryption is on by default; write down the recovery key it shows you. <strong>This version also tries to save that key on the USB stick</strong>, so <a href="/docs/install#the-recovery-key">remove it from the stick</a> afterwards.</li>
       <li><strong>Reboot into Rime.</strong> Encrypted disks ask for the passphrase before anything else. Updates come with <code>sudo rime update</code>, which checks each release's signature first.</li>
     </ol>
     <p><a class="btn" href="/docs/install">Full install guide <Icon name="arrow-right" /></a></p>
