@@ -16,15 +16,18 @@ verified: "rime-os@865a3f478"
 
 ## Two editions, for now
 
-Rime began as a container image built on Fedora's bootc. Since 22 December 2026
-it moves to a system built on **NixOS**, and that is where it continues. Until
-the move is over there are two editions:
+> **The move is paused since 30 December 2026.** It could not finish on some
+> computers with an encrypted disk. Until it starts again, `sudo rime update`
+> keeps an older install up to date and does not move it.
+
+Rime began as a container image built on Fedora's bootc. It continues on a system
+built on **NixOS**. Until the move is over there are two editions:
 
 | | NixOS edition | Image-based edition |
 |---|---|---|
 | Built on | NixOS | Fedora, delivered with bootc |
-| Who has it | every machine that has moved | every new install, until its first updates |
-| Updates | yes | until 21 January 2027 |
+| Who has it | every machine that has moved | every new install, and every machine that has not moved |
+| Updates | yes | yes; an end date is announced at least 30 days before |
 
 Rime Shell and the `rime` command are the same in both. You can tell which one a
 machine runs with:
@@ -38,7 +41,7 @@ installer has been published.
 
 ## How a machine moves
 
-You start it, by updating as usual:
+This is how it works when it is not paused. You start it, by updating as usual:
 
 ```sh
 sudo rime update
@@ -75,9 +78,10 @@ usual ones:
 - **Secure Boot is on and Rime's key is not enrolled.** Enrol it, or turn Secure
   Boot off.
 
-A machine that cannot move keeps receiving image updates until **21 January
-2027**. After that date no more images are published. To stay on Rime, clear what
-`check` names before then.
+A machine that cannot move keeps receiving image updates. They will end some time
+after the move starts again, and the date is announced at least 30 days before.
+The date given here earlier, 21 January 2027, no longer applies. `check` names
+what to clear until then.
 
 ## What comes along
 

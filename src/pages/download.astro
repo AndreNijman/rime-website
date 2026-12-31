@@ -48,7 +48,7 @@ const schema = [
         <p class="caption">From GitHub's own record of the file, and it matches the published <code>.sha256</code>.</p>
       </div>
     </div>
-    <p class="caption measure">This installer puts down Rime's image-based edition. Run <code>sudo rime update</code> and restart until it says you are up to date: the first run brings the newest image, and the next one moves the machine to the NixOS edition, which is where Rime continues. <a href="/docs/nixos">The move to NixOS</a>.</p>
+    <p class="caption measure">This installer puts down Rime's image-based edition. Run <code>sudo rime update</code> and restart to get the newest image. Rime continues on the NixOS edition; moving to it is paused for now, and this edition keeps getting updates. <a href="/docs/nixos">The move to NixOS</a>.</p>
   </section>
 
   <section class="container section-tight" id="requirements" aria-labelledby="req-h">
@@ -57,7 +57,7 @@ const schema = [
         <h2 id="req-h">Requirements</h2>
         <dl class="req-list">
           <div><dt>Computer</dt><dd>A 64-bit PC with UEFI. Legacy BIOS can also boot the stick.</dd></div>
-          <div><dt>Disk</dt><dd>At least 12 GB (a 10 GB partition beside Windows). 50 GB recommended: Rime keeps the previous version for rollback, and the move to NixOS wants about 33 GB free on a new install.</dd></div>
+          <div><dt>Disk</dt><dd>At least 12 GB (a 10 GB partition beside Windows). 50 GB recommended: Rime keeps the previous version for rollback, and the move to NixOS, once it starts again, wants about 33 GB free on a new install.</dd></div>
           <div><dt>Network</dt><dd>A connection during the install.</dd></div>
           <div><dt>USB stick</dt><dd>One that holds {gb(iso.bytes)}. It is overwritten.</dd></div>
           <div><dt>Secure Boot</dt><dd>Optional. The installer offers to enrol Rime's Secure Boot key; with Secure Boot on, the Rime kernel boots only after that key is enrolled. You can skip it and leave Secure Boot off.</dd></div>
