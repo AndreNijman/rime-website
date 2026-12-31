@@ -116,17 +116,37 @@ disk alone.
 On one disk, Rime needs its **own EFI system partition** of at least 1 GB, beside
 the partition it is installed into. It refuses to use Windows', because Rime
 keeps its kernels there and never writes beside Windows' boot files. The
-installer does not shrink Windows or make these partitions for you, so this takes
-a partitioning tool and some experience.
+installer does not shrink Windows or make these partitions for you. Windows'
+own tools can make both.
 
-Before you change partitions, from Windows:
+Back up first. Then, in Windows:
 
 1. **Suspend BitLocker.** Control Panel, BitLocker, *Suspend protection*.
    Otherwise Windows can ask for its 48-digit recovery key at the next boot.
 2. **Turn off Fast Startup.** Control Panel, Power Options, *Choose what the
    power buttons do*, untick **Turn on fast startup**. Fast Startup leaves the
    Windows partition half-hibernated, which is unsafe to resize.
-3. **Restart into Windows once**, cleanly, after resizing and before you install.
+3. **Make room.** Right-click Start, open Disk Management, right-click `C:` and
+   choose *Shrink Volume*. Shrink it by at least 17,000 MB, or 19,000 MB with
+   gaming, for both partitions together. Your own files need more on top.
+4. **Make the EFI partition.** Disk Management can't, so open *Terminal (Admin)*,
+   run `diskpart` and type these lines. `N` is the number of the disk you just
+   shrank, from the list:
+
+   ```text
+   list disk
+   select disk N
+   create partition efi size=2048
+   format quick fs=fat32
+   exit
+   ```
+
+   `create` only uses free space. If it reports an error, stop and do not type
+   the `format` line.
+5. **Make the partition for Rime.** Back in Disk Management, right-click the rest
+   of the unallocated space, choose *New Simple Volume* and accept the defaults.
+   The installer erases this partition. It cannot use unallocated space.
+6. **Restart into Windows once**, cleanly, before you install.
 
 An install into an existing partition cannot be encrypted. The installer
 refuses that combination.
