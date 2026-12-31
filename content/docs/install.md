@@ -22,8 +22,8 @@ verified: "rime-os@865a3f478"
 
 The installer is a network installer: a small ISO that boots a live
 installer and downloads the signed Rime OS image while it installs. It installs
-Rime's image-based edition; your first updates then
-[move the machine to NixOS](/docs/nixos). To install
+Rime's image-based edition. The [move to NixOS](/docs/nixos) is paused for now,
+and the image-based edition keeps getting updates. To install
 beside Windows without a USB stick, use the
 [Rime installer for Windows](#from-windows-without-a-usb-stick) instead.
 
@@ -38,9 +38,8 @@ older)? Skip to [Installed from an APEX-OS ISO](#installed-from-an-apex-os-iso).
   erases anything. Rime takes 5.4 GB once installed.
 - **50 GB recommended.** Rime keeps the previous version for rollback: after one
   full update the system and its rollback copy take about 9 GB. The
-  [move to NixOS](/docs/nixos) then wants about 33 GB free. A smaller disk
-  works, but that machine cannot move, and image updates end on 21 January
-  2027.
+  [move to NixOS](/docs/nixos) will want about 33 GB free. A smaller disk
+  works, but that machine cannot move later.
 - A network connection for the whole install. The OS downloads during it.
 - About 30 minutes, most of it waiting.
 
@@ -276,8 +275,8 @@ Log in with the account you created.
 ## Updates
 
 The installed machine starts on the exact build the installer was tested with.
-`sudo rime update` and a restart bring it to the newest image. The next
-`sudo rime update` moves it to the NixOS edition, if the machine can move. Every
+`sudo rime update` and a restart bring it to the newest image. The move to the
+NixOS edition is paused, so it stays on the image-based edition for now. Every
 update, the first one included, is checked against its signature before it is
 installed. See [Updating](/docs/updating) and [The move to NixOS](/docs/nixos).
 

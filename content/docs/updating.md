@@ -67,7 +67,7 @@ undo an update, use `sudo rime rollback`; `rime live apply` and
 The rest of this page describes the **image-based edition**, down to
 [How much it downloads](#how-much-it-downloads). On that edition `rime update`
 also performs the [move to NixOS](/docs/nixos), once the machine is on the newest
-image.
+image. That move is paused at the moment, so updates keep the edition you have.
 
 On a machine installed from an APEX-OS ISO (v2.1.0 or older) that has not
 taken its first update yet, the command is `apex`, and that first update needs
@@ -130,7 +130,8 @@ would be refused.
 4. **Records what is running**, so the next update can tell whether this one
    caused a problem.
 5. **Moves the machine to NixOS**, if no newer image is waiting and the machine
-   can move. The update then ends there. See [The move to NixOS](/docs/nixos).
+   can move. The update then ends there. The move is paused at the moment, so this
+   step does nothing. See [The move to NixOS](/docs/nixos).
 6. **Stages the new image** with `bootc upgrade`. A machine still following an
    `apex-os` tag moves to the `rime-os` name instead (see below).
 7. **Updates the rest:** the packages you added with `rime install`, then
