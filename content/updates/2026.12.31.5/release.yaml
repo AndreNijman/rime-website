@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.31.4. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.31.5"
+product: "rime"
+name: "Rime 2026.12.31.5"
+title: "The installer chooses no disk or partition for you"
+date: "2026-12-31T05:25:17Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "The installer no longer has a disk or partition chosen in advance: nothing is selected until you pick it, and partitions that Windows or the computer needs cannot be picked."
+predecessor: "2026.12.31.4"
+provenance:
+  osRevision: "8f53a6a7b91aafdf53ec7dc90bace7b416b14222"
+  shellRevision: "e8eccbbfe5aece413607ee0534110c0460e7d12d"
+  imageDigest: "sha256:1889b2974ea8c5dc8549278f4b4702bd3776dd2503c0b2ebf97d57ec65c63a00"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/52906860603"
+  iso: null
+  reissues: []
+highlights:
+  - "the-installer-chooses-no-disk-or-partition-for-y"
+changes:
+  - id: "the-installer-chooses-no-disk-or-partition-for-y"
+    area: "system"
+    kind: "fixed"
+    title: "The installer chooses no disk or partition for you"
+    summary: "The installer no longer has a disk or partition chosen in advance: nothing is selected until you pick it, and partitions that Windows or the computer needs cannot be picked."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/337"
+    breaking: false
+knownIssues: []
+rollback: null
