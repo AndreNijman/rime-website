@@ -236,8 +236,19 @@ stays locked until you tick that you have written it down. The key opens the
 disk when the passphrase does not, including when the keyboard produces the
 wrong characters.
 
-The installer also tries to save a copy on the USB stick. The stick usually
-travels with the laptop, so move the key somewhere else and delete that file.
+**Installers from v2.0.0 to v3.2.2 also try to save a copy on the USB stick,
+without asking.** Anyone who has that file and your computer can unlock the disk.
+If you encrypted a disk with one of them:
+
+1. Look on the stick's small EFI partition, labelled `RIMEEFI` or `APEXEFI`. A
+   file manager may not show it by itself.
+2. The file is `rime-recovery-key-<computer name>.txt`, or
+   `apex-recovery-key-<computer name>.txt` from a v2 installer. Store the key
+   somewhere safe, away from the computer.
+3. Erase the whole stick, or at least delete the file. A deleted file can
+   sometimes be recovered, so erasing the stick is safer.
+
+There may be no such file: the installer can fail to write it.
 
 ### If the install fails
 
