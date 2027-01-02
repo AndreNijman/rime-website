@@ -1,0 +1,79 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.29.4. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.29.5"
+product: "rime"
+name: "Rime 2026.12.29.5"
+title: "The right sensor size, and up to 60 pictures a second"
+date: "2026-12-29T11:25:40Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "6 changes, to Rime Shell."
+predecessor: "2026.12.29.4"
+provenance:
+  osRevision: "1ef691e040abbbf1821b4c2e699717287a13ef5a"
+  shellRevision: "e0db71dc7ca1f4a0dfe3c7fdea432aec7a9a589c"
+  imageDigest: null
+  nixManifest: "sha256:3a5d05019e0fc97ccb358f0151af54277698ef655fab1c8640eb18d4d647a940"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "the-screen-the-clock-and-the-power-key-after-a-s"
+  - "the-right-sensor-size-and-up-to-60-pictures-a-se"
+  - "wait-for-an-android-app-while-android-itself-sta"
+changes:
+  - id: "the-screen-the-clock-and-the-power-key-after-a-s"
+    area: "shell"
+    kind: "fixed"
+    title: "The screen, the clock and the power key after a sleep"
+    summary: "On the phone, the screen, the clock and the power key behave after a sleep."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/118"
+    breaking: false
+  - id: "the-right-sensor-size-and-up-to-60-pictures-a-se"
+    area: "shell"
+    kind: "new"
+    title: "The right sensor size, and up to 60 pictures a second"
+    summary: "The Camera app's live picture is smoother, and films can have 60 pictures a second."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/119"
+    breaking: false
+  - id: "wait-for-an-android-app-while-android-itself-sta"
+    area: "shell"
+    kind: "fixed"
+    title: "Wait for an Android app while Android itself starts"
+    summary: "From rime-shell pull request #120."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/120"
+    breaking: false
+  - id: "packs-of-looks-raw-and-photo-formats-shapes-and"
+    area: "shell"
+    kind: "new"
+    title: "Packs of looks, RAW and photo formats, shapes, and films by the phone's own encoder"
+    summary: "Camera: add whole packs of looks (.cube or .zip), keep favourites, and remove a pack in one go. Pick a shape on the main screen, keep a RAW beside each photo, and save as JPEG with HDR, HEIC, AVIF or JPEG XL. Films made with earbuds have their sound put in time by themselves."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/121"
+    breaking: false
+  - id: "clock-s-choices-and-ruled-rows-from-the-apps-sha"
+    area: "shell"
+    kind: "improved"
+    title: "Clock's choices and ruled rows from the apps' shared parts"
+    summary: "From rime-shell pull request #122."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/122"
+    breaking: false
+  - id: "slow-motion-and-heic-that-opens-everywhere"
+    area: "shell"
+    kind: "new"
+    title: "Slow motion, and HEIC that opens everywhere"
+    summary: "Camera: slow motion at 120 pictures a second where the phone's own video encoder is on, and HEIC photos that open in other programs."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/124"
+    breaking: false
+knownIssues: []
+rollback: null

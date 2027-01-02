@@ -1,65 +1,25 @@
 {
-  "$comment": "Every scene the site can show. `publish: false` entries are recorded, not built. Palettes are generated from `file` by scripts/build-scenes.mjs with Rime Shell's own matugen command; nobody picks colours by hand.",
+  "$comment": "Every wallpaper the site can show. `publish: false` entries are recorded, not built. Palettes are generated from `file` by scripts/build-scenes.mjs with Rime Shell's own matugen command; nobody picks colours by hand.",
   "wallpapers": [
     {
-      "id": "rime-default",
-      "file": "rime-wallpaper-default.jpg",
-      "name": "Rime default",
+      "id": "rime-bird",
+      "file": "rime-bird.jpg",
+      "name": "Rime",
       "kind": "shipped",
-      "note": "The wallpaper a fresh Rime install starts with (installed as /usr/share/backgrounds/rime/default.jpg).",
-      "source": "rime-os files/branding/wallpapers/rime-wallpaper-default.jpg @ 2d9c5438a",
+      "note": "A photograph: a bird on a street light at dusk. Rime's default wallpaper (installed as /usr/share/backgrounds/rime/default.jpg).",
+      "source": "rime-os files/branding/wallpapers/rime-wallpaper-default.jpg @ 3bb42f1c",
       "licence": "Rime OS repository asset",
       "publish": true,
       "default": true
     },
     {
-      "id": "harbour-dusk",
-      "file": "scene-harbour-dusk.jpg",
-      "name": "Harbour dusk",
-      "kind": "site-scene",
-      "note": "Generated for rimeos.com. Not shipped in Rime.",
-      "source": "scripts/scenes/generate-scenes.py (harbour_dusk, seed 1101)",
-      "licence": "Original to this repository",
-      "publish": true
-    },
-    {
-      "id": "deep-water",
-      "file": "scene-deep-water.jpg",
-      "name": "Deep water",
-      "kind": "site-scene",
-      "note": "Generated for rimeos.com. Not shipped in Rime.",
-      "source": "scripts/scenes/generate-scenes.py (deep_water, seed 2202)",
-      "licence": "Original to this repository",
-      "publish": true
-    },
-    {
-      "id": "fern",
-      "file": "scene-fern.jpg",
-      "name": "Fern",
-      "kind": "site-scene",
-      "note": "Generated for rimeos.com. Not shipped in Rime.",
-      "source": "scripts/scenes/generate-scenes.py (fern, seed 3303)",
-      "licence": "Original to this repository",
-      "publish": true
-    },
-    {
-      "id": "ember",
-      "file": "scene-ember.jpg",
-      "name": "Ember",
-      "kind": "site-scene",
-      "note": "Generated for rimeos.com. Not shipped in Rime.",
-      "source": "scripts/scenes/generate-scenes.py (ember, seed 4404)",
-      "licence": "Original to this repository",
-      "publish": true
-    },
-    {
-      "id": "chalk",
-      "file": "scene-chalk.jpg",
-      "name": "Chalk",
-      "kind": "site-scene",
-      "note": "Generated for rimeos.com. Not shipped in Rime.",
-      "source": "scripts/scenes/generate-scenes.py (chalk, seed 5505)",
-      "licence": "Original to this repository",
+      "id": "rime-city",
+      "file": "rime-city.jpg",
+      "name": "Rime City",
+      "kind": "shipped",
+      "note": "A photograph: paper lanterns against an office tower. The default until January 2027; still ships with Rime (/usr/share/backgrounds/rime/city.jpg).",
+      "source": "rime-os files/branding/wallpapers/rime-wallpaper-city.jpg @ 3bb42f1c",
+      "licence": "Rime OS repository asset",
       "publish": true
     },
     {

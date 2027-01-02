@@ -3,9 +3,9 @@
 // choices the footer stores; Auto follows the system, and keeps following it.
 import { test, expect, type Page } from "@playwright/test";
 
-const DARK = "#121315";   // rime-default's dark surfaceBase
-const LIGHT = "#faf9fb";  // and its light one
-const base = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--rime-surface-base").trim());
+const DARK = "#000000";   // the bird photo's dark surfaceBase
+const LIGHT = "#fff8f4";  // and its light one
+const base = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--rime-surface-base").trim().replace(/^#(.)(.)(.)$/, "#$1$1$2$2$3$3"));
 const themeColor = (page: Page) => page.locator('meta[name="theme-color"]').getAttribute("content");
 const choose = (page: Page, v: "auto" | "dark" | "light") =>
   page.locator(`[data-prefs] [data-name="scheme"] input[value="${v}"]`).check({ force: true });
@@ -61,7 +61,7 @@ test.describe("without JavaScript", () => {
   test("a light system still gets the dark site and the dark recording", async ({ page }) => {
     await page.goto("/");
     expect(await base(page)).toBe(DARK);
-    await expect(page.locator("#hero-stage .stage-nojs--dark")).toBeVisible();
-    await expect(page.locator("#hero-stage .stage-nojs--light")).toBeHidden();
+    await expect(page.locator("#home-stage .stage-nojs--dark")).toBeVisible();
+    await expect(page.locator("#home-stage .stage-nojs--light")).toBeHidden();
   });
 });

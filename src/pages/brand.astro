@@ -23,17 +23,16 @@ const SWATCHES = [
 ];
 ---
 <Base title="Brand" description="Rime's mark, Drift: what it is, its colours, the wordmark, how to write the name, and the logo files.">
-  <header class="container page-hero">
-    <p class="eyebrow">Brand</p>
+  <header class="page-hero">
     <h1>Rime, and nothing more.</h1>
     <p class="lead">The name is Rime. "Rime OS" is for when you need to say the operating system specifically, and "Rime Shell" for the desktop. The website is rimeos.com.</p>
   </header>
-  <section class="container section-tight brand-grid" aria-label="The mark">
+  <section class="container-wide section-tight brand-grid" aria-label="The mark">
     <div class="mark-tile on-dark"><RimeMark size={112} tone="role" label="The Rime mark in Rime Blue on a dark tile" /></div>
     <div class="mark-tile on-light"><RimeMark size={112} tone="role" label="The Rime mark in Rime Blue Deep on a light tile" /></div>
     <div class="mark-tile on-scene"><RimeMark size={112} tone="role" label="The Rime mark in the current accent" /></div>
   </section>
-  <section class="container section-tight prose">
+  <section class="container-wide section-tight prose">
     <h2>The mark: Drift</h2>
     <p>Rime is ice that grows sideways, and the mark is that movement held still. It is one hexagon, point up, cut along a line through its centre. The top plate has slid one step down and to the left along the cut, leaving an open gap. The two plates are the same shape, one turned half a circle from the other.</p>
     <p>The mark is always one colour. Both plates take the accent, and nothing else in the mark has a colour of its own.</p>
@@ -47,11 +46,11 @@ const SWATCHES = [
     <h2>Wordmark and lockups</h2>
     <p>The wordmark is a lowercase <em>rime</em> in Archivo Expanded SemiBold, with a small hexagon for the dot of the i. It is drawn as outlines, so no font is needed to use it. Don't set it again in another typeface.</p>
   </section>
-  <section class="container section-tight lockup-grid" aria-label="Lockups">
+  <section class="container-wide section-tight lockup-grid" aria-label="Lockups">
     <div class="mark-tile on-dark"><RimeLockup size={56} tone="role" label="The Rime horizontal lockup on a dark tile" /></div>
     <div class="mark-tile on-light"><RimeLockup size={56} tone="role" label="The Rime horizontal lockup on a light tile" /></div>
   </section>
-  <section class="container section-tight prose">
+  <section class="container-wide section-tight prose">
     <h2>Using it</h2>
     <ul>
       <li>Leave clear space of a quarter of the mark's height on every side.</li>
@@ -79,8 +78,6 @@ const SWATCHES = [
   </section>
 </Base>
 <style>
-  .page-hero { padding-top: calc(var(--notch-h) + clamp(40px, 6vw, 88px)); padding-bottom: clamp(20px, 3vw, 32px); display: grid; gap: 18px; }
-  .page-hero .lead { max-width: 60ch; }
   .brand-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .lockup-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   @media (max-width: 760px) { .brand-grid, .lockup-grid { grid-template-columns: 1fr; } }

@@ -1,15 +1,11 @@
-// Choosing a wallpaper: the stage it drives retunes first (its Shell roles
-// change on the `state` beat), then the site and its Light Field follow on
-// the `settle` beat — the order spec §2.4 asks for, and the order the Shell
-// itself runs: matugen writes the palette, the surfaces pick it up, the
-// wallpaper's light is the last thing to land.
+// Choosing a wallpaper: the stage it drives changes first, then the site takes
+// its palette and its photograph.
 import { stageById, initStages } from "./stage";
 import { BASE, effect, spatial } from "../motion/policy";
 import { currentScheme, onSchemeChange } from "./prefs";
 
 type SceneData = {
   id: string; name: string; kind: string; note: string;
-  field: Record<"dark" | "light", string>;
   roles: Record<"dark" | "light", Record<string, string>>;
   img: { src: string; srcset: Record<string, string> };
 };
@@ -17,28 +13,6 @@ type SceneData = {
 const KEY = "rime.palette";
 const store = (v: string) => { try { localStorage.setItem(KEY, v); } catch { /* blocked */ } };
 const stored = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
-
-let fieldTimer = 0;
-/** Cross-fade the page's Light Field and switch the document palette. */
-export function applySitePalette(id: string, field: Record<"dark" | "light", string> | null, animate = true) {
-  const root = document.documentElement;
-  if (root.dataset.palette === id) return;
-  const base = document.querySelector<HTMLElement>(".page-field");
-  const next = document.querySelector<HTMLElement>("[data-field-next]");
-  const ms = animate ? effect(BASE.settle) : 0;
-  if (!base || !next || !field || ms <= 0) { root.dataset.palette = id; return; }
-  const old = getComputedStyle(base).backgroundImage;
-  base.style.backgroundImage = old;                   // hold the old light underneath
-  next.style.backgroundImage = `url("${field[currentScheme()]}")`;
-  root.dataset.palette = id;
-  next.getAnimations().forEach((a) => a.cancel());
-  const a = next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms, easing: "cubic-bezier(0.25, 0.1, 0.25, 1)", fill: "forwards" });
-  clearTimeout(fieldTimer);
-  a.onfinish = () => {
-    base.style.backgroundImage = "";
-    fieldTimer = window.setTimeout(() => { a.cancel(); next.style.backgroundImage = ""; }, 30);
-  };
-}
 
 export function initRails(): void {
   initStages();
@@ -64,7 +38,7 @@ export function initRails(): void {
       hex(id);
       clearTimeout(pending);
       const delay = animate ? spatial(BASE.contentDelay) + effect(BASE.state) : 0;
-      pending = window.setTimeout(() => applySitePalette(id, s.field, animate), delay);
+      pending = window.setTimeout(() => { document.documentElement.dataset.palette = id; }, delay);
     };
     rail.addEventListener("change", (e) => {
       const id = (e.target as HTMLInputElement).value;

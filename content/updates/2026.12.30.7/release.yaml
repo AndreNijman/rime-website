@@ -1,0 +1,55 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.30.6. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.30.7"
+product: "rime"
+name: "Rime 2026.12.30.7"
+title: "Scrcpy comes from its own project"
+date: "2026-12-30T04:12:43Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "2 changes, to the system."
+predecessor: "2026.12.30.6"
+provenance:
+  osRevision: "a3cd1b22e46b0d16abb77b446e4dad33d5fcefa4"
+  shellRevision: "e8eccbbfe5aece413607ee0534110c0460e7d12d"
+  imageDigest: "sha256:69b92b7b26388ce85ecbedea43eed7ed617b774411b8f9fc752cc17fc20e932e"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/52667897772"
+  iso: null
+  reissues: []
+highlights:
+  - "linux-7-3-newer-nvidia-drivers-and-two-months-of"
+  - "scrcpy-comes-from-its-own-project"
+changes:
+  - id: "linux-7-3-newer-nvidia-drivers-and-two-months-of"
+    area: "system"
+    kind: "improved"
+    title: "Linux 7.3, newer NVIDIA drivers and two months of app updates"
+    summary: "Rime moves to Linux 7.3.10, NVIDIA driver 620.85.02 and two months of app and desktop updates, including GNOME 51. ChatGPT installs again, and the screen reader now starts at the login screen and in KDE Plasma with Super+Alt+S."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/311"
+    breaking: false
+  - id: "scrcpy-comes-from-its-own-project"
+    area: "system"
+    kind: "fixed"
+    title: "Scrcpy comes from its own project"
+    summary: "Phone mirroring with scrcpy is updated to version 5.2 on the image-based edition."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/326"
+    breaking: false
+knownIssues: []
+rollback: null

@@ -8,12 +8,11 @@ import scenes from "../data/scenes.json";
 const files = Object.entries(source.files);
 ---
 <Base title="Source" description="Where Rime's source lives, under which licences, and how this website is built from it.">
-  <header class="container page-hero">
-    <p class="eyebrow">Source</p>
+  <header class="page-hero">
     <h1>Built in the open.</h1>
     <p class="lead">Rime is two repositories: the operating system and the desktop. This website is a third. Every release page links the exact revisions it was built from.</p>
   </header>
-  <section class="container section-tight prose">
+  <section class="container-wide section-tight prose">
     <h2>Repositories</h2>
     <table>
       <thead><tr><th>Repository</th><th>What it is</th><th>Licence</th></tr></thead>
@@ -36,18 +35,16 @@ const files = Object.entries(source.files);
       <thead><tr><th>File</th><th>SHA-256</th></tr></thead>
       <tbody>{files.map(([p, r]) => <tr><td><code>{p}</code></td><td class="mono">{(r as { sha256: string }).sha256}</td></tr>)}</tbody>
     </table>
-    <p>The frame at the top of every page is drawn by the Shell's <code>barSilhouette</code>; the site map blooms out of the centre notch and the download panel pours out of the right one on a port of <code>SurfaceLifecycle.qml</code>. The desktops on the home, Shell and Personalise pages are not drawn by the site: they are recordings of the real Rime Shell as it was in {SITE.recorded.when} (<a href={`${SITE.repos.shell}/tree/${SITE.recorded.shell}`} class="mono">rime-shell@{SITE.recorded.shell}</a>), <span class="mono">shell.qml</span> itself, run in a headless Hyprland at 3840 × 2400 with a fresh install's settings and the palette matugen makes from each wallpaper. Every transition was recorded as its own clip, and the page plays them over a still of the desktop as you click. The recorder is in the site's <a href={`${SITE.repos.website}/tree/main/scripts/capture`} class="mono">scripts/capture/</a>.</p>
+    <p>The plates at the top of every page are drawn by the Shell's <code>plates.js</code>, and the site map and the download card open out of them on a port of <code>BarBody.qml</code>. The desktops on the home, Shell, Agents and Personalise pages are not drawn by the site: they are recordings of the real Rime Shell as it was in {SITE.recorded.when} (<a href={`${SITE.repos.shell}/tree/${SITE.recorded.shell}`} class="mono">rime-shell@{SITE.recorded.shell}</a>), <span class="mono">shell.qml</span> itself, run at 3840 × 2400 with a fresh install's settings and the palette matugen makes from each wallpaper. Its Wi-Fi networks, music and notifications are made up. Every transition was recorded as its own clip, and the page plays them over a still of the desktop as you click. The recorder is in the site's <a href={`${SITE.repos.website}/tree/main/scripts/capture`} class="mono">scripts/capture/</a>.</p>
 
     <h2 id="palettes">Palettes</h2>
-    <p>The site's scene script (<code>scripts/build-scenes.mjs</code>, its output committed and re-checkable with <code>npm run scenes:check</code>) runs each scene through {scenes.generator.matugen} with the command Rime Shell uses — <code>{scenes.generator.command}</code> — in an empty home directory, mapped as <code>{scenes.generator.mapping}</code> maps it, and resolved by <code>roles.js</code>. Before writing anything, it regenerates Rime's default wallpaper and compares the result with the Shell's own test fixture; if they differ by a single digit, it stops. It stops too if any role misses WCAG AA where the site uses it.</p>
+    <p>The site's scene script (<code>scripts/build-scenes.mjs</code>, its output committed and re-checkable with <code>npm run scenes:check</code>) runs each wallpaper through {scenes.generator.matugen} with the command Rime Shell uses — <code>{scenes.generator.command}</code> — in an empty home directory, mapped as <code>{scenes.generator.mapping}</code> maps it, and resolved by <code>roles.js</code>. Before writing anything, it regenerates Rime's default wallpaper and compares the result with the Shell's own test fixture; if they differ by a single digit, it stops. It stops too if any role misses WCAG AA where the site uses it.</p>
     <p>The password shapes on the Shell page come from the same revision's <code>materialpath.js</code>, evaluated by <code>scripts/gen-shapes.mjs</code> ({shapes.order.length} shapes; {shapes.licence}).</p>
     <h2 id="this-site">This site's own source</h2>
     <p>The website is open source too: <a href={SITE.repos.website} class="mono">AndreNijman/rime-website</a>, under the MIT licence. It holds everything this page describes: the vendored Shell files and the build step that checks their hashes, the scene and palette scripts, the recorder and the recordings it made, the release records behind every update page, and the tests that gate each build. Its README explains how to build and run it.</p>
   </section>
 </Base>
 <style>
-  .page-hero { padding-top: calc(var(--notch-h) + clamp(40px, 6vw, 88px)); padding-bottom: clamp(20px, 3vw, 32px); display: grid; gap: 18px; }
-  .page-hero .lead { max-width: 60ch; }
   .prose { padding-bottom: var(--section-pad); max-width: 900px; }
   .hashes td.mono { font-size: 0.72rem; overflow-wrap: anywhere; }
 </style>

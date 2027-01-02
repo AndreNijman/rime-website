@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.14. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.14.2"
+product: "rime"
+name: "Rime 2026.12.14.2"
+title: "The login screen no longer waits for the network"
+date: "2026-12-14T07:21:48Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "The login screen now appears without waiting for the network to come up, and no longer waits after a crash restart while the crash report is written."
+predecessor: "2026.12.14"
+provenance:
+  osRevision: "84892db48516c46f33fda377ac511fb450cfe471"
+  shellRevision: "bfb39cf8dbc84af106867fc8cc1baf4c555c034d"
+  imageDigest: "sha256:d5b992153700cadfc6686490619178220f5a5ff35dbed4c9b0698f67ec0689f0"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/49231456465"
+  iso: null
+  reissues: []
+highlights:
+  - "the-login-screen-no-longer-waits-for-the-network"
+changes:
+  - id: "the-login-screen-no-longer-waits-for-the-network"
+    area: "system"
+    kind: "improved"
+    title: "The login screen no longer waits for the network"
+    summary: "The login screen now appears without waiting for the network to come up, and no longer waits after a crash restart while the crash report is written."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/215"
+    breaking: false
+knownIssues: []
+rollback: null

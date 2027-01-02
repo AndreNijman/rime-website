@@ -1,5 +1,5 @@
 // CAPSULE — tiny transient feedback ("Copied", "Download started"), just under
-// the centre notch. It is announced through a polite live region, so it never
+// the bar's clock. It is announced through a polite live region, so it never
 // relies on being seen; its motion is a short effect, which survives Reduce
 // Motion as a plain fade.
 import { effect, travel, BASE } from "../motion/policy";

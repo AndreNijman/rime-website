@@ -1,0 +1,55 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.28.2. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.28.3"
+product: "rime"
+name: "Rime 2026.12.28.3"
+title: "Rime's own look, honest controls and lighter drawing without a GPU"
+date: "2026-12-28T16:14:26Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "2 changes, to Rime Shell."
+predecessor: "2026.12.28.2"
+provenance:
+  osRevision: "aef5b80e163507130293acadcc032059a549fdd2"
+  shellRevision: "1e79ab23f90d8274db7271328c7ddfeef6f5a495"
+  imageDigest: "sha256:1693d820c5781751faf4d4159233aa62caa3549d47a7a48a1e79c17a0bc562b4"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/52323966384"
+  iso: null
+  reissues: []
+highlights:
+  - "rime-s-own-look-honest-controls-and-lighter-draw"
+  - "apps-open-under-the-finger-reach-the-ends-of-the"
+changes:
+  - id: "rime-s-own-look-honest-controls-and-lighter-draw"
+    area: "shell"
+    kind: "new"
+    title: "Rime's own look, honest controls and lighter drawing without a GPU"
+    summary: "The phone's lock screen and home show Rime's default wallpaper with a new clock, and the power and volume keys work while it is locked. The brightness slider no longer lights the torch."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/101"
+    breaking: false
+  - id: "apps-open-under-the-finger-reach-the-ends-of-the"
+    area: "shell"
+    kind: "new"
+    title: "Apps open under the finger, reach the ends of the screen, and touches are felt"
+    summary: "On the phone, apps open without blocking gestures, and the bars above and below an app take its colour. Touches are answered with a short vibration, which Settings can turn down or off."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/103"
+    breaking: false
+knownIssues: []
+rollback: null

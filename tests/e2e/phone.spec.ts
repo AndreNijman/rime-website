@@ -35,23 +35,17 @@ for (const [w, h] of [[390, 844], [320, 640]] as const)
 test.describe("phone frame", () => {
   test.skip(({ browserName }) => browserName === "firefox", "no isMobile in Firefox");
   for (const scheme of ["dark", "light"] as const)
-    test(`the capsule hangs from a solid strip (${scheme})`, async ({ page }) => {
+    test(`the clock's plate is one solid colour from the screen's edge down (${scheme})`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await useScheme(page, scheme);
       await page.goto("/download");
       await page.waitForTimeout(300);
-      // The strip above the capsule's middle, the capsule itself, and the strip
-      // beside it must be one colour: a shape whose parts cancel out left a
-      // band of page showing through above the capsule.
       const png = await page.screenshot({ clip: { x: 0, y: 0, width: 390, height: 50 } });
       const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
-      const px = (x: number, y: number) => { const i = (y * info.width + x) * info.channels; return [data[i], data[i + 1], data[i + 2]]; };
       const s = info.width / 390;
-      const capsule = px(Math.round(120 * s), Math.round(40 * s));
-      for (const [x, y] of [[195, 2], [120, 3], [3, 2], [387, 3]]) {
-        const got = px(Math.round(x * s), Math.round(y * s));
-        expect(Math.max(...got.map((v, i) => Math.abs(v - capsule[i]))), `strip at ${x},${y}`).toBeLessThanOrEqual(3);
-      }
+      const px = (y: number) => { const i = (Math.round(y * s) * info.width + Math.round(195 * s)) * info.channels; return [data[i], data[i + 1], data[i + 2]]; };
+      const plate = scheme === "dark" ? [0, 0, 0] : [255, 248, 244];
+      for (const y of [0, 3, 46]) expect(Math.max(...px(y).map((v, i) => Math.abs(v - plate[i]))), `plate at y ${y}`).toBeLessThanOrEqual(3);
     });
 });
 
@@ -68,14 +62,17 @@ test.describe("phone surfaces", () => {
     await page.tap("[data-search-trigger]");
     await expect(page.locator("#lens-input")).toBeFocused();
   });
-  test("the download sheet rises from the bottom and its targets are 44 px", async ({ page }) => {
+  test("the download card hangs under the bar, on the screen, with 44 px targets", async ({ page }) => {
     await page.goto("/");
-    await page.tap(".frame-get");
-    const sheet = page.locator("#download-pour .pour-content");
-    await expect(sheet).toBeVisible();
+    await page.tap(".frame-download");
+    const card = page.locator("#download-pour .pour-content");
+    await expect(card).toBeVisible();
     await page.waitForTimeout(900);
-    const box = (await page.locator("#download-pour [data-reveal]").boundingBox())!;
-    expect(box.y + box.height).toBeGreaterThan(840);
+    const box = (await card.boundingBox())!;
+    expect(box.y).toBeGreaterThanOrEqual(50);
+    expect(box.y + box.height).toBeLessThanOrEqual(844);
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(390);
     for (const b of await page.locator("#download-pour a.btn, #download-pour .sha-chip").all())
       expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   });

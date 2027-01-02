@@ -59,13 +59,13 @@ The pin is saved in `~/.config/rime/lid.toml`.
 
 ### In Rime Shell
 
-- **Quick Settings**, on the Dashboard's Home page, has a **Lid stays awake**
-  tile. Tapping it switches between *on* and *auto*. The tile is lit when you
+- **Quick settings**, the last icon in the top bar, has a **Lid stays awake**
+  switch, under the arrow. Tapping it switches between *on* and *auto*. It is lit when you
   have pinned it on; the line under it says what the machine is doing.
-- Settings, **System, Closing the Lid** shows the same decision, the last
-  closed period, and the *off* setting, which the tile cannot select.
+- Settings, **System, Closing the lid** shows the same decision, the last
+  closed period, and the *off* setting, which the switch cannot select.
 
-**Caffeine** is a different thing. It keeps the screen from dimming, blanking
+**Keep awake** is a different thing. It keeps the screen from dimming, blanking
 and locking while you work, and does nothing about the lid.
 
 ## The guards

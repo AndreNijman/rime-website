@@ -1,0 +1,55 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.15.7. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.15.8"
+product: "rime"
+name: "Rime 2026.12.15.8"
+title: "GNOME shows the input method's candidate window, and GNOME and COSMIC start with Rime's wallpaper"
+date: "2026-12-15T09:15:39Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "3 changes, to the system and Rime Shell."
+predecessor: "2026.12.15.7"
+provenance:
+  osRevision: "1a1753f89ffc5258d7c5e68310a8b1c0c30df07f"
+  shellRevision: "6ea09c1525217fd919ae8354c59b42a6a3854184"
+  imageDigest: null
+  nixManifest: "sha256:8b81ed7fc86837164b1eac20cc68377e10bec66eb1b96938c3c5bac668286e7e"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "gnome-shows-the-input-method-s-candidate-window"
+  - "a-release-that-changes-only-a-desktop-s-packages"
+  - "the-bar-shows-the-focused-app-s-name-not-the-fir"
+changes:
+  - id: "gnome-shows-the-input-method-s-candidate-window"
+    area: "system"
+    kind: "fixed"
+    title: "GNOME shows the input method's candidate window, and GNOME and COSMIC start with Rime's wallpaper"
+    summary: "In GNOME, input methods such as Pinyin now show their candidate window. GNOME and COSMIC now start with Rime's wallpaper on the desktop. In GNOME, the lock screen also uses it. A wallpaper you have chosen yourself is kept."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/230"
+    breaking: false
+  - id: "a-release-that-changes-only-a-desktop-s-packages"
+    area: "system"
+    kind: "fixed"
+    title: "A release that changes only a desktop's packages can be published"
+    summary: "Fixes a fault that stopped a release from being published when it changed only a desktop's packages. The GNOME and COSMIC fixes held back by it go out with this release."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/233"
+    breaking: false
+  - id: "the-bar-shows-the-focused-app-s-name-not-the-fir"
+    area: "shell"
+    kind: "fixed"
+    title: "The bar shows the focused app's name, not the first tab's title or \"Loading…\""
+    summary: "The bar now shows the focused app's real name. Before, a browser showed the page of the first tab it opened with and the file manager showed \"Loading…\"."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/79"
+    breaking: false
+knownIssues: []
+rollback: null

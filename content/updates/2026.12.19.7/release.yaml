@@ -1,0 +1,37 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.19.6. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.19.7"
+product: "rime"
+name: "Rime 2026.12.19.7"
+title: "Give GNOME, KDE Plasma and COSMIC Rime's look, and let GNOME's and Plasma's lock screens take the keypad"
+date: "2026-12-19T02:57:03Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "GNOME, KDE Plasma and COSMIC now start in Rime's look: dark mode, Rime's wallpaper and cursor, on the desktop and the lock screen, and Rime Blue as the accent in GNOME and Plasma (COSMIC keeps its own accent for now). Anything you change in their settings still wins."
+predecessor: "2026.12.19.6"
+provenance:
+  osRevision: "d28c08d60f56932ea68e01741a295ab62cc577e8"
+  shellRevision: "eb3f14282f0ae26f5e6923b928515963af528693"
+  imageDigest: null
+  nixManifest: "sha256:2a2c34cd612fe387671a4df90305853ad4f3e85bd9f95fa669715e667b970acf"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "give-gnome-kde-plasma-and-cosmic-rime-s-look-and"
+changes:
+  - id: "give-gnome-kde-plasma-and-cosmic-rime-s-look-and"
+    area: "system"
+    kind: "new"
+    title: "Give GNOME, KDE Plasma and COSMIC Rime's look, and let GNOME's and Plasma's lock screens take the keypad"
+    summary: "GNOME, KDE Plasma and COSMIC now start in Rime's look: dark mode, Rime's wallpaper and cursor, on the desktop and the lock screen, and Rime Blue as the accent in GNOME and Plasma (COSMIC keeps its own accent for now). Anything you change in their settings still wins."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/252"
+    breaking: false
+knownIssues: []
+rollback: null

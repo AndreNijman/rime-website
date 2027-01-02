@@ -1,0 +1,37 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.22.2. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.22.3"
+product: "rime"
+name: "Rime 2026.12.22.3"
+title: "Turn the automatic move on for every machine"
+date: "2026-12-22T11:29:27Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "From rime-os pull request #267."
+predecessor: "2026.12.22.2"
+provenance:
+  osRevision: "52f4077d3f1cf5e9f5c76dacea8348806a59c12f"
+  shellRevision: "743a32ef4a70d9ba6611d25a73cf574fea9ef5c1"
+  imageDigest: null
+  nixManifest: "sha256:5d87bce174db3c8164f46ee2115c3b9350825412a955aec201bd9dcc43a70b12"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "turn-the-automatic-move-on-for-every-machine"
+changes:
+  - id: "turn-the-automatic-move-on-for-every-machine"
+    area: "system"
+    kind: "new"
+    title: "Turn the automatic move on for every machine"
+    summary: "From rime-os pull request #267."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/267"
+    breaking: false
+knownIssues: []
+rollback: null

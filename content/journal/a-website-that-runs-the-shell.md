@@ -11,6 +11,8 @@ sources:
   - "/journal/springs-on-the-wall-clock"
 ---
 
+> Written for the look Rime had in 2026. Since January 2027 Rime's bar and panels are drawn by [Drift](/shell), and so are this site's.
+
 > **Update, 29 September 2026.** The demo desktop described below was a reconstruction, and next to the real thing it showed: the wrong sizes, icons that were not the Shell's, a Dashboard that opened too big. It has been replaced by recordings of the real Rime Shell, run from `shell.qml` at 3840 × 2400 in a headless Hyprland (see [how this website is built](/source#website)). The bar at the top of every page, the site map and the download panel still run the Shell's own geometry and springs, as this post says.
 
 The front page of rimeos.com shows a Rime desktop. Click the centre notch and the Dashboard blooms out of it; click the Wi-Fi icon and a panel pours from the right. We did not film that desktop or draw it in a design tool. The site runs four of Rime Shell's own source files, draws its bar with the Shell's geometry, and takes its colours from the command the Shell runs on your wallpaper. This post covers how the site stays identical to a pinned Shell revision, and what it refuses to publish.

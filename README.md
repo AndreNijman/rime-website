@@ -6,7 +6,7 @@ in this directory.
 
 The site does not imitate Rime Shell. Its demo desktops are recordings of the
 real Shell, and the rest runs the Shell's own code: motion, springs, colour
-roles and fluid geometry are rime-shell's files, vendored byte for byte and
+roles and the Drift bar's plates are rime-shell's files, vendored byte for byte and
 hash-pinned; palettes come from Rime's own matugen command.
 
 ```sh
@@ -20,8 +20,7 @@ npm run check        # astro check (TypeScript 6)
 npm run launch-gates # what must be true before the site goes public
 ```
 
-Node 22+. `npm run scenes` needs matugen 4.2 (the version Rime ships) and
-Python 3 with numpy + Pillow only if you regenerate the site's own scenes.
+Node 22+. `npm run scenes` needs matugen 4.2 (the version Rime ships).
 
 ## Layout
 
@@ -33,14 +32,14 @@ content/
   wallpapers.json             every scene the site may show, with source and licence
   darkroom.json               GENERATED, not committed: Darkroom's versions (npm run darkroom)
   downloads.json              GENERATED from the GitHub release (npm run downloads)
-assets/wallpapers/            scene sources (Rime's default + five generated for the site)
+assets/wallpapers/            scene sources (the wallpapers Rime ships: the bird and the city)
 src/
-  vendor/rime-shell/          GENERATED: motion.js, spring.js, roles.js, geometry.js + LICENSE @ SOURCE.json ref
-  motion/                     policy (Reduce Motion), Spring (rAF, wall clock), SurfaceLifecycle port, recorder
-  geometry/theme.mjs          ThemeSet.qml's token table
-  scripts/                    client islands: frame, fluid surfaces, stage, rail, search, lab, filters
+  vendor/rime-shell/          GENERATED: motion.js, spring.js, roles.js, plates.js + LICENSE @ SOURCE.json ref
+  motion/                     policy (Reduce Motion), Spring (rAF, wall clock), BarBody port, recorder
+  geometry/                   theme.mjs: ThemeSet.qml's token table; bar.mjs: the site's bar, laid out by plates.js
+  scripts/                    client islands: frame, stage, rail, search, lab, filters
   components/ layouts/ pages/
-  data/scenes.json            GENERATED palettes + Light Fields (npm run scenes)
+  data/scenes.json            GENERATED palettes, wallpaper shade and sky (npm run scenes)
   data/password-shapes.json   GENERATED from rime-shell's materialpath.js (npm run shapes)
   styles/generated/           GENERATED motion.css (npm run tokens) and scenes.css
 scripts/                      generators and gates (each file says what it does)
@@ -62,11 +61,12 @@ unedited; `SOURCE.json` records the ref and a sha256 per file.
 - to move to a new Shell revision: `npm run vendor:shell -- --ref <rev>`, then
   `npm run tokens`, `npm run shapes`, `npm test`, and look at the site.
 
-`src/motion/lifecycle.ts` is a line-for-line port of `SurfaceLifecycle.qml`
-(liquid lead/body/trail channels, first-frame gate, content choreography,
-Reduce Motion behaviour); `src/scripts/fluid.ts` is FluidShape plus the reveal
-clip. The frame, the site map (CENTER_BLOOM), the download panel (RIGHT_POUR /
-BOTTOM_RISE on phones) and the product stage all run on them.
+`src/motion/body.ts` is `BarBody.qml` for the web: four springs (left, right,
+top, height) stepped together, drawn with the Shell's own `plates.js`. The site
+map and search (a sheet grown from the clock's plate), the download card and the
+scrubber on `/shell` all run on it. `src/geometry/bar.mjs` lays the site's three
+plates out with the same file, on the server, so nothing moves when the script
+arrives.
 
 ## The recordings
 
@@ -76,30 +76,34 @@ and published by `scripts/build-stage.mjs`.
 
 ```sh
 git -C ../rime-shell archive <rev> | tar -x -C /var/tmp/shell && git -C ../rime-shell rev-parse <rev> > /var/tmp/shell/.rime-shell-commit
-SHELL_ROOT=/var/tmp/shell scripts/capture/capture-all.sh /var/tmp/rime-capture   # about an hour
+SHELL_ROOT=/var/tmp/shell scripts/capture/capture-all.sh /var/tmp/rime-capture   # several hours without a GPU
 node scripts/build-stage.mjs /var/tmp/rime-capture                                # public/media/shell, src/data/stage.json
 ```
 
-- **Where it runs:** a Hyprland nested in a private headless labwc (rime-shell's
-  own `tests/lib/headless.sh` sandbox: private HOME, runtime dir and session
-  bus), one output at 3840 × 2400 scale 2, the L16's 1920 × 1200 at twice the
-  pixels, with the image's `/usr/share/rime/hypr/rime/appearance.lua`. Nothing
+- **Where it runs:** a private headless labwc, the compositor of the Rime
+  Floating session (rime-shell's own `tests/lib/headless.sh` sandbox: private
+  HOME, runtime dir and session bus), one output at 3840 × 2400 scale 2. Nothing
   appears on the desk.
+- **One line differs from that revision:** under labwc it numbers workspaces
+  from 0 (`src/services/compositor/LabwcBackend.qml`, `idx: i`). The published
+  recordings were made with `idx: i + 1`, so the bar reads "1" as it does in the
+  other session.
 - **What is real:** the Shell's code and a fresh install's settings, the fonts
   and icons installed on the machine, and each scene's palette (the `source`
   block of `src/data/scenes.json`, i.e. matugen through the Shell's template).
 - **What is canned:** agent sessions for the Agent Center (`fakes/rime` answers
   `rime agent list --json` and `rime request pending --json` from
-  `fakes/agents.json`, in rime-os's own shapes), Wi-Fi (rime-shell's `fake-nmcli`), Bluetooth, brightness,
+  `fakes/agents.json`, in rime-os's own shapes), Wi-Fi, the music player, Bluetooth, brightness,
   uptime and the account name (`scripts/capture/fakes/`), the NetworkManager and
   UPower the bar reads for its Wi-Fi and battery icons (a private system bus,
   `fakes/system-bus.py`, on the real interfaces' introspection XML), three notifications
   sent on the private bus inside the notification service's 500 ms start-up
   grace (so no toast is ever on screen), and the clock.
 - **Time:** `clockshift.so` (LD_PRELOAD, the shell process only) starts every
-  session at 09:41 on 28 September 2026 and dilates every clock the shell reads
-  3.125 times. The shell draws each transition over 3.125 times as many
-  frames, and `cut.py` plays the recording back 3.125 times faster, so springs,
+  session at 09:41 on 2 January 2027 and dilates every clock the shell reads
+  (`CAP_SPEED`, 3.125 times by default; 4 for the published set). The shell draws
+  each transition over that many times as many frames, and `cut.py` plays the
+  recording back that much faster, so springs,
   Qt animations, timers and the Dashboard's seconds all come out at real speed.
   Qt's animation driver is the time-based one (`QSG_USE_SIMPLE_ANIMATION_DRIVER`);
   the default steps 16.67 ms per frame, which is only right at a steady vsync.
@@ -116,15 +120,15 @@ node scripts/build-stage.mjs /var/tmp/rime-capture                              
 
 `npm run scenes` (scripts/build-scenes.mjs):
 
-1. regenerates Rime's default wallpaper with matugen and refuses to continue
+1. regenerates the city wallpaper's palette with matugen and refuses to continue
    unless it matches the Shell's test fixture byte for byte;
 2. runs `matugen image <wall> --source-color-index 0 --type scheme-content -m <mode> --dry-run -j hex`
    in an empty HOME for every published scene, maps the result as
    `rime-shell-colors.json.example` does, and resolves it with `roles.js`;
 3. rejects any mapping that misses WCAG AA where the site uses it;
-4. writes responsive AVIF/WebP/JPEG wallpapers and a pre-blurred Light Field
-   per scheme, pulled toward the base surface just far enough that primary
-   text stays at 7:1 on its brightest pixel.
+4. writes responsive AVIF/WebP/JPEG wallpapers, and works out how much shade the
+   photo needs behind a page's heading and the colour the photo fades into on a
+   phone.
 
 The output is committed; `npm run scenes:check` diffs a fresh run against it.
 Only scenes with `publish: true` in `content/wallpapers.json` are built. The six
@@ -223,8 +227,8 @@ publishing: `gh workflow run deploy.yml -R AndreNijman/rime-website`.
   `<img>` has `alt`; no `style=""` attributes (the CSP forbids them); JS per page
   under budget. Also writes `_redirects`, `security.txt` and the social cards.
 - **unit** (`tests/unit`): vendored files unedited; springs frame-rate exact;
-  lifecycle open/close/reversal/Reduce Motion; CENTER_BLOOM and RIGHT_POUR swept
-  through recorded trajectories; every palette clears its floors; release chain,
+  panels opening, closing and turning round; the plates swept through recorded
+  trajectories; every palette clears its floors; release chain,
   highlights, sources, `?from=` arithmetic.
 - **e2e** (`tests/e2e`): every page loads with no console errors or CSP
   violations in three engines; the site works without JavaScript; keyboard and
@@ -248,8 +252,8 @@ closer look, all against a running site (default `http://127.0.0.1:8788`):
 | `node tests/tools/hidden-leaks.mjs` | elements with `hidden` that still display |
 
 Phone layout lives in each component's own `@media (max-width: 760px)` and
-`(pointer: coarse)` rules; the phone notch is 50 px (`--notch-h`), so the
-capsule's inside is one 44 px target tall.
+`(pointer: coarse)` rules; the phone's bar is 50 px high, so each plate
+is a full 44 px target.
 
 WebKit needs system libraries an immutable host may lack; run it in
 Playwright's container:
@@ -297,7 +301,6 @@ Workers Custom Domains, outside the config.
 ## Licence
 
 MIT (`LICENSE`). The files in `src/vendor/rime-shell/` are Rime Shell's, under
-its own MIT notice (`src/vendor/rime-shell/LICENSE`). The default wallpaper is a
-rime-os asset; the five site scenes are generated by `scripts/scenes/` and are
-original to this repository. The recordings in `public/media/shell/` are of
+its own MIT notice (`src/vendor/rime-shell/LICENSE`). The two wallpapers
+are photographs from rime-os. The recordings in `public/media/shell/` are of
 Rime Shell running.

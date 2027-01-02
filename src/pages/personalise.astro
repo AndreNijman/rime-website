@@ -12,10 +12,9 @@ const s = (p: string) => `${SITE.repos.shell}/blob/${SITE.pinned.shell}/${p}`;
 const g = scenes.generator;
 ---
 <Base title="Personalise" description="Rime takes its colours from your wallpaper: matugen reads it, and every surface, text and accent role in the desktop is derived from the result.">
-  <header class="container page-hero">
-    <p class="eyebrow">Personalise</p>
-    <h1>Your wallpaper becomes the system.</h1>
-    <p class="lead">Pick a wallpaper and Rime derives its palette from it: surfaces, text, accent, selection, the bar, the lock screen. There is no fixed brand colour to fight with. The colour belongs to what you are looking at.</p>
+  <header class="page-hero">
+    <h1>Your wallpaper sets the colour.</h1>
+    <p class="lead">Rime takes its palette from what you put behind your windows: panels, text, accent, selection and the lock screen. In the dark the background itself stays pure black.</p>
   </header>
 
   <section class="container-wide" id="palette" aria-labelledby="pal-h">
@@ -27,11 +26,11 @@ const g = scenes.generator;
           <Segmented name="pers-scheme" label="Light or dark" compact options={[{ value: "dark", label: "Dark" }, { value: "light", label: "Light" }]} />
         </div>
       </div>
-      <ProductStage id="pers-stage" eager controls label="The desktop in the chosen wallpaper's palette" caption={`Each wallpaper is a separate recording of the real shell, made in ${SITE.recorded.when}, in the palette matugen made from it. The stage changes first; the page follows, and its background light follows last.`} />
+      <ProductStage id="pers-stage" eager controls label="The desktop in the chosen wallpaper's palette" caption={`The same desktop recorded with each wallpaper, in ${SITE.recorded.when}, in the palette matugen made from it. This page follows your choice.`} />
     </div>
   </section>
 
-  <section class="container section-tight" id="follows" aria-labelledby="fol-h">
+  <section class="container-wide section-tight" id="follows" aria-labelledby="fol-h">
     <div class="split-2">
       <div>
         <h2 id="fol-h" class="h2s">What follows the wallpaper</h2>
@@ -47,7 +46,7 @@ const g = scenes.generator;
     </div>
   </section>
 
-  <section class="container section-tight" id="rules" aria-labelledby="rules-h">
+  <section class="container-wide section-tight" id="rules" aria-labelledby="rules-h">
     <div class="split-2">
       <div>
         <h2 id="rules-h" class="h2s">The rules it follows</h2>
@@ -57,6 +56,7 @@ const g = scenes.generator;
         <li>Body text aims for 7:1 on every surface, secondary text 4.5:1, icons 3:1. If a wallpaper's palette misses a target, a stronger mix replaces that role, and the Shell logs which one.</li>
         <li>Warnings, errors and success keep fixed hues: they have to read as alarming on every wallpaper, and every one clears 4.5:1.</li>
         <li>The accent is always the scheme's primary colour. There is no manual accent override.</li>
+        <li>In the dark the background is pure black with every wallpaper. A light palette keeps its own, since its text is dark.</li>
       </ul>
     </div>
     <Evidence links={[{ label: "roles.js", href: s("src/theme/roles.js") }, { label: "Colors.qml", href: s("src/theme/Colors.qml") }, { label: "WallpaperService.qml", href: s("src/services/WallpaperService.qml") }, { label: "matugen.toml.in", href: s("src/config/matugen.toml.in") }]}>
@@ -64,14 +64,14 @@ const g = scenes.generator;
     </Evidence>
   </section>
 
-  <section class="container section-tight" id="provenance" aria-labelledby="prov-h">
+  <section class="container-wide section-tight" id="provenance" aria-labelledby="prov-h">
     <h2 id="prov-h" class="h2s">Where this page's colours came from</h2>
-    <p class="muted prov-intro">Each scene below was run through {g.matugen} with the Shell's command and resolved by the Shell's <code>roles.js</code> by the site's scene script. The script refuses to write a palette whose mapping misses WCAG AA where the site uses it, and the Light Field behind the page is pulled toward the base colour just far enough that body text stays at 7:1 on its brightest pixel.</p>
-    <div class="prov-table" role="table" aria-label="Scene palettes">
-      <div class="pt-row pt-head" role="row"><span role="columnheader">Scene</span><span role="columnheader">Scheme</span><span role="columnheader">surface · primary · on_surface</span><span role="columnheader">Fallbacks</span><span role="columnheader">Field</span></div>
+    <p class="muted prov-intro">Both wallpapers come with Rime. The site's scene script ran each through {g.matugen} with the Shell's command and resolved the result with the Shell's <code>roles.js</code>. It refuses to write a palette that misses WCAG AA where the site uses it.</p>
+    <div class="prov-table" role="table" aria-label="Wallpaper palettes">
+      <div class="pt-row pt-head" role="row"><span role="columnheader">Wallpaper</span><span role="columnheader">Scheme</span><span role="columnheader">surface · primary · on_surface</span><span role="columnheader">Fallbacks</span></div>
       {scenes.scenes.flatMap((sc) => (["dark", "light"] as const).map((m) => (
         <div class="pt-row" role="row">
-          <span role="cell">{sc.name}<em>{sc.kind === "shipped" ? "ships with Rime" : "site scene"}</em></span>
+          <span role="cell">{sc.name}<em>{sc.default ? "the default" : "the default until January 2027"}</em></span>
           <span role="cell">{m}</span>
           <span role="cell" class="mono pt-hex">
             <i data-hex-swatch={sc[m].source.background}></i>{sc[m].source.background}
@@ -79,18 +79,17 @@ const g = scenes.generator;
             <i data-hex-swatch={sc[m].source.text}></i>{sc[m].source.text}
           </span>
           <span role="cell" data-label="Fallbacks" class="caption">{sc[m].fired.length ? sc[m].fired.join("; ") : "none"}</span>
-          <span role="cell" data-label="Field" class="mono caption">{Math.round(sc[m].field.strength * 100)}% · {sc[m].field.worstTextContrast}:1</span>
         </div>
       )))}
     </div>
-    <p class="caption prov-foot">The first scene is the wallpaper a fresh Rime install starts with. The other five were generated for this site from code in its repository, because the artwork inherited with the Shell has no recorded licence. The palette pipeline is the same for any image.</p>
+    <p class="caption prov-foot">The first is the default since 2027.01.02.3. A desktop still on the second moves to the first, once, when you next log in after that update; any other wallpaper you have chosen stays. The palette pipeline is the same for any image.</p>
   </section>
 
-  <section class="container section-tight" id="accessibility" aria-labelledby="acc-h">
+  <section class="container-wide section-tight" id="accessibility" aria-labelledby="acc-h">
     <div class="split-2">
       <div>
         <h2 id="acc-h" class="h2s">Accessibility is part of the palette</h2>
-        <p class="muted">Contrast is checked, not hoped for. Focus rings are drawn in the text colour, so they are visible on every palette. Status is never shown by colour alone.</p>
+        <p class="muted">Contrast is checked for every palette. Focus rings are drawn in the text colour, so they are visible on every palette. Status is never shown by colour alone.</p>
       </div>
       <ul class="facts">
         <li>Reduce Motion removes every travelling motion and keeps short fades; the motion speed setting scales the rest.</li>
@@ -122,22 +121,13 @@ const g = scenes.generator;
 </script>
 
 <style>
-  .page-hero { padding-top: calc(var(--notch-h) + clamp(40px, 6vw, 88px)); padding-bottom: clamp(28px, 4vw, 48px); display: grid; gap: 18px; }
-  .page-hero .lead { max-width: 62ch; }
-  .pers-grid { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: start; }
+  .pers-grid { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: start; padding-bottom: clamp(32px, 4vw, 56px); }
   @media (max-width: 900px) { .pers-grid { grid-template-columns: 1fr; } .pers-grid > :first-child { order: 2; } }
   .pers-side { display: grid; gap: 24px; }
-  .h2s { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); margin-bottom: 16px; }
-  .split-2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 80px); align-items: start; margin-bottom: 20px; }
-  @media (max-width: 900px) { .split-2 { grid-template-columns: 1fr; } }
   section.section-tight { border-top: 1px solid var(--rime-hairline); }
-  .facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-  .facts li { padding-left: 18px; position: relative; color: var(--rime-text-secondary); }
-  .facts li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--rime-accent); }
-  .facts strong { color: var(--rime-text-primary); }
   .prov-intro { max-width: 76ch; margin-bottom: 20px; }
   .prov-table { display: grid; border-top: 1px solid var(--rime-hairline); font-size: 0.9rem; }
-  .pt-row { display: grid; grid-template-columns: minmax(0, 1.2fr) 70px minmax(0, 2.2fr) minmax(0, 1.2fr) 120px; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rime-hairline); align-items: center; }
+  .pt-row { display: grid; grid-template-columns: minmax(0, 1.2fr) 70px minmax(0, 2.2fr) minmax(0, 1.2fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rime-hairline); align-items: center; }
   .pt-row em { display: block; font-style: normal; font-size: 0.76rem; color: var(--rime-text-secondary); }
   .pt-head { font-size: 0.78rem; color: var(--rime-text-secondary); font-weight: 600; }
   .pt-hex { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 0.76rem; }
@@ -146,14 +136,13 @@ const g = scenes.generator;
   @media (max-width: 800px) {
     .pt-head { display: none; }
     .pt-row {
-      grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "scene scheme" "hex hex" "fb field";
+      grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "scene scheme" "hex hex" "fb fb";
       gap: 8px 16px; padding: 14px 0; align-items: start;
     }
     .pt-row > :nth-child(1) { grid-area: scene; font-weight: 600; }
-    .pt-row > :nth-child(2) { grid-area: scheme; justify-self: end; font-size: 0.78rem; padding: 2px 10px; border-radius: 999px; background: var(--rime-surface-high); color: var(--rime-text-secondary); }
+    .pt-row > :nth-child(2) { grid-area: scheme; justify-self: end; font-size: 0.78rem; color: var(--rime-text-secondary); }
     .pt-row > :nth-child(3) { grid-area: hex; }
     .pt-row > :nth-child(4) { grid-area: fb; }
-    .pt-row > :nth-child(5) { grid-area: field; justify-self: end; text-align: right; }
     .pt-row [data-label]::before { content: attr(data-label); display: block; font: 600 0.72rem/1.4 var(--font-ui); color: var(--rime-text-secondary); }
     .pt-row em { font-weight: 400; }
   }

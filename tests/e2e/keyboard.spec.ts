@@ -26,7 +26,7 @@ test("the site map traps Tab and gives focus back", async ({ page }) => {
   await expect(trigger).toBeFocused();
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
 });
-test("the download panel pours from the right notch", async ({ page }) => {
+test("the download card hangs under the bar", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await page.locator(".frame-download").click();

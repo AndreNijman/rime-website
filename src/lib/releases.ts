@@ -31,12 +31,14 @@ export async function latestRelease(): Promise<Release | undefined> {
 }
 
 /**
- * What the home page's banner says about a release: its first new feature.
- * A release of fixes alone is not a headline (the first thing a visitor read
- * used to be what Gaming Mode had got wrong), so it gets a neutral line.
+ * What the home page's line says about a release: its first highlight, or else
+ * its first new feature. A fix is not a headline (the first thing a visitor
+ * read used to be what Gaming Mode had got wrong), so a release of fixes alone
+ * gets a neutral line.
  */
-export function releaseHeadline(r: Pick<Release, "changes">): string {
-  return r.changes.find((c) => c.kind === "new")?.title ?? "What's new in this release";
+export function releaseHeadline(r: Pick<Release, "changes"> & { highlights?: string[] }): string {
+  const top = (r.highlights ?? []).map((id) => r.changes.find((c) => c.id === id)).find((c) => c && c.kind !== "fixed");
+  return (top ?? r.changes.find((c) => c.kind === "new"))?.title ?? "What's new in this release";
 }
 
 export async function releaseById(id: string): Promise<Release | undefined> {

@@ -1,0 +1,37 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2027.01.01.2. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2027.01.01.3"
+product: "rime"
+name: "Rime 2027.01.01.3"
+title: "Match the lock screen to the Drift look"
+date: "2027-01-01T07:53:40Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "The lock screen and unlock animation now match the Drift top bar with a hanging top date plate, a larger editorial clock, and a bottom Drift auth dock while keeping the animated password shape indicators."
+predecessor: "2027.01.01.2"
+provenance:
+  osRevision: "c9152b2cc91b80ea28ea6aa64ce6522ccf69bfb6"
+  shellRevision: "7722dd14385f7660b04a85d1c2de22b75dd1f9ff"
+  imageDigest: null
+  nixManifest: "sha256:6f0817c84acb018e036a942f50722c848d67cfef8bd70b5e7c95af722fe1b761"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "match-the-lock-screen-to-the-drift-look"
+changes:
+  - id: "match-the-lock-screen-to-the-drift-look"
+    area: "shell"
+    kind: "new"
+    title: "Match the lock screen to the Drift look"
+    summary: "The lock screen and unlock animation now match the Drift top bar with a hanging top date plate, a larger editorial clock, and a bottom Drift auth dock while keeping the animated password shape indicators."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/136"
+    breaking: false
+knownIssues: []
+rollback: null

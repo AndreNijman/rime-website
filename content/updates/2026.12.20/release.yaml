@@ -1,0 +1,37 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.19.11. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.20"
+product: "rime"
+name: "Rime 2026.12.20"
+title: "Anti-cheat game kernel boot entry (available, experimental, opt-in)"
+date: "2026-12-19T17:34:55Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "New, experimental, opt-in (NixOS): a second boot entry, \"game kernel, anti-cheat\", on Universal Blue's signed kernel with the settings Easy Anti-Cheat requires."
+predecessor: "2026.12.19.11"
+provenance:
+  osRevision: "e797cecd8ac89abeb84f0f89bcd3a4c706a408ad"
+  shellRevision: "c84263367ce80ba9b8a613c5fafcdf23ebdebf3a"
+  imageDigest: null
+  nixManifest: "sha256:487ffa5f1c86ce10d42ce94b2c322ea712e0f27416658bc9f528cc44d829e754"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "anti-cheat-game-kernel-boot-entry-available-expe"
+changes:
+  - id: "anti-cheat-game-kernel-boot-entry-available-expe"
+    area: "system"
+    kind: "new"
+    title: "Anti-cheat game kernel boot entry (available, experimental, opt-in)"
+    summary: "New, experimental, opt-in (NixOS): a second boot entry, \"game kernel, anti-cheat\", on Universal Blue's signed kernel with the settings Easy Anti-Cheat requires."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/248"
+    breaking: false
+knownIssues: []
+rollback: null

@@ -1,290 +1,156 @@
-// ─── The frame at runtime ────────────────────────────────────────────────────
-// Draws the bar exactly for the real width (the server drew it at 1440),
-// and runs the frame's three surfaces:
-//   site map + search   CENTER_BLOOM out of the centre notch (lens narrows it
-//                        to the launcher's width while searching, on the page
-//                        spring, as the Shell's Dashboard does for Apps)
-//   download (desktop)   RIGHT_POUR out of the right notch
-//   download (phone)     BOTTOM_RISE out of the bottom edge (spec §11)
+// ─── The bar at runtime ──────────────────────────────────────────────────────
+// What opens from the plates in the middle of the top edge:
+//   site map + search    the plates themselves, grown ("sheet"), as the Shell's
+//                        clock grows into its dashboard
+//   download             a card that falls out of them on a neck ("card")
+// Both bodies are four springs and an outline (motion/body.ts, plates.js); the
+// contents have their final layout from the first frame and are clipped to it.
 // Every trigger stays a real link: this only upgrades them.
 // ─────────────────────────────────────────────────────────────────────────────
-import * as Geo from "../vendor/rime-shell/geometry.mjs";
-import { T1 } from "../geometry/theme.mjs";
-import { FluidSurface, place, type Rect } from "./fluid";
-import { Follower } from "../motion/spring";
-import { springRole, onMotionChange } from "../motion/policy";
+import { barGroup, onScreen } from "../geometry/bar.mjs";
+import { BarBody } from "../motion/body";
 import { initSearch } from "./search";
 import { showCapsule, initCopy } from "./capsule";
 
-const B = T1.borderWidth, SH = T1.notchShoulder, NB = T1.notchBottom;
-// The same test the stylesheet makes, so JS and CSS never disagree about which
-// frame is showing (clientWidth leaves out a desktop scrollbar; media queries
-// don't). On phones the notch is taller (--notch-h, global.css): the capsule's
-// inside is one 44 px touch target.
+// The same test the stylesheet makes, so the two never disagree about which
+// plates are showing.
 const PHONE = window.matchMedia("(max-width: 760px)");
 const COARSE = window.matchMedia("(pointer: coarse)");
-const notchH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--notch-h")) || T1.notchHeight;
-const L_W = 128, C_W = T1.cNotchMinWidth, R_W = 244;
-const BLOOM_W = 880, LENS_W = 640, POUR_W = 420;
+const GROUPS = { wide: barGroup("wide"), phone: barGroup("phone") };
+const ease = (a: number, b: number, v: number) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 
-type Surface = { fluid: FluidSurface; trigger: HTMLElement | null; name: string };
+type Surface = { name: "bloom" | "pour"; el: HTMLElement; body: BarBody; trigger: HTMLElement | null; layout: () => void };
 
 export function initFrame(): void {
   const found = document.querySelector<HTMLElement>("[data-frame]");
   if (!found) return;
   const frame: HTMLElement = found;
   document.documentElement.classList.add("js");
-  const svg = frame.querySelector<SVGSVGElement>(".frame-bar")!;
-  const fill = svg.querySelector<SVGPathElement>(".bar-fill")!;
-  const strip = svg.querySelector<SVGRectElement>("[data-bar-strip]")!;
-  const line = svg.querySelector<SVGPathElement>(".bar-line")!;
 
-  let W = frame.clientWidth, VH = window.innerHeight;
-  let mobile = PHONE.matches;
-  let NH = notchH();
-  let capsuleW = Math.min(W - 2 * (SH + 4), 340);
-  let rightAttached = false;
+  let W = 0, H = 0, g = GROUPS.wide;
+  const measure = () => {
+    W = document.documentElement.clientWidth; H = window.innerHeight;
+    g = PHONE.matches ? GROUPS.phone : GROUPS.wide;
+  };
+  measure();
+  const plates = () => ({ l: W / 2 - g.w / 2, r: W / 2 + g.w / 2, y: 0, h: g.h });
 
-  // ── the bar ────────────────────────────────────────────────────────────────
-  function drawBar() {
-    svg.setAttribute("viewBox", `0 0 ${W} ${NH}`);
-    strip.toggleAttribute("data-on", mobile);
-    if (!mobile) {
-      const g = { w: W, strip: B, h: NH, shoulder: SH, bottom: NB, leftW: L_W, centerW: C_W, rightW: R_W, rightBottomL: NB };
-      fill.setAttribute("d", Geo.barSilhouette(g).path);
-      line.setAttribute("d", Geo.barHairline({ ...g, rightAttached, frameInset: 0 }).path);
-      frame.style.setProperty("--l-w", `${L_W}px`);
-      frame.style.setProperty("--c-w", `${C_W}px`);
-      frame.style.setProperty("--r-w", `${R_W}px`);
-    } else {
-      // One capsule: the strip and the centre notch, as barNotch draws it. The
-      // strip is its own rect: barNotch's outline also covers the strip above
-      // the notch (rime-shell e541c0f1), and as two sub-paths of one shape the
-      // overlap would cancel out wherever their windings disagree.
-      const x = Math.round(W / 2) - Math.round(capsuleW / 2);
-      const n = Geo.barNotch({ x, w: Math.round(capsuleW), strip: B, h: NH, shoulder: SH, bottomL: NB, bottomR: NB });
-      fill.setAttribute("d", n.path);
-      const i = 0.5, x0 = x, x1 = x + Math.round(capsuleW);
-      const P = `M 0 ${B - i} L ${x0 - SH} ${B - i} C ${x0 - SH + SH * Geo.KAPPA} ${B - i} ${x0 + i} ${B + SH - SH * Geo.KAPPA} ${x0 + i} ${B + SH}` +
-        ` L ${x0 + i} ${NH - NB} C ${x0 + i} ${NH - NB + NB * Geo.KAPPA} ${x0 + NB - NB * Geo.KAPPA} ${NH - i} ${x0 + NB} ${NH - i}` +
-        ` L ${x1 - NB} ${NH - i} C ${x1 - NB + NB * Geo.KAPPA} ${NH - i} ${x1 - i} ${NH - NB + NB * Geo.KAPPA} ${x1 - i} ${NH - NB}` +
-        ` L ${x1 - i} ${B + SH} C ${x1 - i} ${B + SH - SH * Geo.KAPPA} ${x1 + SH - SH * Geo.KAPPA} ${B - i} ${x1 + SH} ${B - i} L ${W} ${B - i}`;
-      line.setAttribute("d", P);
-      frame.style.setProperty("--c-w", `${Math.round(capsuleW)}px`);
-    }
-  }
-
-  // ── surfaces ───────────────────────────────────────────────────────────────
-  const surfaces: Surface[] = [];
   const bloomEl = document.querySelector<HTMLElement>("[data-bloom]")!;
   const pourEl = document.querySelector<HTMLElement>("[data-pour]")!;
   const bloomTrigger = frame.querySelector<HTMLElement>("[data-bloom-trigger]");
-  const pourTriggers = [...frame.querySelectorAll<HTMLElement>("[data-pour-trigger]")];
   const searchTrigger = frame.querySelector<HTMLElement>("[data-search-trigger]");
-  let pourTrigger: HTMLElement | null = pourTriggers[0] ?? null;
+  const pourTrigger = frame.querySelector<HTMLElement>("[data-pour-trigger]");
 
-  const bloomWidth = () => (mobile ? W - 16 : Math.min(BLOOM_W, W - 32));
-  const lensWidth = () => (mobile ? W - 16 : Math.min(LENS_W, W - 32));
-  // Phones: nearly the whole screen (a strip of scrim stays below it), since
-  // the lens row carries its own close button.
-  const bloomHeight = () => Math.round(mobile ? Math.min(VH - NH - 40, 640) : Math.min(470, VH - 96));
-  let searching = false;
-  const targetW = new Follower(bloomWidth(), springRole("page"), () => bloom.render());
-  const bloomNotchW = () => (mobile ? Math.round(capsuleW) : C_W);
-
-  function bloomFinal(): Rect {
-    const w = searching ? lensWidth() : bloomWidth(), inset = 8;
-    return { x: Math.round(W / 2) - Math.round(w / 2) + inset, y: B + inset, w: w - 2 * inset, h: NH + bloomHeight() - B - 2 * inset };
-  }
-  const bloomReveal = bloomEl.querySelector<HTMLElement>("[data-reveal]")!;
-  const bloomHole = bloomEl.querySelector<HTMLElement>("[data-hole]")!;
-  const bloom = new FluidSurface({
-    root: bloomEl,
-    path: bloomEl.querySelector<SVGPathElement>("[data-path]")!,
-    reveal: bloomReveal,
-    content: bloomEl.querySelector<HTMLElement>("[data-content]")!,
-    family: "centerBloom",
-    lead: "width",
-    geometry: () => ({
-      cx: W / 2, strip: B, notchW: bloomNotchW(), notchH: NH, shoulder: SH, notchBottom: NB,
-      w: targetW.value, h: NH + bloomHeight(), r: T1.radiusXL, shoulderW1: T1.px(28), shoulderH1: T1.px(22),
-    }),
-    finalRect: bloomFinal,
-    hole: () => {
-      const nw = bloomNotchW(), L0 = Math.round(W / 2) - Math.round(nw / 2), inset = 2;
-      return { x: L0 + inset, y: B, w: nw - 2 * inset, h: NH - B - inset, rb: Math.max(0, NB - inset) };
-    },
-    holeCover: bloomHole,
-    lifecycle: { onClosed: () => onSurfaceClosed(bloomS) },
-  });
-  const bloomS: Surface = { fluid: bloom, trigger: bloomTrigger, name: "bloom" };
-  surfaces.push(bloomS);
-
-  // RIGHT_POUR, in coordinates that run one strip past the viewport's right
-  // edge: the Shell's panel melts into a right-hand frame strip, and the web
-  // has none, so the melt lands on the viewport edge itself.
-  const pourReveal = pourEl.querySelector<HTMLElement>("[data-reveal]")!;
-  const pourContent = pourEl.querySelector<HTMLElement>("[data-content]")!;
-  const pourShape = pourEl.querySelector<SVGSVGElement>(".fluid-shape")!;
-  let pourH = 360;
-  const pourPanelW = () => Math.min(POUR_W, W - 24);
-  function pourGeometry() {
-    if (mobile) {
-      return { cx: W / 2, y1: VH, edgeH: 8, w: W - 2 * 24, h: pourH, r: T1.radiusL, rm: T1.radiusM };
-    }
-    return { winW: W + B, strip: B, seam: NH, shoulder: SH, notchBottom: NB, notchW: R_W + B, w: pourPanelW() + B, h: pourH, r: T1.radiusL };
-  }
-  function pourFinal(): Rect {
-    if (mobile) { const w = W - 48; return { x: Math.round(W / 2) - Math.round(w / 2), y: VH - pourH, w, h: pourH }; }
-    const w = pourPanelW();
-    return { x: W - w, y: NH, w, h: pourH };
-  }
-  const pour = new FluidSurface({
-    root: pourEl,
-    path: pourEl.querySelector<SVGPathElement>("[data-path]")!,
-    reveal: pourReveal,
-    content: pourContent,
-    family: "rightPour",
-    lead: "depth",
-    geometry: pourGeometry,
-    finalRect: pourFinal,
-    lifecycle: {
-      onClosed: () => onSurfaceClosed(pourS),
-      onUpdate: (l) => {
-        const att = !mobile && l.progress > 0;
-        if (att !== rightAttached) { rightAttached = att; drawBar(); }
+  function surface(name: Surface["name"], el: HTMLElement, trigger: HTMLElement | null, size: () => { w: number; h: number }): Surface {
+    const path = el.querySelector<SVGPathElement>("[data-path]")!, neck = el.querySelector<SVGPathElement>("[data-neck]");
+    const reveal = el.querySelector<HTMLElement>("[data-reveal]")!, content = el.querySelector<HTMLElement>("[data-content]")!;
+    let dims = { w: 0, h: 0 };
+    const body: BarBody = new BarBody({
+      kind: name === "bloom" ? "sheet" : "card",
+      k: () => g.k, out: () => ({ w: W, h: H }), plate: plates, from: () => W / 2, size: () => dims,
+      style: () => g.style, group: () => onScreen(g, W),
+      onFrame: (b) => {
+        const [d, more] = b.paths(), p = b.progress;
+        path.setAttribute("d", d);
+        neck?.setAttribute("d", more);
+        reveal.style.clipPath = d ? `path("${d}")` : "";
+        // A card carries what is in it down with it; a sheet uncovers it.
+        if (name === "pour") content.style.transform = `translate(${((b.f.l + b.f.r) / 2 - W / 2).toFixed(2)}px, ${(b.f.y - b.rest().y).toFixed(2)}px)`;
+        content.style.opacity = String(b.isOpen ? ease(0.16, 0.62, p) : ease(0.45, 0.95, p));
       },
-    },
-  });
-  const pourS: Surface = { fluid: pour, trigger: pourTrigger, name: "pour" };
-  surfaces.push(pourS);
-
-  function layoutSurfaces() {
-    place(bloomReveal, bloomFinal());
-    place(bloomHole, (() => { const h = bloom.spec.hole!()!; return { x: h.x, y: h.y, w: h.w, h: h.h }; })());
-    bloomHole.style.borderRadius = `0 0 ${Math.max(0, NB - 2)}px ${Math.max(0, NB - 2)}px`;
-    // Measure the pour's content at its final width, laid out but unseen:
-    // a display:none layer measures 0.
-    const f0 = pourFinal();
-    const wasHidden = pourEl.hidden;
-    pourEl.style.visibility = "hidden";
-    pourEl.hidden = false;
-    pourReveal.style.width = `${f0.w}px`;
-    pourReveal.style.height = "auto";
-    pourReveal.style.clipPath = "none";
-    pourContent.style.position = "relative";
-    const measured = Math.ceil(pourContent.scrollHeight);
-    pourContent.style.position = "";
-    pourEl.hidden = wasHidden;
-    pourEl.style.visibility = "";
-    pourH = Math.min(Math.max(measured, 200), VH - NH - 24);
-    pour.spec.family = mobile ? "bottomRise" : "rightPour";
-    pour.spec.lead = mobile ? "width" : "depth";
-    pourShape.style.width = mobile ? "100%" : `${W + B}px`;
-    place(pourReveal, pourFinal());
-    targetW.jump(searching ? lensWidth() : bloomWidth());
-    bloom.render(); pour.render();
+      onAlive: (alive) => {
+        el.hidden = !alive;
+        el.toggleAttribute("inert", !alive);
+        if (name === "bloom") frame.toggleAttribute("data-sheet", alive);
+        if (!alive) { path.setAttribute("d", ""); neck?.setAttribute("d", ""); if (name === "bloom") search.reset(); }
+      },
+    });
+    const layout = () => {
+      dims = size();
+      const r = body.rest();
+      Object.assign(content.style, { left: `${r.x}px`, top: `${r.y}px`, width: `${dims.w}px`, height: `${dims.h}px` });
+      body.refit();
+    };
+    return { name, el, body, trigger, layout };
   }
+
+  const bloom = surface("bloom", bloomEl, bloomTrigger, () =>
+    PHONE.matches ? { w: W - 16, h: Math.min(H - 64, 640) } : { w: Math.min(940, W - 48), h: Math.min(500, H - 72) });
+  const pour = surface("pour", pourEl, pourTrigger, () => {
+    // The card is as tall as what is in it at its own width, measured unseen.
+    const c = pourEl.querySelector<HTMLElement>("[data-content]")!, w = Math.min(440, W - 24), was = pourEl.hidden;
+    pourEl.style.visibility = "hidden"; pourEl.hidden = false;
+    c.style.width = `${w}px`; c.style.height = "auto";
+    const h = Math.ceil(c.scrollHeight);
+    pourEl.hidden = was; pourEl.style.visibility = "";
+    return { w, h: Math.min(h, H - g.h - 32) };
+  });
+  const surfaces = [bloom, pour];
 
   // ── open / close, focus, keys ─────────────────────────────────────────────
-  let lastFocus: HTMLElement | null = null;
-  function openSurface(s: Surface, trigger?: HTMLElement | null) {
-    for (const o of surfaces) if (o !== s && o.fluid.isOpen) o.fluid.close();
-    if (trigger) s.trigger = trigger;
-    lastFocus = (document.activeElement as HTMLElement) ?? s.trigger;
-    s.fluid.open();   // maps the layer synchronously, so it can take focus now
-    s.trigger?.setAttribute("aria-expanded", "true");
+  function open(s: Surface, trigger: HTMLElement | null) {
+    for (const o of surfaces) if (o !== s) close(o, false);
+    s.trigger = trigger;
+    s.layout();
+    s.body.setOpen(true);             // the layer is there at once, so it can take focus now
+    trigger?.setAttribute("aria-expanded", "true");
     frame.dataset.open = s.name;
     const lens = bloomEl.querySelector<HTMLInputElement>("[data-lens-input]");
     // On a touch screen, focusing the field raises the keyboard: only the
-    // search button does that (and synchronously, inside the tap, or iOS
-    // won't show it). The site map takes focus as a dialog instead.
+    // search plate does that (and synchronously, inside the tap, or iOS won't
+    // show it). The site map takes focus as a dialog instead.
     if (COARSE.matches) {
-      if (s === bloomS && trigger === searchTrigger) lens?.focus({ preventScroll: true });
-      else (s === bloomS ? bloomEl : pourEl).focus({ preventScroll: true });
+      if (s === bloom && trigger === searchTrigger) lens?.focus({ preventScroll: true });
+      else s.el.focus({ preventScroll: true });
       return;
     }
-    requestAnimationFrame(() => {
-      const first = s === bloomS ? lens : pourEl.querySelector<HTMLElement>("a, button");
-      first?.focus({ preventScroll: true });
-    });
+    requestAnimationFrame(() => (s === bloom ? lens : pourEl.querySelector<HTMLElement>("a, .sha-chip"))?.focus({ preventScroll: true }));
   }
-  function closeSurface(s: Surface, restore = true) {
-    if (!s.fluid.isOpen) return;
-    s.fluid.close();
+  function close(s: Surface, restore = true) {
+    if (!s.body.isOpen) return;
+    s.body.setOpen(false);
     s.trigger?.setAttribute("aria-expanded", "false");
     if (frame.dataset.open === s.name) delete frame.dataset.open;
-    if (restore) (s.trigger ?? lastFocus)?.focus({ preventScroll: true });
+    if (restore) s.trigger?.focus({ preventScroll: true });
   }
-  function onSurfaceClosed(s: Surface) {
-    if (s === bloomS) search.reset();
-  }
-
-  bloomTrigger?.addEventListener("click", (e) => {
+  const wire = (t: HTMLElement | null, s: Surface) => t?.addEventListener("click", (e) => {
     e.preventDefault();
-    bloom.isOpen ? closeSurface(bloomS) : openSurface(bloomS, bloomTrigger);
+    s.body.isOpen ? close(s) : open(s, t);
   });
-  searchTrigger?.addEventListener("click", (e) => { e.preventDefault(); openSurface(bloomS, searchTrigger); });
-  for (const t of pourTriggers)
-    t.addEventListener("click", (e) => {
-      e.preventDefault();
-      pourS.trigger = t;
-      pour.isOpen ? closeSurface(pourS) : openSurface(pourS, t);
-    });
-  for (const el of [bloomEl, pourEl])
-    el.querySelectorAll("[data-close]").forEach((c) => c.addEventListener("click", () => {
-      for (const s of surfaces) closeSurface(s, false);
-    }));
+  wire(bloomTrigger, bloom); wire(searchTrigger, bloom); wire(pourTrigger, pour);
+  for (const s of surfaces)
+    s.el.querySelectorAll("[data-close]").forEach((c) => c.addEventListener("click", () => close(s, c.tagName === "BUTTON")));
 
   document.addEventListener("keydown", (e) => {
-    const open = surfaces.find((s) => s.fluid.isOpen);
-    if (e.key === "Escape" && open) {
-      // The lens clears first, as the Shell's launcher field does.
-      if (open === bloomS && search.hasQuery()) { search.clear(); return; }
+    const s = surfaces.find((x) => x.body.isOpen);
+    if (e.key === "Escape" && s) {
+      // The field clears first, as the Shell's launcher does.
+      if (s === bloom && search.hasQuery()) { search.clear(); return; }
       e.preventDefault();
-      closeSurface(open);
-      return;
-    }
-    if (e.key === "/" && !open && !isTyping(e.target)) {
+      close(s);
+    } else if (e.key === "/" && !s && !isTyping(e.target)) {
       e.preventDefault();
-      openSurface(bloomS, searchTrigger && getComputedStyle(searchTrigger).display !== "none" ? searchTrigger : bloomTrigger);
-      return;
-    }
-    if (e.key === "Tab" && open) trapFocus(e, open === bloomS ? bloomEl : pourEl);
+      open(bloom, searchTrigger);
+    } else if (e.key === "Tab" && s) trapFocus(e, s.el);
   });
 
-  // ── search (LENS_REVEAL) ──────────────────────────────────────────────────
-  const search = initSearch(bloomEl, (active) => {
-    if (active === searching) return;
-    searching = active;
-    targetW.follow(active ? lensWidth() : bloomWidth(), springRole("page"));
-    place(bloomReveal, bloomFinal());
-    bloom.render();
-  });
-
+  const search = initSearch(bloomEl, () => {});
   // The desktop placeholder does not fit a phone's field.
-  const lensInput = bloomEl.querySelector<HTMLInputElement>("[data-lens-input]");
-  const wide = lensInput?.placeholder ?? "";
-  const fitPlaceholder = () => { if (lensInput) lensInput.placeholder = mobile ? "Search the site" : wide; };
+  const lensInput = bloomEl.querySelector<HTMLInputElement>("[data-lens-input]"), wide = lensInput?.placeholder ?? "";
 
-  // ── resize ────────────────────────────────────────────────────────────────
+  // ── over the photograph, or past it ───────────────────────────────────────
+  const hero = document.querySelector<HTMLElement>(".page-hero");
+  const past = () => { if (hero) frame.toggleAttribute("data-past", hero.getBoundingClientRect().bottom < g.h + 8); };
+  window.addEventListener("scroll", past, { passive: true });
+
   const onResize = () => {
-    W = frame.clientWidth; VH = window.innerHeight;
-    mobile = PHONE.matches;
-    NH = notchH();
-    capsuleW = Math.min(W - 2 * (SH + 4), 340);
-    drawBar();
-    layoutSurfaces();
-    fitPlaceholder();
+    measure();
+    surfaces.forEach((s) => s.layout());
+    if (lensInput) lensInput.placeholder = PHONE.matches ? "Search the site" : wide;
+    past();
   };
-  new ResizeObserver(onResize).observe(frame);
   window.addEventListener("resize", onResize, { passive: true });
-  onMotionChange(() => { targetW.spring.response = springRole("page").response; });
-
-  drawBar();
-  frame.dataset.drawn = "";
-  layoutSurfaces();
-  fitPlaceholder();
+  onResize();
   initCopy();
   document.querySelectorAll<HTMLAnchorElement>("[data-download-start]").forEach((a) =>
     a.addEventListener("click", () => showCapsule("Download started")));
@@ -297,7 +163,7 @@ function isTyping(t: EventTarget | null) {
 
 function trapFocus(e: KeyboardEvent, root: HTMLElement) {
   const f = [...root.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])')]
-    .filter((x) => !x.closest("[hidden]"));
+    .filter((x) => !x.closest("[hidden]") && x.offsetParent !== null);
   if (!f.length) return;
   const first = f[0], last = f[f.length - 1];
   if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }

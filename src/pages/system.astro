@@ -13,8 +13,7 @@ const latest = (await latestRelease())!;
 const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
 ---
 <Base title="System" description="Rime is one signed system: updates are staged beside the running one, the Shell moves with it, and you can go back. It runs on NixOS now, and an update moves older installs.">
-  <header class="container page-hero">
-    <p class="eyebrow">System</p>
+  <header class="page-hero">
     <h1>One system. Staged, signed, and reversible.</h1>
     <p class="lead">The operating system, its drivers and Rime Shell are built together, update together, and roll back together. Rime is built on NixOS now. The installer still puts down the older edition, an image on Fedora's bootc, and <code>sudo rime update</code> moves it over.</p>
     <nav class="page-toc" aria-label="On this page">
@@ -23,7 +22,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     </nav>
   </header>
 
-  <section class="section-tight container" id="editions" aria-labelledby="e-h">
+  <section class="section-tight container-wide" id="editions" aria-labelledby="e-h">
     <div class="split-2">
       <div>
         <h2 id="e-h">From an image to NixOS.</h2>
@@ -39,7 +38,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     </div>
   </section>
 
-  <section class="section-tight container" id="updates" aria-labelledby="u-h">
+  <section class="section-tight container-wide" id="updates" aria-labelledby="u-h">
     <div class="split-2">
       <div>
         <h2 id="u-h">Updates are staged, not painted over the running system.</h2>
@@ -61,7 +60,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     <div class="flow-wrap"><DeploymentFlow from={latest.predecessor ?? "2026.09.28.3"} to={latest.id} /></div>
   </section>
 
-  <section class="section-tight container" id="trust" aria-labelledby="t-h">
+  <section class="section-tight container-wide" id="trust" aria-labelledby="t-h">
     <div class="split-2">
       <div>
         <h2 id="t-h">Every update is checked against Rime's build.</h2>
@@ -77,7 +76,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     </div>
   </section>
 
-  <section class="section-tight container" id="rollback" aria-labelledby="r-h">
+  <section class="section-tight container-wide" id="rollback" aria-labelledby="r-h">
     <div class="split-2">
       <div>
         <h2 id="r-h">If an update is wrong, go back.</h2>
@@ -94,7 +93,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     </div>
   </section>
 
-  <section class="section-tight container" id="channels" aria-labelledby="c-h">
+  <section class="section-tight container-wide" id="channels" aria-labelledby="c-h">
     <div class="split-2">
       <div>
         <h2 id="c-h">One channel today.</h2>
@@ -109,7 +108,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     </div>
   </section>
 
-  <section class="section-tight container" id="packages" aria-labelledby="p-h">
+  <section class="section-tight container-wide" id="packages" aria-labelledby="p-h">
     <div class="split-2">
       <div>
         <h2 id="p-h">Add software without touching the system.</h2>
@@ -127,7 +126,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     </div>
   </section>
 
-  <section class="section-tight container" id="recovery" aria-labelledby="rc-h">
+  <section class="section-tight container-wide" id="recovery" aria-labelledby="rc-h">
     <div class="split-2">
       <div>
         <h2 id="rc-h">Ways back in.</h2>
@@ -144,18 +143,18 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     </div>
   </section>
 
-  <section class="section-tight container" id="sessions" aria-labelledby="s-h">
+  <section class="section-tight container-wide" id="sessions" aria-labelledby="s-h">
     <h2 id="s-h">Pick how windows behave at the login screen.</h2>
     <div class="sessions">
-      <div class="sess"><h3>Rime Tiling</h3><p class="caption mono">Hyprland · default</p><p>Windows tile automatically. Springs drive window motion too.</p></div>
-      <div class="sess"><h3>Rime Scrolling</h3><p class="caption mono">niri</p><p>Windows sit in columns on an endless strip you scroll through.</p></div>
-      <div class="sess"><h3>Rime Floating</h3><p class="caption mono">labwc</p><p>Classic overlapping windows with title bars, themed from the same palette.</p></div>
-      <div class="sess"><h3>Rime Gaming Mode</h3><p class="caption mono">gamescope + Steam</p><p>Appears once Steam and gamescope are installed.</p></div>
+      <div class="sess"><h3>Rime Tiling</h3><p class="caption">Hyprland, the default</p><p>Windows tile automatically. Springs drive window motion too.</p></div>
+      <div class="sess"><h3>Rime Scrolling</h3><p class="caption">niri</p><p>Windows sit in columns on an endless strip you scroll through.</p></div>
+      <div class="sess"><h3>Rime Floating</h3><p class="caption">labwc</p><p>Classic overlapping windows with title bars, themed from the same palette.</p></div>
+      <div class="sess"><h3>Rime Gaming Mode</h3><p class="caption">gamescope and Steam</p><p>Appears once Steam and gamescope are installed.</p></div>
     </div>
     <p class="muted">On the NixOS edition, GNOME, KDE Plasma and COSMIC can sit beside them: <code>sudo rime install gnome</code>, <code>kde</code> or <code>cosmic</code>, or Settings, System, Desktops. <a href="/docs/sessions#gnome-kde-plasma-and-cosmic">What they change</a>.</p>
   </section>
 
-  <section class="section-tight container" id="gaming" aria-labelledby="g-h">
+  <section class="section-tight container-wide" id="gaming" aria-labelledby="g-h">
     <div class="split-2">
       <div>
         <h2 id="g-h">Gaming, on demand.</h2>
@@ -169,7 +168,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     </div>
   </section>
 
-  <section class="section-tight container" id="lid" aria-labelledby="l-h">
+  <section class="section-tight container-wide" id="lid" aria-labelledby="l-h">
     <div class="split-2">
       <div>
         <h2 id="l-h">Close the lid, keep working.</h2>
@@ -177,12 +176,12 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
       </div>
       <div class="stack">
         <CommandChip cmd="rime lid status" />
-        <p class="small muted">Quick Settings has a "Lid stays awake" tile; after you reopen the lid, <code>rime lid report</code> says how long it stayed up and what it cost.</p>
+        <p class="small muted">Quick settings has a "Lid stays awake" switch on laptops; after you reopen the lid, <code>rime lid report</code> says how long it stayed up and what it cost.</p>
       </div>
     </div>
   </section>
 
-  <section class="section-tight container" id="image" aria-labelledby="i-h">
+  <section class="section-tight container-wide" id="image" aria-labelledby="i-h">
     <div class="split-2">
       <div>
         <h2 id="i-h">Ready when you log in.</h2>
@@ -196,7 +195,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     </div>
   </section>
 
-  <section class="section-tight container" id="firewall" aria-labelledby="f-h">
+  <section class="section-tight container-wide" id="firewall" aria-labelledby="f-h">
     <div class="split-2">
       <div>
         <h2 id="f-h">A firewall with named doors.</h2>
@@ -212,7 +211,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     </div>
   </section>
 
-  <section class="section-tight container" id="power" aria-labelledby="pw-h">
+  <section class="section-tight container-wide" id="power" aria-labelledby="pw-h">
     <div class="split-2">
       <div>
         <h2 id="pw-h">It knows the machine it runs on.</h2>
@@ -227,30 +226,25 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     </div>
   </section>
 
-  <section class="section-tight container sys-end">
+  <section class="section-tight container-wide sys-end">
     <p><a class="btn btn-primary" href="/download"><Icon name="download" /> Download Rime</a> <a class="btn" href="/docs">Read the docs</a></p>
   </section>
 </Base>
 
 <style>
-  .page-hero { padding-top: calc(var(--notch-h) + clamp(40px, 6vw, 88px)); padding-bottom: clamp(24px, 3vw, 40px); display: grid; gap: 18px; }
-  .page-hero .lead { max-width: 60ch; }
-  .page-toc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .page-toc a { padding: 8px 14px; border-radius: 999px; background: var(--rime-surface-raised); box-shadow: inset 0 0 0 1px var(--rime-hairline); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
-  @media (hover: hover) { .page-toc a:hover { background: var(--rime-surface-high); } }
-  .page-toc a:active { background: var(--rime-surface-high); }
-  @media (max-width: 760px), (pointer: coarse) { .page-toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; } }
-  .split-2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
-  @media (max-width: 900px) { .split-2 { grid-template-columns: minmax(0, 1fr); } }
+  .page-toc { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .page-toc a { padding: 4px 0; text-decoration-color: rgb(242 242 242 / 0.45); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  @media (hover: hover) { .page-toc a:hover { text-decoration-color: currentColor; } }
+  @media (max-width: 760px), (pointer: coarse) { .page-toc a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0; } }
   .split-2 h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); margin-bottom: 16px; }
-  .stack > * + * { margin-top: 12px; }
+  .stack > * + *, .stack > * + .plain-steps { margin-top: 14px; }
   .plain-steps { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; color: var(--rime-text-secondary); }
   .flow-wrap { margin-top: clamp(32px, 4vw, 56px); }
   section[id] { border-top: 1px solid var(--rime-hairline); }
-  .sessions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+  .sessions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; margin: 24px 0; }
   @media (max-width: 1000px) { .sessions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .sessions { grid-template-columns: 1fr; } }
-  .sess { padding: 20px; border-radius: var(--radius-xl); background: var(--rime-surface-raised); box-shadow: inset 0 0 0 1px var(--rime-hairline); display: grid; gap: 6px; align-content: start; }
+  .sess { padding: 16px 0 20px; border-top: 1px solid var(--rime-hairline); display: grid; gap: 6px; align-content: start; }
   .sess p:last-child { color: var(--rime-text-secondary); font-size: 0.95rem; }
   #sessions h2 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); }
   .sys-end { padding-bottom: var(--section-pad); }

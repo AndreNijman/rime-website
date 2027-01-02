@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.30.8. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.30.9"
+product: "rime"
+name: "Rime 2026.12.30.9"
+title: "The automatic move to NixOS is paused"
+date: "2026-12-30T07:05:47Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "The automatic move to the NixOS edition is paused, because it could not finish on computers with an encrypted disk. No files are lost. If it already failed on yours and updates are refused, restart the computer and run sudo rime update again."
+predecessor: "2026.12.30.8"
+provenance:
+  osRevision: "5f371fead8797782ee43c35203e5f0f60c23b1ef"
+  shellRevision: "e8eccbbfe5aece413607ee0534110c0460e7d12d"
+  imageDigest: "sha256:8c5420bc3a5be1a1087e9f61d2d10fa1393a93e0d4657ceb3f0d7f9677d00d1b"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/52698321460"
+  iso: null
+  reissues: []
+highlights:
+  - "the-automatic-move-to-nixos-is-paused"
+changes:
+  - id: "the-automatic-move-to-nixos-is-paused"
+    area: "system"
+    kind: "fixed"
+    title: "The automatic move to NixOS is paused"
+    summary: "The automatic move to the NixOS edition is paused, because it could not finish on computers with an encrypted disk. No files are lost. If it already failed on yours and updates are refused, restart the computer and run sudo rime update again."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/328"
+    breaking: false
+knownIssues: []
+rollback: null

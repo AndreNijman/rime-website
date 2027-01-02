@@ -2,12 +2,11 @@
 import Base from "../layouts/Base.astro";
 ---
 <Base title="Privacy" description="What rimeos.com stores and sends (almost nothing), and every network contact a Rime install makes by default.">
-  <header class="container page-hero">
-    <p class="eyebrow">Privacy</p>
+  <header class="page-hero">
     <h1>No accounts, no trackers, no analytics.</h1>
     <p class="lead">You don't need an account to download Rime, read the docs or read the release notes. This site runs no analytics and no third-party scripts, and sets no cookies.</p>
   </header>
-  <section class="container section-tight prose">
+  <section class="container-wide section-tight prose">
     <h2>What this site keeps in your browser</h2>
     <p>Three choices, stored in your browser's local storage and never sent anywhere:</p>
     <table>
@@ -27,7 +26,5 @@ import Base from "../layouts/Base.astro";
   </section>
 </Base>
 <style>
-  .page-hero { padding-top: calc(var(--notch-h) + clamp(40px, 6vw, 88px)); padding-bottom: clamp(20px, 3vw, 32px); display: grid; gap: 18px; }
-  .page-hero .lead { max-width: 60ch; }
   .prose { padding-bottom: var(--section-pad); }
 </style>

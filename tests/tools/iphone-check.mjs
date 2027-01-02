@@ -25,7 +25,7 @@ console.log("after close, bloom hidden:", await p.evaluate(() => document.queryS
 await p.tap("[data-search-trigger]"); await p.waitForTimeout(700);
 console.log("search focus:", await p.evaluate(() => document.activeElement?.id || document.activeElement?.tagName));
 await p.tap(".lens-close"); await p.waitForTimeout(900);
-await p.tap(".frame-get"); await p.waitForTimeout(1200);
+await p.tap(".frame-download"); await p.waitForTimeout(1200);
 await p.screenshot({ path: `${out}/wk-pour.png` });
 await p.goto(base + "/docs/install", { waitUntil: "networkidle" });
 await p.tap(".docs-toc-m summary"); await p.waitForTimeout(400);

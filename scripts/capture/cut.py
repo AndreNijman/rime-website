@@ -23,6 +23,7 @@ FULL_W, FULL_H = 3840, 2400
 SW, SH = 960, 600            # analysis size (a quarter of the output per side)
 PAD = 48                     # padding round a clip's changes, output pixels
 ONSET = 2e-5                 # share of analysis pixels that must change: a surface starting
+POINTER = (184, 184, 64, 64)  # where labwc parks the mouse pointer, which nobody is holding
 LEAD = 0.10                  # real seconds of stillness kept before a transition
 
 
@@ -37,6 +38,18 @@ def decode(path, w, h, fmt="rgb24"):
                           "-fps_mode", "passthrough", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
     ch = 3 if fmt == "rgb24" else 1
     return np.frombuffer(raw, np.uint8).reshape(-1, h, w, ch)
+
+
+def save_still(pixels, path, take_dir):
+    """A still, with the parked pointer covered by the same spot of the
+    screenshot taken just before (grim leaves the pointer out of it)."""
+    from PIL import Image
+    before = os.path.join(take_dir, "before.png")
+    if os.path.exists(before):
+        x, y, w, h = POINTER
+        pixels = pixels.copy()
+        pixels[y:y + h, x:x + w] = np.asarray(Image.open(before).convert("RGB"))[y:y + h, x:x + w]
+    Image.fromarray(pixels).save(path, compress_level=3)
 
 
 def main(take_dir, out_dir):
@@ -93,19 +106,17 @@ def main(take_dir, out_dir):
     os.makedirs(vdir, exist_ok=True)
     rest_path = os.path.join(vdir, "rest.png")
     if not os.path.exists(rest_path):
-        from PIL import Image
-        Image.fromarray(full).save(rest_path, optimize=False, compress_level=3)
+        save_still(full, rest_path, take_dir)
     rest = frames[rest_i]
 
     # Each state, settled: the last still frame before the next transition
     # (lossless, from the master) — the page shows it without JavaScript.
-    from PIL import Image
     for k, ev in enumerate(events):
         still = os.path.join(vdir, f"{ev['to']}.png")
         if ev["to"] == "rest" or os.path.exists(still):
             continue
         last = (onsets[k + 1][0] if k + 1 < len(events) else end) - 1
-        Image.fromarray(decode_frame(master, pts[last])).save(still, compress_level=3)
+        save_still(decode_frame(master, pts[last]), still, take_dir)
 
     manifest_path = os.path.join(vdir, "clips.json")
     manifest = json.load(open(manifest_path)) if os.path.exists(manifest_path) else {"clips": {}}

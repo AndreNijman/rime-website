@@ -1,0 +1,55 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.20. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.20.2"
+product: "rime"
+name: "Rime 2026.12.20.2"
+title: "Agent sessions on NixOS can start apps installed with rime install"
+date: "2026-12-19T20:15:53Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "3 changes, to agents, the system and Rime Shell."
+predecessor: "2026.12.20"
+provenance:
+  osRevision: "6d2ed13f8cfc0487e95601168ef0332f31151d22"
+  shellRevision: "242ecd15663cadb9be3a15197084eaffdbbac28b"
+  imageDigest: null
+  nixManifest: "sha256:b7c71c56ea98ee3f79006b8e6c3482bd8073990984340d166c9802606e9469dc"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "agent-sessions-on-nixos-can-start-apps-installed"
+  - "apps-installed-with-rime-install-open-from-the-l"
+  - "the-launcher-tells-you-when-an-app-s-program-can"
+changes:
+  - id: "agent-sessions-on-nixos-can-start-apps-installed"
+    area: "agents"
+    kind: "fixed"
+    title: "Agent sessions on NixOS can start apps installed with rime install"
+    summary: "On NixOS, an AI agent session started with rime agent run can now start apps you installed with rime install by name."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/261"
+    breaking: false
+  - id: "apps-installed-with-rime-install-open-from-the-l"
+    area: "system"
+    kind: "fixed"
+    title: "Apps installed with rime install open from the launcher straight away"
+    summary: "Apps you install with rime install now open from the launcher, from keybindings and from terminals straight away, including the first app installed on a machine. You no longer need to log out and back in. If an app's program still cannot be found, the launcher now says so in a notification instead of doing nothing."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/260"
+    breaking: false
+  - id: "the-launcher-tells-you-when-an-app-s-program-can"
+    area: "shell"
+    kind: "fixed"
+    title: "The launcher tells you when an app's program cannot be found"
+    summary: "When an app cannot be opened from the launcher because its program cannot be found, Rime Shell now says so in a notification and in the journal instead of doing nothing."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/90"
+    breaking: false
+knownIssues: []
+rollback: null

@@ -1,0 +1,63 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.15.9. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.15.10"
+product: "rime"
+name: "Rime 2026.12.15.10"
+title: "GNOME, KDE Plasma and COSMIC can be installed side by side"
+date: "2026-12-15T14:55:06Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "4 changes, to the system and Rime Shell."
+predecessor: "2026.12.15.9"
+provenance:
+  osRevision: "184a2f929aa6450ff6fd711ef0c15c99884ffe64"
+  shellRevision: "8d68f7b54db3894a35f6995a8f3bb74095f8f480"
+  imageDigest: null
+  nixManifest: "sha256:2ce027ba00ab61cd7a2fcf3414089f24aa6b84a6b807ee49c245b8e73fc4e1bc"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "make-the-kde-lock-and-cosmic-typing-checks-wait"
+  - "gnome-kde-plasma-and-cosmic-can-be-installed-sid"
+  - "encrypted-disks-wait-for-the-passphrase-at-start"
+changes:
+  - id: "make-the-kde-lock-and-cosmic-typing-checks-wait"
+    area: "system"
+    kind: "fixed"
+    title: "Make the KDE lock and COSMIC typing checks wait for what they type into"
+    summary: "No user-visible change: two of Rime's desktop tests no longer fail on busy test machines."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/234"
+    breaking: false
+  - id: "gnome-kde-plasma-and-cosmic-can-be-installed-sid"
+    area: "system"
+    kind: "new"
+    title: "GNOME, KDE Plasma and COSMIC can be installed side by side"
+    summary: "You can now install GNOME, KDE Plasma and COSMIC together: rime install kde next to GNOME keeps both, and you choose one at the login screen. Removing one keeps the others."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/225"
+    breaking: false
+  - id: "encrypted-disks-wait-for-the-passphrase-at-start"
+    area: "system"
+    kind: "fixed"
+    title: "Encrypted disks: wait for the passphrase at start-up instead of giving up after 90 seconds"
+    summary: "On an encrypted computer, the start-up screen now waits for your disk passphrase for as long as you need. It no longer gives up after 90 seconds."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/235"
+    breaking: false
+  - id: "install-more-than-one-desktop-from-settings"
+    area: "shell"
+    kind: "new"
+    title: "Install more than one desktop from Settings"
+    summary: "Settings → Desktops now lets you install GNOME, KDE Plasma and COSMIC side by side instead of asking you to remove one first, and the disk figures it shows are for the system you will actually have."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/80"
+    breaking: false
+knownIssues: []
+rollback: null

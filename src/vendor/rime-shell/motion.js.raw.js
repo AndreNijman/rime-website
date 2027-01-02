@@ -64,7 +64,23 @@ var BASE = {
     staggerCap:        200,
     // One swing of the "wrong password" shake. Spatial, so under Reduce Motion
     // the field does not move and its danger outline carries the message alone.
-    errorShake:         62
+    errorShake:         62,
+    // On the phone, all of them on the `soft` curve: what
+    // a tap starts moves at once and has a long, soft finish.
+    softPress:          70,     // down under a finger
+    softLift:          260,     // and back
+    softSwitch:        260,     // a switch: its knob and its ground together
+    softTab:           340,     // the pill going to another tab, or another choice
+    softPage:          300,     // a tab's page arriving
+    softPageOut:       110,     // the one before it, leaving
+    softPageWait:       80,     // how long the new one waits for that
+    softWordOut:        90,     // a button that changes its word: the old one
+    softWordIn:        220,     // and the button's new width
+    softLeave:         200,     // a row that leaves
+    softGap:           340,     // the others closing up behind it
+    softRoom:          300,     // and making room for a new one
+    softClear:         100,     // an app's opening card, off the app
+    softWipe:          500      // day over night, or back
 };
 
 // ── Springs ─────────────────────────────────────────────────────────────────
@@ -82,9 +98,52 @@ var SPRINGS = {
     // A connected surface growing out of the bar, and folding back into it.
     surfaceOpen:  { response: BASE.morphEnter / 1000, damping: 1.0 },
     surfaceClose: { response: BASE.morphExit / 1000,  damping: 1.0 },
+    // What a finger let go of, on the phone: it left at the finger's speed, and
+    // the next touch is not far behind.
+    release:      { response: 0.40, damping: 1.0 },
+    // The phone's app on its way between its icon and the whole screen: three
+    // springs, for its middle across, its middle up and down, and its width.
+    appWidth:     { response: 0.38, damping: 0.97 },
+    appSide:      { response: 0.38, damping: 0.94 },
+    appRise:      { response: 0.40, damping: 0.90 },
+    landWidth:    { response: 0.42, damping: 0.97 },
+    landSide:     { response: 0.42, damping: 0.94 },
+    landRise:     { response: 0.42, damping: 0.90 },
+    // A row of open apps coming to rest on one, and their names coming in.
+    cardSide:     { response: 0.38, damping: 0.90 },
+    choice:       { response: 0.36, damping: 1.0 },
+    // Home behind an app that leaves, the keyboard, a card thrown away.
+    homeBack:     { response: 0.34, damping: 1.0 },
+    // Home making way for an app that is picked up.
+    stepAway:     { response: 0.20, damping: 1.0 },
+    // Every open app at once, and home after them.
+    clearAway:    { response: 0.30, damping: 1.0 },
+    homeAfter:    { response: 0.50, damping: 1.0 },
+    unlock:       { response: 0.48, damping: 1.0 },
+    // A few words growing out of the camera, and folding back into it.
+    notch:        { response: 0.52, damping: 1.0 },
+    notchClose:   { response: 0.38, damping: 1.0 },
     // A selection travelling (a tab pill, a nav highlight), a page retarget.
     selection:    { response: BASE.selection / 1000,  damping: 0.86 },
     page:         { response: BASE.page / 1000,       damping: 1.0 },
+    // The plates of the new top bar (src/bar/) arriving, leaving and opening.
+    plate:        { response: 0.33, damping: 0.80 },
+    // A panel of that bar (src/bar/BarBody.qml). It pours out of its icon:
+    // sideways first, then down; back is quicker and does not bounce.
+    pourSide:     { response: 0.30, damping: 0.80 },
+    pourDown:     { response: 0.38, damping: 0.80 },
+    foldSide:     { response: 0.29, damping: 0.96 },
+    foldEdge:     { response: 0.52, damping: 0.96 },   // the side at the screen's edge
+    foldUp:       { response: 0.24, damping: 0.98 },
+    // A card falls out of the clock's plate and is swallowed by it again.
+    dropSide:     { response: 0.45, damping: 0.80 },
+    dropDown:     { response: 0.45, damping: 0.80 },
+    dropFall:     { response: 0.46, damping: 0.80 },
+    dropBack:     { response: 0.33, damping: 0.94 },
+    // The two ends of a marker that travels along the bar: the one in front
+    // runs ahead, the other follows, so it stretches on the way.
+    markerLead:   { response: 0.20, damping: 0.92 },
+    markerTrail:  { response: 0.38, damping: 0.95 },
     // An indicator catching up with its value.
     valueFollow:  { response: BASE.valueFollow / 1000, damping: 1.0 },
     // A control's knob or thumb travelling (a switch flipping): quick, with a
@@ -159,6 +218,9 @@ var PAGE_TRAVEL = 12;
 //                   change has no hard edge at either end.
 var CURVES = {
     spring:          [0.25, 0.2, 0.15, 1, 1, 1],
+    // soft: what a tap starts in one of the phone's apps. It leaves at speed, for a
+    // finger has just asked for it, and lands long after.
+    soft:            [0.22, 0.9, 0.26, 1, 1, 1],
     standard:        [0.25, 0.1, 0.25, 1, 1, 1],
     standardDecel:   [0.15, 0.55, 0.25, 1, 1, 1],
     standardAccel:   [0.4, 0, 0.65, 1, 1, 1],

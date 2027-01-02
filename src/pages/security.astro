@@ -9,13 +9,12 @@ const nixIdentity = `${SITE.repos.os}/.github/workflows/nix-release.yml@refs/hea
 const identity = `${SITE.repos.os}/.github/workflows/build-image.yml@refs/heads/main`;
 ---
 <Base title="Security" description="How Rime signs and verifies its releases, what Secure Boot does and doesn't cover, how disks are encrypted, and how to report a vulnerability.">
-  <header class="container page-hero">
-    <p class="eyebrow">Security</p>
+  <header class="page-hero">
     <h1>What is verified, and what isn't.</h1>
     <p class="lead">Rime's security rests on one signed system, checked before every update. This page says exactly what that covers, and where the gaps are.</p>
   </header>
 
-  <section class="container section-tight" id="signing" aria-labelledby="sig-h">
+  <section class="container-wide section-tight" id="signing" aria-labelledby="sig-h">
     <div class="split-2">
       <div>
         <h2 id="sig-h" class="h2s">Signed releases</h2>
@@ -32,7 +31,7 @@ const identity = `${SITE.repos.os}/.github/workflows/build-image.yml@refs/heads/
     <CommandChip wrap cmd={`cosign verify ghcr.io/andrenijman/rime-os:rime --certificate-identity ${identity} --certificate-oidc-issuer https://token.actions.githubusercontent.com`} />
   </section>
 
-  <section class="container section-tight" id="updates" aria-labelledby="up-h">
+  <section class="container-wide section-tight" id="updates" aria-labelledby="up-h">
     <div class="split-2">
       <div>
         <h2 id="up-h" class="h2s">Checked before every update</h2>
@@ -47,7 +46,7 @@ const identity = `${SITE.repos.os}/.github/workflows/build-image.yml@refs/heads/
     </div>
   </section>
 
-  <section class="container section-tight" id="secure-boot" aria-labelledby="sb-h">
+  <section class="container-wide section-tight" id="secure-boot" aria-labelledby="sb-h">
     <div class="split-2">
       <div>
         <h2 id="sb-h" class="h2s">Secure Boot is your choice</h2>
@@ -60,7 +59,7 @@ const identity = `${SITE.repos.os}/.github/workflows/build-image.yml@refs/heads/
     </div>
   </section>
 
-  <section class="container section-tight" id="encryption" aria-labelledby="enc-h">
+  <section class="container-wide section-tight" id="encryption" aria-labelledby="enc-h">
     <div class="split-2">
       <div>
         <h2 id="enc-h" class="h2s">Encrypted by default</h2>
@@ -73,7 +72,7 @@ const identity = `${SITE.repos.os}/.github/workflows/build-image.yml@refs/heads/
     </div>
   </section>
 
-  <section class="container section-tight" id="agents" aria-labelledby="ag-h">
+  <section class="container-wide section-tight" id="agents" aria-labelledby="ag-h">
     <div class="split-2">
       <div>
         <h2 id="ag-h" class="h2s">Agent sessions are sandboxed</h2>
@@ -87,7 +86,7 @@ const identity = `${SITE.repos.os}/.github/workflows/build-image.yml@refs/heads/
     </div>
   </section>
 
-  <section class="container section-tight" id="network" aria-labelledby="net-h">
+  <section class="container-wide section-tight" id="network" aria-labelledby="net-h">
     <div class="split-2">
       <div>
         <h2 id="net-h" class="h2s">No telemetry service</h2>
@@ -96,7 +95,7 @@ const identity = `${SITE.repos.os}/.github/workflows/build-image.yml@refs/heads/
     </div>
   </section>
 
-  <section class="container section-tight" id="reporting" aria-labelledby="rep-h">
+  <section class="container-wide section-tight" id="reporting" aria-labelledby="rep-h">
     <div class="callout rep" data-tone="caution">
       <h2 id="rep-h" class="h2s">Reporting a vulnerability</h2>
       <p>Please report security problems privately through GitHub's private vulnerability reporting on the <a href={`${SITE.repos.os}/security/advisories/new`}>rime-os repository</a> (or <a href={`${SITE.repos.shell}/security/advisories/new`}>rime-shell</a> for the desktop). Please don't open a public issue with exploit details.</p>
@@ -106,16 +105,8 @@ const identity = `${SITE.repos.os}/.github/workflows/build-image.yml@refs/heads/
 </Base>
 
 <style>
-  .page-hero { padding-top: calc(var(--notch-h) + clamp(40px, 6vw, 88px)); padding-bottom: clamp(28px, 4vw, 48px); display: grid; gap: 18px; }
-  .page-hero .lead { max-width: 62ch; }
-  .h2s { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); margin-bottom: 16px; }
-  .split-2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 80px); align-items: start; margin-bottom: 20px; }
-  @media (max-width: 900px) { .split-2 { grid-template-columns: 1fr; } }
   section.section-tight { border-top: 1px solid var(--rime-hairline); }
   .stack > * + * { margin-top: 12px; }
-  .facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-  .facts li { padding-left: 18px; position: relative; color: var(--rime-text-secondary); }
-  .facts li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--rime-accent); }
   code.wrap { overflow-wrap: anywhere; }
   .rep { display: grid; gap: 12px; padding: clamp(22px, 3vw, 36px); }
   #reporting { padding-bottom: var(--section-pad); }
