@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2027.01.02.3. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2027.01.02.4"
+product: "rime"
+name: "Rime 2027.01.02.4"
+title: "Turn the automatic move back on for every machine"
+date: "2027-01-02T10:57:17Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "From rime-os pull request #349."
+predecessor: "2027.01.02.3"
+provenance:
+  osRevision: "c8917af830182faf2db7c7b6ccb641d3042ecce3"
+  shellRevision: "e9f61027ce6ddb7b3957e0bdffd09efc6904ce57"
+  imageDigest: "sha256:a5180e96a6d5263eee1ec555827baa24117c7f43efe8c09de3c483f378c782d1"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/53286039382"
+  iso: null
+  reissues: []
+highlights:
+  - "turn-the-automatic-move-back-on-for-every-machin"
+changes:
+  - id: "turn-the-automatic-move-back-on-for-every-machin"
+    area: "system"
+    kind: "new"
+    title: "Turn the automatic move back on for every machine"
+    summary: "From rime-os pull request #349."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/349"
+    breaking: false
+knownIssues: []
+rollback: null
