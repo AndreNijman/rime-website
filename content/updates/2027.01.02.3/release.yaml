@@ -1,0 +1,88 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2027.01.02.2. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2027.01.02.3"
+product: "rime"
+name: "Rime 2027.01.02.3"
+title: "Hand SUPER+drag over Settings and the notepad to the shell"
+date: "2027-01-02T09:18:40Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "6 changes, to the system, agents and Rime Shell."
+predecessor: "2027.01.02.2"
+provenance:
+  osRevision: "f10d11c7b2b0dcfcd674acafd227e19bc97965c8"
+  shellRevision: "e9f61027ce6ddb7b3957e0bdffd09efc6904ce57"
+  imageDigest: "sha256:c35d798eab8efc590354dd6fc67fe2a6fd4c098b42e0b134d789f5fded549dc2"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/53275668687"
+  iso: null
+  reissues: []
+highlights:
+  - "hand-super-drag-over-settings-and-the-notepad-to"
+  - "drift-login-screen-by-default-classic-as-legacy"
+  - "ship-gpg-with-its-agent-killall-fuser-pstree-and"
+changes:
+  - id: "hand-super-drag-over-settings-and-the-notepad-to"
+    area: "system"
+    kind: "new"
+    title: "Hand SUPER+drag over Settings and the notepad to the shell"
+    summary: "SUPER+drag now moves Settings and the notepad instead of the window behind them."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/344"
+    breaking: false
+  - id: "drift-login-screen-by-default-classic-as-legacy"
+    area: "system"
+    kind: "new"
+    title: "Drift login screen by default, Classic as legacy"
+    summary: "The login screen now matches Drift: the date at the top and your login in a dock at the bottom. Classic is still in Settings, Appearance as a legacy look. Hyprland also no longer risks starting without Rime Shell right after you log in."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/343"
+    breaking: false
+  - id: "ship-gpg-with-its-agent-killall-fuser-pstree-and"
+    area: "agents"
+    kind: "new"
+    title: "Ship gpg with its agent, killall, fuser, pstree and zip"
+    summary: "GPG is back on machines that moved to Nix, so signed Git commits work again. killall, fuser, pstree and zip are back too."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/345"
+    breaking: false
+  - id: "a-bird-at-dusk-is-the-default-wallpaper-the-city"
+    area: "system"
+    kind: "new"
+    title: "A bird at dusk is the default wallpaper, the city an extra"
+    summary: "From rime-os pull request #348."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/348"
+    breaking: false
+  - id: "put-hyprland-s-modules-in-place-before-its-confi"
+    area: "system"
+    kind: "fixed"
+    title: "Put Hyprland's modules in place before its config"
+    summary: "Fixed a rare first login on Hyprland where the bar and the rest of Rime Shell never appeared."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/347"
+    breaking: false
+  - id: "shape-the-new-bars-with-a-live-picture-of-the-re"
+    area: "shell"
+    kind: "new"
+    title: "Shape the new bars, with a live picture of the real one"
+    summary: "Drift, Floe and Thaw can be shaped in Settings, Appearance, Shape, with a live picture of the real bar. Settings shows only what the bar in use has, and a changed setting can be put back on its own again."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/143"
+    breaking: false
+knownIssues: []
+rollback: null
