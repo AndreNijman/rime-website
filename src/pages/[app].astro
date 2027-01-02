@@ -9,6 +9,7 @@ import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import CommandChip from "../components/CommandChip.astro";
 import DarkroomPicture from "../components/DarkroomPicture.astro";
+import DarkroomCompare from "../components/DarkroomCompare.astro";
 import { SITE } from "../data/site";
 import { webPage } from "../lib/seo";
 import { darkroomReleases, hasDarkroom, newestFor, day, mb, SYSTEM } from "../lib/darkroom";
@@ -73,8 +74,8 @@ const schema = [
   </section>
 
   <figure class="container-wide dr-shot">
-    <DarkroomPicture name="desktop" eager sizes="(max-width: 1600px) 94vw, 1520px" alt="Darkroom on a computer: a photo of a snowy egret split into before and after, with the colour grading wheels beside it" />
-    <figcaption class="caption">Darkroom on a computer, with the photo before and after its colour grade. Sample photos on this page: NASA.</figcaption>
+    <DarkroomCompare id="darkroom-compare" eager width="(max-width: 1600px) 94vw, 1520px" />
+    <figcaption class="caption">Darkroom on a computer. Drag the line to see each photo before and after it was edited there.</figcaption>
   </figure>
 
   <section class="container-wide section-tight" id="notes" aria-labelledby="notes-h">
@@ -116,7 +117,7 @@ const schema = [
           <DarkroomPicture name="phone-light" sizes="(max-width: 900px) 44vw, 280px" alt="Darkroom's phone layout: an osprey on a branch above the exposure, contrast and highlights sliders" />
           <DarkroomPicture name="phone-grade" sizes="(max-width: 900px) 44vw, 280px" alt="Darkroom's phone layout: the lift, gamma, gain and offset wheels under the photo" />
         </div>
-        <figcaption class="caption">The phone layout.</figcaption>
+        <figcaption class="caption">The phone layout. Sample photos: NASA.</figcaption>
       </figure>
     </div>
   </section>
