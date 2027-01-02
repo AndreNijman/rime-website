@@ -159,19 +159,19 @@ const here = (href: string) => (path === href || path.startsWith(`${href}/`) ? "
   }
   html:not(.js) .rime-frame { position: absolute; }
   /* Under the sides, once the page has left the photograph: the page's own
-   * colour, so nothing scrolls through the words. */
+   * colour, so nothing scrolls through the words. The plates stay in it too,
+   * and it fades out below instead of ending on a line: no grey in the bar. */
   .rime-frame::before {
-    content: ""; position: absolute; inset: 0; background: var(--rime-surface-base); opacity: 1;
-    border-bottom: 1px solid var(--rime-hairline); transition: opacity var(--dur-state) var(--ease-effects);
+    content: ""; position: absolute; inset: 0 0 -14px; pointer-events: none;
+    background: linear-gradient(var(--rime-surface-base) var(--bar-h), transparent);
   }
-  .plates-shape path { fill: var(--rime-surface-high); transition: fill var(--dur-state) var(--ease-effects); }
-  /* Over the photograph: light ink on a soft shade, and plates in the base colour. */
+  .plates-shape path { fill: var(--rime-surface-base); }
+  /* Over the photograph: light ink on a soft shade. */
   body:has(.page-hero) .rime-frame:not([data-past]) { color: var(--wall-ink); }
   body:has(.page-hero) .rime-frame:not([data-past]) .bar-plates { color: var(--rime-text-primary); }
   body:has(.page-hero) .rime-frame:not([data-past])::before {
-    background: linear-gradient(rgb(0 0 0 / 0.42), rgb(0 0 0 / 0.2) 50%, transparent); border: 0; inset-block-end: -50%;
+    background: linear-gradient(rgb(0 0 0 / 0.42), rgb(0 0 0 / 0.2) 50%, transparent); inset-block-end: -50%;
   }
-  body:has(.page-hero) .rime-frame:not([data-past]) .plates-shape path { fill: var(--rime-surface-base); }
 
   .bar-side { position: absolute; top: 0; height: var(--bar-h); display: flex; align-items: center; gap: 4px; pointer-events: auto; }
   .bar-left { left: clamp(8px, 1.4vw, 20px); }
