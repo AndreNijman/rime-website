@@ -44,7 +44,7 @@ const updates = (p: string) => `${SITE.repos.os}/blob/${SITE.updatesAt}/${p}`;
       <div>
         <h2 id="u-h">Updates are staged, not painted over the running system.</h2>
         <p class="muted">An update downloads the next release and writes it beside the one you are using. When it can, Rime Shell, Rime's own tools and services, and the Hyprland configuration switch over at once: they are checked once they run, and put back if a check fails. The kernel, drivers and system libraries wait for your next reboot, and <code>rime update</code> says which restart is needed. Rime looks for updates in the background and tells you, but installing one is always your decision.</p>
-        <p class="muted after">On NixOS you can also start one in Settings, Updates. It asks for your password and runs in the background, with the download's progress there and beside the clock. Releases up to 2027.01.02.5 open a terminal instead.</p>
+        <p class="muted after">On NixOS you can also start one in Settings, Updates. It asks for your password and runs in the background, with the download's progress there and beside the clock. Releases up to 2027.01.02.5 open a terminal instead. <strong>What's in this update</strong>, on the same page, shows what a release changes before you download it.</p>
       </div>
       <div class="stack">
         <CommandChip cmd="sudo rime update" />
