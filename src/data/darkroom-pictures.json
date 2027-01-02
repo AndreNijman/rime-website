@@ -2,8 +2,8 @@
   "desktop": {
     "width": 1440,
     "height": 900,
-    "src": "/media/darkroom/desktop.9fba35d0d8.1600.jpg",
-    "avif": "/media/darkroom/desktop.9a7b2104ff.960.avif 960w, /media/darkroom/desktop.4627e552ad.1600.avif 1600w, /media/darkroom/desktop.7d1a7e9e2d.2880.avif 2880w"
+    "src": "/media/darkroom/desktop.9fc93afc63.1600.jpg",
+    "avif": "/media/darkroom/desktop.8f6d30caf4.960.avif 960w, /media/darkroom/desktop.3cbceafe98.1600.avif 1600w, /media/darkroom/desktop.1cf687befe.2880.avif 2880w"
   },
   "phone-grade": {
     "width": 411,
@@ -16,5 +16,41 @@
     "height": 860,
     "src": "/media/darkroom/phone-light.13a8556645.822.jpg",
     "avif": "/media/darkroom/phone-light.40e25d28e9.411.avif 411w, /media/darkroom/phone-light.145cc9d069.822.avif 822w"
+  },
+  "lanterns-before": {
+    "width": 3240,
+    "height": 2160,
+    "src": "/media/darkroom/lanterns-before.ea0467805c.1080.jpg",
+    "avif": "/media/darkroom/lanterns-before.b03ca5e08f.640.avif 640w, /media/darkroom/lanterns-before.b9d50c9e8a.1080.avif 1080w, /media/darkroom/lanterns-before.e0cb8351ea.2160.avif 2160w"
+  },
+  "lanterns-after": {
+    "width": 3240,
+    "height": 2160,
+    "src": "/media/darkroom/lanterns-after.ab4430cca5.1080.jpg",
+    "avif": "/media/darkroom/lanterns-after.d8de6ad04f.640.avif 640w, /media/darkroom/lanterns-after.590a2f8e2a.1080.avif 1080w, /media/darkroom/lanterns-after.dffafbff7c.2160.avif 2160w"
+  },
+  "lanterns-thumb": {
+    "width": 84,
+    "height": 84,
+    "src": "/media/darkroom/lanterns-thumb.905b928d5f.168.jpg",
+    "avif": ""
+  },
+  "plane-before": {
+    "width": 1500,
+    "height": 1000,
+    "src": "/media/darkroom/plane-before.2035a43ca3.1080.jpg",
+    "avif": "/media/darkroom/plane-before.752664ee11.640.avif 640w, /media/darkroom/plane-before.123a4f22a7.1080.avif 1080w, /media/darkroom/plane-before.08be7fa5b2.1500.avif 1500w"
+  },
+  "plane-after": {
+    "width": 1500,
+    "height": 1000,
+    "src": "/media/darkroom/plane-after.9d3ede9444.1080.jpg",
+    "avif": "/media/darkroom/plane-after.9b1dc3202d.640.avif 640w, /media/darkroom/plane-after.ed2d9c817a.1080.avif 1080w, /media/darkroom/plane-after.e38480833a.1500.avif 1500w"
+  },
+  "plane-thumb": {
+    "width": 84,
+    "height": 84,
+    "src": "/media/darkroom/plane-thumb.4e95feec77.168.jpg",
+    "avif": ""
   }
 }

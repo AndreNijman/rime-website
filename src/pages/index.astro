@@ -11,7 +11,7 @@ import GetRime from "../components/GetRime.astro";
 import { latestRelease, releaseHeadline } from "../lib/releases";
 import { SITE } from "../data/site";
 import { software } from "../lib/seo";
-import DarkroomPicture from "../components/DarkroomPicture.astro";
+import DarkroomCompare from "../components/DarkroomCompare.astro";
 import { hasDarkroom } from "../lib/darkroom";
 import downloads from "../../content/downloads.json";
 const remote = (downloads as { remote?: { versionName: string } | null }).remote;
@@ -167,7 +167,7 @@ const osrc = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
         </div>
       </div>
       <div class="container-wide darkroom-shot">
-        <DarkroomPicture name="desktop" sizes="(max-width: 1280px) 92vw, 1180px" alt="Darkroom: a photo of a snowy egret split into before and after, with the colour grading wheels beside it" />
+        <DarkroomCompare id="home-darkroom" width="(max-width: 1280px) 92vw, 1180px" />
       </div>
     </section>
   )}
