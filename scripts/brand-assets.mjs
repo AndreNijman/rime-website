@@ -36,7 +36,7 @@ for (const [file, key] of [["src/rime-drift-symbol.svg", "path"], ["src/rime-dri
 }
 
 const brand = join(ROOT, "public/brand");
-for (const f of readdirSync(brand)) rmSync(join(brand, f));
+for (const f of readdirSync(brand)) if (f.startsWith("rime-")) rmSync(join(brand, f));
 const VARIANTS = ["dark", "light", "mono-black", "mono-white"];
 for (const v of VARIANTS)
   for (const k of ["symbol", "lockup-horizontal", "lockup-stacked", "wordmark"])
@@ -45,14 +45,42 @@ for (const v of ["dark", "light"]) {
   put(`brand/rime-app-icon-${v}.svg`, show(`svg/rime-app-icon-${v}.svg`));
   put(`brand/rime-app-icon-${v}-512.png`, show(`icons/app/rime-app-icon-${v}-512.png`));
 }
-for (const f of ["favicon.svg", "favicon-32.png", "favicon.ico"]) put(f, show(`favicon/${f}`));
+
+// The site's own tab icons are the mark in orange: rime-os's favicon.svg with
+// its two blues exchanged, and the 32 px PNG, the .ico and the touch icon drawn
+// from that. The brand files above keep Rime Blue. Raising ICON_REV in
+// src/layouts/Base.astro makes browsers let go of an icon they have cached.
+const ORANGE = { dark: "#F28A33", light: "#DB6A1C" };
+const swap = (s, from, to) => {
+  if (!s.includes(from)) { console.error(`✗ rime-os's favicon.svg no longer uses ${from}`); process.exit(1); }
+  return s.replaceAll(from, to);
+};
+const favicon = swap(swap(show("favicon/favicon.svg").toString(), "#3682AA", ORANGE.light), "#91C2DC", ORANGE.dark);
+put("favicon.svg", favicon);
+// A PNG cannot follow the browser's scheme, so it takes the brighter one.
+const flat = Buffer.from(favicon.replace(/<style>.*?<\/style>/s, "").replaceAll(ORANGE.light, ORANGE.dark));
+const png = (size) => sharp(flat, { density: 72 * 12 }).resize(size, size).png({ compressionLevel: 9 }).toBuffer();
+put("favicon-32.png", await png(32));
+// .ico: a directory of PNGs.
+const icoSizes = [16, 32, 48], icoPngs = await Promise.all(icoSizes.map(png));
+const head = Buffer.alloc(6 + 16 * icoSizes.length);
+head.writeUInt16LE(1, 2); head.writeUInt16LE(icoSizes.length, 4);
+let at = head.length;
+icoSizes.forEach((size, i) => {
+  const e = 6 + 16 * i;
+  head[e] = size; head[e + 1] = size;
+  head.writeUInt16LE(1, e + 4); head.writeUInt16LE(32, e + 6);
+  head.writeUInt32LE(icoPngs[i].length, e + 8); head.writeUInt32LE(at, e + 12);
+  at += icoPngs[i].length;
+});
+put("favicon.ico", Buffer.concat([head, ...icoPngs]));
 
 // Apple touch icon: the dark tile's colours and proportions (mark 0.62 of the
 // side, centred), without the rounded corners.
 const palette = JSON.parse(show("src/palette.json").toString());
 const path = /\n  path:\s*"([^"]+)"/.exec(mark)[1];
 const S = 180, W = 0.62 * S, K = W / 44, H = 36.194 * K;
-const touch = `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}"><rect width="${S}" height="${S}" fill="${palette.tile_dark}"/><path transform="translate(${(S - W) / 2} ${(S - H) / 2}) scale(${K})" fill="${palette.rime_blue}" d="${path}"/></svg>`;
+const touch = `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}"><rect width="${S}" height="${S}" fill="${palette.tile_dark}"/><path transform="translate(${(S - W) / 2} ${(S - H) / 2}) scale(${K})" fill="${ORANGE.dark}" d="${path}"/></svg>`;
 put("apple-touch-icon.png", await sharp(Buffer.from(touch), { density: 288 }).resize(S, S).png({ compressionLevel: 9 }).toBuffer());
 
 const rev = execFileSync("git", ["-C", repo, "rev-parse", "--short=9", ref], { encoding: "utf8" }).trim();
