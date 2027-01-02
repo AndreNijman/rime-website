@@ -133,9 +133,9 @@ sudo rime install steam gamescope mangohud gamemode
 ```
 
 Start it from the login screen, or from the power menu (the Rime mark at the
-top left): **Gaming**, then **Enter Gaming Mode**. That logs you out and returns
-to the login screen with Gaming Mode selected. When Steam quits, the session
-ends and the login screen comes back. See [Gaming](/docs/gaming).
+top left): **Gaming Mode**, then **Switch**. The power menu closes your
+desktop and starts Gaming Mode directly, without the login screen. When you quit
+Steam, you are back on the desktop you came from. See [Gaming](/docs/gaming).
 
 ## Rime Safe Graphics
 
