@@ -12,3 +12,5 @@ export const TARGETS = g.TARGETS;
 export const hover = g.hover;
 export const pressed = g.pressed;
 export const resolve = g.resolve;
+export const BLACK = g.BLACK;
+export const hex = g.hex;

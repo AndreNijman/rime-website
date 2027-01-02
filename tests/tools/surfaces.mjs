@@ -14,7 +14,7 @@ for (const [name, w, h] of [["desk", 1440, 900], ["phone", 390, 844]]) {
   await p.waitForTimeout(700); await p.screenshot({ path: `${out}/${name}-lens.png` });
   await p.keyboard.press("Escape"); await p.keyboard.press("Escape");
   await p.waitForTimeout(800);
-  await p.click(name === "desk" ? ".frame-download" : ".frame-get");
+  await p.click(name === "desk" ? ".frame-download" : ".frame-download");
   await p.waitForTimeout(160); await p.screenshot({ path: `${out}/${name}-pour-160.png` });
   await p.waitForTimeout(900); await p.screenshot({ path: `${out}/${name}-pour-done.png` });
   await ctx.close();

@@ -12,6 +12,8 @@ sources:
   - "https://github.com/AndreNijman/rime-shell/blob/6289d1f89916d3432ca3bd1f4ca68db7141559d9/src/shapes/fluid/geometry.js"
 ---
 
+> Written for the look Rime had in 2026. Since January 2027 Rime's bar and panels are drawn by [Drift](/shell), and so are this site's.
+
 Rime Shell's surfaces grow out of its bar. The Dashboard blooms from the centre notch, the network panel pours out of the right notch, and the power menu spills from the left edge of the frame. Until 2026-09-26, `SurfaceLifecycle.qml` records, "The body used to run 240 ms on a fixed curve." Now each surface runs on damped springs, and each spring advances by the time that passed since the last frame. One place still leaks the display's refresh rate, and we measured it. Paths refer to rime-shell at `6289d1f8`.
 
 ## A reversal keeps its speed

@@ -16,7 +16,7 @@ verified: "rime-os@865a3f478"
 ## Changing them
 
 Every shortcut below is a default. Change any of them in Settings (SUPER+C),
-under **Input, Keybinds**. Rime Shell writes your choices for all three desktops
+under **Input, Shortcuts**. Rime Shell writes your choices for all three desktops
 at once:
 
 - **Rime Tiling:** a generated Hyprland module, applied at once.

@@ -24,14 +24,15 @@ const schema = [
 ];
 ---
 <Base title="Download" schema={schema} description={`Download the Rime network installer (${iso.arch}, ${gb(iso.bytes)}), check it, and install.`}>
-  <section class="container dl-hero">
-    <p class="eyebrow">Download</p>
+  <header class="page-hero">
     <h1>Get Rime.</h1>
     <p class="lead">A network installer for 64-bit PCs. It downloads the signed system while it installs. After that, <code>sudo rime update</code> takes each new release, checked against its signature first.</p>
+  </header>
 
+  <section class="container-wide dl-get" aria-label="Download the installer">
     <div class="dl-card">
       <div class="dl-main">
-        <p class="dl-kicker"><span class="chip">Recommended</span><span class="caption">{shortName} · published {date}</span></p>
+        <p class="dl-kicker"><span class="caption">{shortName}, published {date}</span></p>
         <h2 class="dl-file mono">{iso.name}</h2>
         <dl class="dl-facts">
           <div><dt>Architecture</dt><dd>{iso.arch}</dd></div>
@@ -49,10 +50,10 @@ const schema = [
         <p class="caption">From GitHub's own record of the file, and it matches the published <code>.sha256</code>.</p>
       </div>
     </div>
-    <p class="caption measure">This installer puts down Rime's image-based edition. Run <code>sudo rime update</code> and restart to get the newest image. Rime continues on the NixOS edition; moving to it is paused for now, and this edition keeps getting updates. <a href="/docs/nixos">The move to NixOS</a>.</p>
+    <p class="caption measure">This installer is from {date}. It puts down Rime's image-based edition, which starts with Rime's older look. Run <code>sudo rime update</code> and restart to get the newest image, and the desktop shown on this site. Rime continues on the NixOS edition; moving to it is paused for now, and this edition keeps getting updates. <a href="/docs/nixos">The move to NixOS</a>.</p>
   </section>
 
-  <section class="container section-tight" id="requirements" aria-labelledby="req-h">
+  <section class="container-wide section-tight" id="requirements" aria-labelledby="req-h">
     <div class="dl-grid">
       <div>
         <h2 id="req-h">Requirements</h2>
@@ -77,7 +78,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="container section-tight" id="verify" aria-labelledby="ver-h">
+  <section class="container-wide section-tight" id="verify" aria-labelledby="ver-h">
     <h2 id="ver-h">Check the download</h2>
     <p class="muted measure">Put the ISO and its checksum file in one folder and run:</p>
     <CommandChip cmd={`sha256sum -c ${iso.name}.sha256`} />
@@ -91,7 +92,7 @@ const schema = [
     <p class="muted measure">The system image the ISO downloads is signed too, and <code>rime update</code> checks the signature of every update. <a href="/docs/verify">How verification works</a></p>
   </section>
 
-  <section class="container section-tight" id="install" aria-labelledby="inst-h">
+  <section class="container-wide section-tight" id="install" aria-labelledby="inst-h">
     <h2 id="inst-h">Install</h2>
     <ol class="steps steps--plain">
       <li><strong>Write the ISO to a USB stick</strong> with a USB image writer. Everything on the stick is replaced.</li>
@@ -104,7 +105,7 @@ const schema = [
   </section>
 
   {win && (
-    <section class="container section-tight" id="windows" aria-labelledby="win-h">
+    <section class="container-wide section-tight" id="windows" aria-labelledby="win-h">
       <h2 id="win-h">Install from Windows, without a USB stick</h2>
       <p class="measure muted">The Rime installer for Windows puts Rime OS beside Windows on the same disk. It gives Rime its own boot partition, so Windows' boot files are never touched, and it starts Rime's installer once, at the next restart.</p>
       <div class="dl-card">
@@ -137,27 +138,27 @@ const schema = [
     </section>
   )}
 
-  <section class="container section-tight" id="remote" aria-labelledby="remote-h">
+  <section class="container-wide section-tight" id="remote" aria-labelledby="remote-h">
     <h2 id="remote-h">Rime Remote for Android</h2>
     <p class="measure muted">The phone app for your agent sessions: watch them, reply, pause, stop and start them from anywhere. It also brings the phone's notifications, messages, calls, photos and music to the computer, moves files and the clipboard both ways, and turns the phone into a touchpad and keyboard. Pair it from a Rime machine's Settings once it's installed. <a href="/agents#remote">What it does, and what it can't</a>.</p>
     <RemoteDownload heading={false} />
   </section>
 
   {hasDarkroom && (
-    <section class="container section-tight" id="darkroom" aria-labelledby="dr-h">
+    <section class="container-wide section-tight" id="darkroom" aria-labelledby="dr-h">
       <h2 id="dr-h">Darkroom for Android, Windows and Linux</h2>
       <p class="measure muted">Rime's photo and video editor. It doesn't need Rime.</p>
       <p><a class="btn" href="/darkroom">Download Darkroom <Icon name="arrow-right" /></a></p>
     </section>
   )}
 
-  <section class="container section-tight" id="first-update" aria-labelledby="fu-h">
+  <section class="container-wide section-tight" id="first-update" aria-labelledby="fu-h">
     <h2 id="fu-h" class="h4">Installed from the APEX-OS installer?</h2>
     <p class="caption measure">Machines installed from an APEX-OS ISO (v2.1.0 or older) run an APEX-OS image until their first update, and that first update needs one manual step, because the old update tool trusts only the old signer. Machines installed from this installer are not affected. <a href="/docs/install#the-first-update">The steps</a></p>
   </section>
 
   {prev && (
-    <section class="container section-tight dl-prev" aria-labelledby="prev-h">
+    <section class="container-wide section-tight dl-prev" aria-labelledby="prev-h">
       <h2 id="prev-h" class="h4">Previous installer</h2>
       <p class="caption">For recovery only. <a href={prev.url}>{prev.name}</a>, published {new Date(prev.publishedAt).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric", timeZone: "Australia/Perth" })}.</p>
       {prev.artifacts.map((a) => (
@@ -168,9 +169,8 @@ const schema = [
 </Base>
 
 <style>
-  .dl-hero { padding-top: calc(var(--notch-h) + clamp(40px, 6vw, 88px)); padding-bottom: 24px; display: grid; gap: 18px; }
-  .dl-hero .lead { max-width: 58ch; }
-  .dl-card { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(20px, 4vw, 48px); padding: clamp(24px, 4vw, 44px); border-radius: calc(var(--radius-xl) + 6px); background: var(--rime-surface-raised); box-shadow: inset 0 0 0 1px var(--rime-hairline); margin-top: 18px; }
+  .dl-get { padding-bottom: 24px; }
+  .dl-card { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(20px, 4vw, 48px); padding: clamp(24px, 4vw, 44px); border-radius: var(--radius-l); background: var(--rime-surface-raised); }
   @media (max-width: 900px) { .dl-card { grid-template-columns: 1fr; } }
   .dl-main { display: grid; gap: 16px; align-content: start; }
   .dl-kicker { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -188,7 +188,7 @@ const schema = [
   .h4 { font-size: 1.05rem; margin-bottom: 6px; }
   .steps { margin: 4px 0; padding-left: 1.3em; display: grid; gap: 16px; }
   .steps li > p { margin-bottom: 8px; }
-  .steps--plain { gap: 10px; max-width: 76ch; margin-bottom: 18px; }
+  .steps--plain { gap: 10px; max-width: 76ch; margin-block: 20px 18px; }
   .dl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 72px); }
   @media (max-width: 900px) { .dl-grid { grid-template-columns: 1fr; } }
   .dl-grid h2, #verify h2, #install h2, #windows h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); margin-bottom: 16px; }

@@ -45,7 +45,7 @@ Moving between sessions always goes through the login screen, and there is no
 automatic login, so each switch asks for your password once.
 
 Rime Shell detects which of the three desktops it runs on. If detection goes
-wrong, Settings, **Misc** lets you set it to Tiling, Scrolling or Floating.
+wrong, Settings, **Other settings** lets you set it to Tiling, Scrolling or Floating.
 
 ## Rime Tiling (Hyprland)
 
@@ -59,11 +59,10 @@ The default, and the session Rime Shell supports most fully.
 - Ten workspaces, plus a scratchpad (SUPER+S).
 - The tiling layout (dwindle, master, monocle or scrolling) shows in the top bar
   and can be cycled.
-- Window corners are kept in line with the rounded frame around the screen.
-- **Filter** in Quick Settings applies a screen shader, such as high contrast,
+- **Filter** in quick settings applies a screen shader, such as high contrast,
   grayscale or sepia.
 - Alt+Tab opens Rime's window switcher.
-- Recording a new shortcut by pressing it works in Settings, **Keybinds**.
+- Recording a new shortcut by pressing it works in Settings, **Shortcuts**.
 - Screenshots and recordings can pick a single window.
 
 ## Rime Scrolling (niri)
@@ -83,7 +82,7 @@ tile, recording a shortcut by pressing it, and window picking for screenshots.
 ## Rime Floating (labwc)
 
 - Windows float and have title bars, so the top bar reserves its full height.
-- The left of the top bar shows a dock of up to five pinned or running windows.
+- The top bar names the window you are in. Press the name for every open window.
 - Alt+Tab is labwc's own switcher, across every desktop.
 - SUPER with an arrow key moves a window to that edge of the screen;
   SUPER+SHIFT with an arrow key snaps it to that edge. SUPER+SHIFT+SPACE keeps a
@@ -116,9 +115,9 @@ The image-based edition does not have them.
 ## What is the same everywhere
 
 On Rime Tiling, Scrolling and Floating you get the top bar, the Dashboard, the notification and
-network panels, the volume and brightness display in the notch, the lock screen,
-the workspace indicator, idle inhibit (Caffeine), Night Light, screenshots and
-screen recording. Shortcuts are edited in one place, Settings, **Keybinds**, and
+network panels, the volume and brightness display in the bar, the lock screen,
+the workspace indicator, Keep awake, Night Light, screenshots and
+screen recording. Shortcuts are edited in one place, Settings, **Shortcuts**, and
 written for all three. See [Keyboard shortcuts](/docs/shortcuts).
 
 ## Rime Gaming Mode

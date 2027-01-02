@@ -22,7 +22,7 @@ await p.keyboard.type("rollback");
 await p.waitForTimeout(800); await shot("05-search");
 await p.keyboard.press("Escape"); await p.keyboard.press("Escape");
 await p.waitForTimeout(900);
-await p.tap(".frame-get");
+await p.tap(".frame-download");
 await p.waitForTimeout(200); await shot("06-pour-mid");
 await p.waitForTimeout(1000); await shot("07-pour-open");
 await p.keyboard.press("Escape"); await p.waitForTimeout(900);

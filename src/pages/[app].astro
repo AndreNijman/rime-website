@@ -42,13 +42,13 @@ const schema = [
 ];
 ---
 <Base title="Darkroom" description={description} schema={schema}>
-  <header class="container page-hero">
+  <header class="page-hero">
     <p class="eyebrow">Darkroom {latest.version}</p>
     <h1>A photo and video editor that opens your RAW files.</h1>
     <p class="lead">Darkroom runs on Android, Windows and Linux. It reads Lightroom presets and <code>.cube</code> LUTs, grades colour in layers, and never changes your original. It's free and open source. It's also early, so expect rough edges.</p>
   </header>
 
-  <section class="container dr-get" id="get" aria-label="Download Darkroom">
+  <section class="container-wide dr-get" id="get" aria-label="Download Darkroom">
     <ul class="dr-systems">
       {systems.map((s) => (
         <li>
@@ -77,7 +77,7 @@ const schema = [
     <figcaption class="caption">Darkroom on a computer, with the photo before and after its colour grade. Sample photos on this page: NASA.</figcaption>
   </figure>
 
-  <section class="container section-tight" id="notes" aria-labelledby="notes-h">
+  <section class="container-wide section-tight" id="notes" aria-labelledby="notes-h">
     <div class="split-2">
       <div>
         <h2 id="notes-h" class="h2s">New in {latest.version}</h2>
@@ -90,7 +90,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="container section-tight" id="does" aria-labelledby="does-h">
+  <section class="container-wide section-tight" id="does" aria-labelledby="does-h">
     <h2 id="does-h" class="h2s">What it does</h2>
     <dl class="dr-does">
       <div><dt>Files</dt><dd>RAW files from most cameras, DNG, JPEG, HEIC, AVIF, JPEG XL, PNG and TIFF, and most video files. Photos save as JPEG, AVIF, JPEG XL, PNG, TIFF or DNG. Video saves as H.264, 10-bit HEVC or ProRes 422 HQ.</dd></div>
@@ -104,7 +104,7 @@ const schema = [
     </dl>
   </section>
 
-  <section class="container section-tight" id="phone" aria-labelledby="phone-h">
+  <section class="container-wide section-tight" id="phone" aria-labelledby="phone-h">
     <div class="split-2 dr-phone">
       <div>
         <h2 id="phone-h" class="h2s">Every tool is on the phone too</h2>
@@ -121,7 +121,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="container section-tight" id="leaves" aria-labelledby="leaves-h">
+  <section class="container-wide section-tight" id="leaves" aria-labelledby="leaves-h">
     <div class="split-2">
       <h2 id="leaves-h" class="h2s">What leaves your device</h2>
       <ul class="facts">
@@ -133,7 +133,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="container section-tight" id="install" aria-labelledby="install-h">
+  <section class="container-wide section-tight" id="install" aria-labelledby="install-h">
     <h2 id="install-h" class="h2s">Installing and updating</h2>
     <dl class="dr-does">
       <div><dt>Android</dt><dd>
@@ -159,7 +159,7 @@ const schema = [
     )}
   </section>
 
-  <section class="container section-tight" id="not-yet" aria-labelledby="notyet-h">
+  <section class="container-wide section-tight" id="not-yet" aria-labelledby="notyet-h">
     <div class="split-2">
       <h2 id="notyet-h" class="h2s">What it can't do yet</h2>
       <ul class="facts">
@@ -172,7 +172,7 @@ const schema = [
   </section>
 
   {older.length > 0 && (
-    <section class="container section-tight" id="versions" aria-labelledby="versions-h">
+    <section class="container-wide section-tight" id="versions" aria-labelledby="versions-h">
       <h2 id="versions-h" class="h2s">Earlier versions</h2>
       <ul class="dr-versions">
         {older.map((r) => (
@@ -194,7 +194,7 @@ const schema = [
     </section>
   )}
 
-  <section class="container section-tight" id="source" aria-labelledby="source-h">
+  <section class="container-wide section-tight" id="source" aria-labelledby="source-h">
     <div class="split-2">
       <h2 id="source-h" class="h2s">Source</h2>
       <div class="stack">
@@ -206,18 +206,9 @@ const schema = [
 </Base>
 
 <style>
-  .page-hero { padding-top: calc(var(--notch-h) + clamp(40px, 6vw, 88px)); padding-bottom: clamp(24px, 3vw, 40px); display: grid; gap: 18px; }
-  .page-hero h1 { max-width: 19ch; }
-  .page-hero .lead { max-width: 62ch; }
-  .h2s { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); margin-bottom: 16px; }
   section.section-tight { border-top: 1px solid var(--rime-hairline); }
-  .split-2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
-  @media (max-width: 900px) { .split-2 { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
   .split-2 > div > p + p { margin-top: 12px; }
   .stack > * + * { margin-top: 14px; }
-  .facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-  .facts li { padding-left: 18px; position: relative; color: var(--rime-text-secondary); overflow-wrap: anywhere; }
-  .facts li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--rime-accent); }
   .dr-notes li { color: var(--rime-text-primary); }
 
   .dr-get { padding-bottom: clamp(32px, 4vw, 56px); }
@@ -259,7 +250,7 @@ const schema = [
   .dr-sums dt, .dr-old dt { color: var(--rime-text-secondary); }
   .dr-sums dd, .dr-old dd { margin: 0; overflow-wrap: anywhere; }
   .dr-versions { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rime-hairline); }
-  .dr-versions > li { border-bottom: 1px solid var(--rime-hairline); scroll-margin-top: calc(var(--notch-h) + 24px); }
+  .dr-versions > li { border-bottom: 1px solid var(--rime-hairline); scroll-margin-top: calc(var(--bar-h) + 24px); }
   .dr-v { font-weight: 600; font-variant-numeric: tabular-nums; min-width: 4.5em; }
   .dr-old { padding: 4px 0 22px; display: grid; gap: 14px; }
   .dr-oldfiles { display: flex; flex-wrap: wrap; gap: 4px 20px; }

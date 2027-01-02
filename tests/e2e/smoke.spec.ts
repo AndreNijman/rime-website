@@ -32,9 +32,10 @@ test("release JSON matches its page", async ({ request }) => {
   expect(j.id).toBe("2026.09.28.4");
   expect(j.notes).toBe("https://rimeos.com/updates/2026.09.28.4");
   // The newest record, read from content/updates rather than typed here:
-  // releases now arrive without anyone editing this file.
+  // releases now arrive without anyone editing this file. Maintenance builds
+  // have a page but are never the latest.
   const records = readdirSync("content/updates").map((d) => parse(readFileSync(`content/updates/${d}/release.yaml`, "utf8")));
-  const newest = records.sort((a, b) => +new Date(b.date) - +new Date(a.date))[0];
+  const newest = records.filter((r) => !r.maintenance && r.changes.length).sort((a, b) => +new Date(b.date) - +new Date(a.date))[0];
   const idx = await (await request.get("/updates/index.json")).json();
   expect(idx.latest).toBe(newest.id);
   const latest = await (await request.get(`/updates/${newest.id}.json`)).json();
