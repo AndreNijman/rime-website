@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2027.01.03. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2027.01.03.2"
+product: "rime"
+name: "Rime 2027.01.03.2"
+title: "The Camera app's new icon"
+date: "2027-01-02T19:09:39Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "2 changes, to Rime Shell."
+predecessor: "2027.01.03"
+provenance:
+  osRevision: "9ad31f13254706dae112dd20b68cb5653dc67c58"
+  shellRevision: "01ce5aaeeba14abc5e7e604973efe1f4258eb2b3"
+  imageDigest: null
+  nixManifest: "sha256:4f4dfd6e23e18ecc4344640c91ff8843fef93195991078e85f99ce3d3b6a6a11"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "the-camera-app-s-new-icon"
+  - "the-tasks-page-can-show-and-change-another-progr"
+changes:
+  - id: "the-camera-app-s-new-icon"
+    area: "shell"
+    kind: "new"
+    title: "The Camera app's new icon"
+    summary: "The Camera app has a new icon, and Darkroom has one in the same style on the phone."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/150"
+    breaking: false
+  - id: "the-tasks-page-can-show-and-change-another-progr"
+    area: "shell"
+    kind: "new"
+    title: "The Tasks page can show and change another program's tasks"
+    summary: "From rime-shell pull request #149."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/149"
+    breaking: false
+knownIssues: []
+rollback: null
