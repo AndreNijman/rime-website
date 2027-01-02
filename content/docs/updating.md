@@ -4,15 +4,15 @@ description: "What sudo rime update does, in order, every flag it takes, and wha
 section: "Use"
 order: 10
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/main.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/ops.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/README.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/trust-enforcement.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/update-channels.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/libexec/rime-boot-migrate"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/Containerfile.core"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/live-update.md"
-verified: "rime-os@865a3f478"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/main.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/ops.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/README.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/trust-enforcement.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/update-channels.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/libexec/rime-boot-migrate"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/Containerfile.core"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/live-update.md"
+verified: "rime-os@75e674950"
 ---
 
 ## The short version
@@ -60,6 +60,20 @@ tells you when there is one. It never installs one on its own.
 | `--pin RELEASE`, `--unpin` | Stay on one release, or follow the channel again. |
 | `--skip-firmware`, `--skip-flatpak` | Leave those out. |
 
+### From Settings
+
+**Settings → Updates → Update now** runs the same update in the background. It
+asks for an administrator's password in a window of its own, and you can close
+Settings while it works. The page shows how much is downloaded, how fast it goes
+and how long is left, then the steps after it. The bar shows a ring and a
+percentage beside the clock; press it to open the page. An update started in a
+terminal shows in both places too.
+
+Releases up to 2027.01.02.5, and the image-based edition, open a terminal on
+`sudo rime update` instead.
+
+### After it
+
 `rime live status` says what was switched over and what waits for a restart. To
 undo an update, use `sudo rime rollback`; `rime live apply` and
 `rime live rollback` belong to the image-based edition.
@@ -67,7 +81,7 @@ undo an update, use `sudo rime rollback`; `rime live apply` and
 The rest of this page describes the **image-based edition**, down to
 [How much it downloads](#how-much-it-downloads). On that edition `rime update`
 also performs the [move to NixOS](/docs/nixos), once the machine is on the newest
-image. That move is paused at the moment, so updates keep the edition you have.
+image.
 
 On a machine installed from an APEX-OS ISO (v2.1.0 or older) that has not
 taken its first update yet, the command is `apex`, and that first update needs
@@ -130,8 +144,7 @@ would be refused.
 4. **Records what is running**, so the next update can tell whether this one
    caused a problem.
 5. **Moves the machine to NixOS**, if no newer image is waiting and the machine
-   can move. The update then ends there. The move is paused at the moment, so this
-   step does nothing. See [The move to NixOS](/docs/nixos).
+   can move. The update then ends there. See [The move to NixOS](/docs/nixos).
 6. **Stages the new image** with `bootc upgrade`. A machine still following an
    `apex-os` tag moves to the `rime-os` name instead (see below).
 7. **Updates the rest:** the packages you added with `rime install`, then

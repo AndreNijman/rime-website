@@ -4,21 +4,21 @@ description: "Rime is built on NixOS now. What sudo rime update does to an older
 section: "Start"
 order: 15
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/libexec/rime-nixos-move"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/libexec/rime-migrate"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/nixos-move/nixos-move.json"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/nixos/bridge.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/nixos/update-client.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/nixos/fedora-defaults.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/nix/modules/security.nix"
-verified: "rime-os@865a3f478"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/libexec/rime-nixos-move"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/libexec/rime-migrate"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/nixos-move/nixos-move.json"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/nixos/bridge.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/nixos/update-client.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/nixos/fedora-defaults.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/nix/modules/security.nix"
+verified: "rime-os@75e674950"
 ---
 
 ## Two editions, for now
 
-> **The move is paused since 30 December 2026.** It could not finish on some
-> computers with an encrypted disk. Until it starts again, `sudo rime update`
-> keeps an older install up to date and does not move it.
+> **The move is on again since 2 January 2027.** It was paused on 30 December
+> because it could not finish on some computers with an encrypted disk. Release
+> 2027.01.02.4 has the fix.
 
 Rime began as a container image built on Fedora's bootc. It continues on a system
 built on **NixOS**. Until the move is over there are two editions:
@@ -26,8 +26,8 @@ built on **NixOS**. Until the move is over there are two editions:
 | | NixOS edition | Image-based edition |
 |---|---|---|
 | Built on | NixOS | Fedora, delivered with bootc |
-| Who has it | every machine that has moved | every new install, and every machine that has not moved |
-| Updates | yes | yes; an end date is announced at least 30 days before |
+| Who has it | every machine that has moved | every new install until its first updates, and every machine that cannot move |
+| Updates | yes | until 1 February 2027 |
 
 Rime Shell and the `rime` command are the same in both. You can tell which one a
 machine runs with:
@@ -41,7 +41,7 @@ installer has been published.
 
 ## How a machine moves
 
-This is how it works when it is not paused. You start it, by updating as usual:
+You start it, by updating as usual:
 
 ```sh
 sudo rime update
@@ -54,10 +54,12 @@ update and restart twice.
 
 The move downloads about 4.5 GB, builds the NixOS system beside the old one, and
 starts it at the next restart. It never begins on its own, only inside an update
-you typed. It waits for a later update if the laptop is on battery, if the
+you start. It waits for a later update if the laptop is on battery, if the
 battery is under 30 %, or if the machine is offline. A move that fails removes
 what it made, and the machine carries on as it was. That update then keeps the
-old system up to date, and the failed move is not tried again on its own.
+old system up to date, and the same move is not tried again on its own. A move
+that failed before the pause is tried once more, because 2027.01.02.4 moves
+machines to a newer NixOS system.
 
 To ask first, without changing anything:
 
@@ -78,10 +80,10 @@ usual ones:
 - **Secure Boot is on and Rime's key is not enrolled.** Enrol it, or turn Secure
   Boot off.
 
-A machine that cannot move keeps receiving image updates. They will end some time
-after the move starts again, and the date is announced at least 30 days before.
-The date given here earlier, 21 January 2027, no longer applies. `check` names
-what to clear until then.
+A machine that cannot move keeps receiving image updates until **1 February
+2027**. After that date no more images are published. To stay on Rime, clear what
+`check` names before then. The date given here earlier, 21 January 2027, no longer
+applies.
 
 ## What comes along
 

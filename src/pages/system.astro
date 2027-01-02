@@ -11,6 +11,7 @@ import { SITE } from "../data/site";
 import { latestRelease } from "../lib/releases";
 const latest = (await latestRelease())!;
 const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
+const updates = (p: string) => `${SITE.repos.os}/blob/${SITE.updatesAt}/${p}`;
 ---
 <Base title="System" description="Rime is one signed system: updates are staged beside the running one, the Shell moves with it, and you can go back. It runs on NixOS now, and an update moves older installs.">
   <header class="page-hero">
@@ -26,12 +27,12 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     <div class="split-2">
       <div>
         <h2 id="e-h">From an image to NixOS.</h2>
-        <p class="muted">Rime began as a container image on Fedora's bootc. In December 2026 <code>sudo rime update</code> began moving those machines to the NixOS edition, in place: your files, accounts, settings and Flatpaks come along, and the old system stays in the boot menu until you remove it. The move is paused for now, and machines on the image keep getting updates.</p>
+        <p class="muted">Rime began as a container image on Fedora's bootc. Now <code>sudo rime update</code> moves those machines to the NixOS edition, in place: your files, accounts, settings and Flatpaks come along, and the old system stays in the boot menu until you remove it. Machines that cannot move keep getting image updates until {SITE.imageEditionUntil}.</p>
       </div>
       <div class="stack">
         <CommandChip cmd="sudo rime migrate check" />
         <p class="small muted">Says whether this machine can move, and what is in the way if not. It changes nothing. <a href="/docs/nixos">The move to NixOS</a> lists what comes along, what doesn't, and how to go back.</p>
-        <Evidence links={[{ label: "rime-nixos-move", href: os("files/system/libexec/rime-nixos-move") }, { label: "nixos-move.json", href: os("files/system/nixos-move/nixos-move.json") }]}>
+        <Evidence links={[{ label: "rime-nixos-move", href: updates("files/system/libexec/rime-nixos-move") }, { label: "nixos-move.json", href: updates("files/system/nixos-move/nixos-move.json") }]}>
           The two editions share Rime Shell and the <code>rime</code> command. Where they behave differently, this page and the docs say which one they mean.
         </Evidence>
       </div>
@@ -43,6 +44,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
       <div>
         <h2 id="u-h">Updates are staged, not painted over the running system.</h2>
         <p class="muted">An update downloads the next release and writes it beside the one you are using. When it can, Rime Shell, Rime's own tools and services, and the Hyprland configuration switch over at once: they are checked once they run, and put back if a check fails. The kernel, drivers and system libraries wait for your next reboot, and <code>rime update</code> says which restart is needed. Rime looks for updates in the background and tells you, but installing one is always your decision.</p>
+        <p class="muted after">On NixOS you can also start one in Settings, Updates. It asks for your password and runs in the background, with the download's progress there and beside the clock. Releases up to 2027.01.02.5 open a terminal instead.</p>
       </div>
       <div class="stack">
         <CommandChip cmd="sudo rime update" />
@@ -52,7 +54,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
           <li>Writes the release beside the running one. The Shell is inside it. On NixOS only the parts that changed are downloaded.</li>
           <li>Updates the software you added, Flatpak apps and firmware. Each has a <code>--skip-…</code> flag.</li>
         </ol>
-        <Evidence links={[{ label: "rimed/rime/src/ops.rs", href: os("rimed/rime/src/ops.rs") }, { label: "docs/nixos/update-client.md", href: os("docs/nixos/update-client.md") }]}>
+        <Evidence links={[{ label: "rimed/rime/src/ops.rs", href: os("rimed/rime/src/ops.rs") }, { label: "docs/nixos/update-client.md", href: updates("docs/nixos/update-client.md") }]}>
           <code>rime update --check</code> reports what is available and installs nothing.
         </Evidence>
       </div>
@@ -232,6 +234,7 @@ const os = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
 </Base>
 
 <style>
+  .after { margin-top: 12px; }
   .page-toc { display: flex; flex-wrap: wrap; gap: 4px 20px; }
   .page-toc a { padding: 4px 0; text-decoration-color: rgb(242 242 242 / 0.45); text-decoration-thickness: 1px; text-underline-offset: 5px; }
   @media (hover: hover) { .page-toc a:hover { text-decoration-color: currentColor; } }
