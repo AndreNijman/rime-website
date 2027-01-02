@@ -4,10 +4,11 @@ description: "Download and check the offline USB installer, write it to a stick,
 section: "Start"
 order: 10
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/f57aba29a/docs/nixos/installer.md"
-  - "https://github.com/AndreNijman/rime-os/blob/f57aba29a/installer/rime-install-nixos.sh"
-  - "https://github.com/AndreNijman/rime-os/blob/f57aba29a/installer/rime-installer-gui"
-  - "https://github.com/AndreNijman/rime-os/blob/f57aba29a/nix/release/floors.nix"
+  - "https://github.com/AndreNijman/rime-os/blob/63e30b065/docs/nixos/installer.md"
+  - "https://github.com/AndreNijman/rime-os/blob/63e30b065/installer/rime-install-nixos.sh"
+  - "https://github.com/AndreNijman/rime-os/blob/63e30b065/installer/rime-installer-gui"
+  - "https://github.com/AndreNijman/rime-os/blob/63e30b065/installer/rime-installer-ended"
+  - "https://github.com/AndreNijman/rime-os/blob/63e30b065/nix/release/floors.nix"
   - "https://github.com/AndreNijman/rime-os/releases/tag/v2.1.0"
   - "https://github.com/AndreNijman/rime-os/blob/75e674950/README.md"
   - "https://github.com/AndreNijman/rime-os/blob/1672d059/installer/build-live-iso.sh"
@@ -174,7 +175,8 @@ The menu has three entries:
 | **Install Rime OS (safe graphics …)** | The screen goes black after the menu. |
 | **Install Rime OS (troubleshoot …)** | The stick is not found. It drops to a debug shell. |
 
-The graphical installer appears after 30 to 60 seconds.
+The graphical installer appears after 30 to 60 seconds. From a slow stick it can
+take a few minutes, and the screen says so.
 
 ## The installer, page by page
 
@@ -241,8 +243,22 @@ There may be no such file: the installer could fail to write it.
 ### If the install fails
 
 The last page says what failed and shows the end of the log. A photo of it is
-usually enough to diagnose the problem. **Try again** starts over. If the
-installer itself stops, the screen says so and how to open it again.
+usually enough to diagnose the problem. **Try again** starts over.
+
+If the installer itself stops before it has changed a disk, it starts again by
+itself, twice at most. After that, or if you close it, the screen says how far the
+install got and what you can type:
+
+- **Enter** opens the installer again. After a finished install it opens the last
+  page, with the recovery key if there is one.
+- **r**, then Enter, restarts the computer. Only after a finished install.
+- **c**, then Enter, gives a command line. `exit` goes back.
+
+What an unfinished install leaves behind can't be used. Open the installer and
+install again.
+
+If the installer keeps stopping, try another USB port on the computer itself, then
+another stick. To look closer:
 
 - Ctrl+Alt+F2 gives a login prompt: user `root`, password `rime`. That
   password belongs to the live installer only, never to the installed system.

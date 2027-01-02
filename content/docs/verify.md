@@ -11,7 +11,7 @@ sources:
   - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/trust/enforcement.conf"
   - "https://github.com/AndreNijman/rime-os/blob/75e674950/Containerfile.core"
   - "https://github.com/AndreNijman/rime-os/blob/75e674950/README.md"
-  - "https://github.com/AndreNijman/rime-os/blob/f57aba29a/docs/nixos/installer.md"
+  - "https://github.com/AndreNijman/rime-os/blob/63e30b065/docs/nixos/installer.md"
 verified: "rime-os@75e674950"
 ---
 
