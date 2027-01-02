@@ -152,7 +152,7 @@ const schema = [
         <p>Without FUSE, put <code>APPIMAGE_EXTRACT_AND_RUN=1</code> in front of the command. When there is a new version the file replaces itself, and the next start is the new one.</p>
       </dd></div>
     </dl>
-    <p class="small muted dr-after">Updates never come over a phone's paid connection. If you'd rather decide each time, turn off updating by itself in the app; it then tells you about a new version and waits. Before it installs anything, Darkroom checks the list of versions against its signature and the file against its size and SHA-256.</p>
+    <p class="small muted dr-after">On a phone's paid connection nothing is fetched until you press Update. If you'd rather decide every time, choose “When I press” under updates in the app. A copy installed with Nix, or one you built yourself, only tells you what is new. Before it installs anything, Darkroom checks the list of versions against its signature and the file against its size and SHA-256.</p>
     {sums.length > 0 && (
       <details class="dr-sums">
         <summary>SHA-256 of each download</summary>
