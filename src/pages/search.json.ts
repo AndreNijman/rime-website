@@ -3,6 +3,7 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { listedReleases } from "../lib/releases";
+import { darkroomReleases, hasDarkroom } from "../lib/darkroom";
 const PAGES = [
   { title: "Rime", url: "/", text: "A Linux system that moves as one. One signed image that updates in one step and can go back, a fluid shell coloured by your wallpaper, sandboxed coding agents.", tags: "home overview" },
   { title: "Why Rime", url: "/why", text: "What Rime puts together, how it compares with Fedora Atomic, Universal Blue, Bazzite, NixOS, openSUSE, Ubuntu, CachyOS and SteamOS, and where Rime is still young.", tags: "compare comparison distro distribution alternative fedora silverblue bazzite nixos ubuntu cachyos arch why" },
@@ -17,6 +18,7 @@ const PAGES = [
   { title: "Source", url: "/source", text: "Repositories, licences, third-party code, how this site is built from the Shell's own files.", tags: "github licence license mit apache" },
   { title: "Brand", url: "/brand", text: "The name, the Drift mark, Rime Blue, the wordmark and the logo files.", tags: "logo mark name drift wordmark colour" },
   { title: "Journal", url: "/journal", text: "Engineering notes.", tags: "blog posts" },
+  ...(hasDarkroom ? [{ title: "Darkroom", url: "/darkroom", text: `Photo and video editor for Android, Windows and Linux. RAW files, Lightroom presets, LUTs, colour grading, masks, denoise. ${darkroomReleases[0].notes.join(" ")}`, tags: "photo photos video editor raw lightroom preset lut apk appimage app download" }] : []),
 ];
 export const GET: APIRoute = async () => {
   const docs = await getCollection("docs");

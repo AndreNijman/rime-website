@@ -1,0 +1,20 @@
+{
+  "desktop": {
+    "width": 1440,
+    "height": 900,
+    "src": "/media/darkroom/desktop.e897594873.1600.jpg",
+    "avif": "/media/darkroom/desktop.e897594873.960.avif 960w, /media/darkroom/desktop.e897594873.1600.avif 1600w, /media/darkroom/desktop.e897594873.2880.avif 2880w"
+  },
+  "phone-grade": {
+    "width": 411,
+    "height": 860,
+    "src": "/media/darkroom/phone-grade.ab985a88af.822.jpg",
+    "avif": "/media/darkroom/phone-grade.ab985a88af.411.avif 411w, /media/darkroom/phone-grade.ab985a88af.822.avif 822w"
+  },
+  "phone-light": {
+    "width": 411,
+    "height": 860,
+    "src": "/media/darkroom/phone-light.4276b6d0e4.822.jpg",
+    "avif": "/media/darkroom/phone-light.4276b6d0e4.411.avif 411w, /media/darkroom/phone-light.4276b6d0e4.822.avif 822w"
+  }
+}
