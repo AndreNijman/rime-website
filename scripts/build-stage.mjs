@@ -12,9 +12,8 @@
 //   public/media/shell/<variant>/…   content-hashed clips and stills
 //   src/data/stage.json               what ProductStage and stage.ts read
 //
-// Stills are AVIF at four widths plus one JPEG for browsers without AVIF. The
-// Reduce Motion variants share their full-motion twin's stills: a desktop at
-// rest looks the same either way.
+// Stills are AVIF at four widths plus one JPEG for browsers without AVIF: the
+// resting desktop, and the panels a page shows settled (STILLS).
 // ─────────────────────────────────────────────────────────────────────────────
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -28,6 +27,7 @@ if (!work) { console.error("usage: build-stage.mjs WORK_DIR"); process.exit(2); 
 const clipsDir = join(work, "clips");
 const OUT = join(ROOT, "public/media/shell");
 const WIDTHS = [1280, 1920, 2560, 3840];
+const STILLS = ["dashboard", "quick", "agents"];
 
 const hash = (buf) => createHash("sha256").update(buf).digest("hex").slice(0, 10);
 
@@ -64,20 +64,13 @@ for (const v of variants) {
   const dest = join(OUT, v);
   mkdirSync(dest, { recursive: true });
   const rel = (f) => `/media/shell/${v}/${f}`;
-  const entry = { scene: m.scene, scheme: m.scheme, reduced: m.reduced, clips: {} };
+  const entry = { scene: m.scene, scheme: m.scheme, clips: {} };
 
-  if (!m.reduced) {
-    const r = await still(join(dir, "rest.png"), dest, "rest");
-    entry.rest = { avif: r.avif.map((x) => ({ w: x.w, src: rel(x.src) })), jpg: rel(r.jpg) };
-    // The settled Dashboard and Agent Center: what a stage shows without JavaScript.
-    for (const name of ["dashboard", "agents"])
-      if (existsSync(join(dir, `${name}.png`))) {
-        const d = await still(join(dir, `${name}.png`), dest, name);
-        entry[name] = { avif: d.avif.map((x) => ({ w: x.w, src: rel(x.src) })), jpg: rel(d.jpg) };
-      }
-  } else {
-    entry.restFrom = v.replace(/-reduced$/, "");
-  }
+  for (const name of ["rest", ...STILLS])
+    if (existsSync(join(dir, `${name}.png`))) {
+      const d = await still(join(dir, `${name}.png`), dest, name);
+      entry[name] = { avif: d.avif.map((x) => ({ w: x.w, src: rel(x.src) })), jpg: rel(d.jpg) };
+    }
 
   for (const [name, c] of Object.entries(m.clips)) {
     const out = {};
@@ -99,9 +92,6 @@ manifest.shell = shell;
 manifest.size = [3840, 2400];
 manifest.logical = [1920, 1200];
 manifest.recording = { dilation: speed, fps: 60 };
-for (const v of Object.values(manifest.variants)) if (v.restFrom) {
-  if (!manifest.variants[v.restFrom]?.rest) throw new Error(`no stills for ${v.restFrom}`);
-}
 for (const v of readdirSync(OUT)) {
   if (!variants.includes(v)) { rmSync(join(OUT, v), { recursive: true, force: true }); continue; }
   for (const f of readdirSync(join(OUT, v))) if (!published.has(join(OUT, v, f))) rmSync(join(OUT, v, f));

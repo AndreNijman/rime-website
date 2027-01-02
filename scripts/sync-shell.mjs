@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // ─── sync-shell.mjs ──────────────────────────────────────────────────────────
 // The website does not have its own motion system, colour roles or fluid
-// geometry. It runs Rime Shell's: the four pure-JS files below, copied byte for
+// geometry. It runs Rime Shell's: the pure-JS files below, copied byte for
 // byte from a pinned rime-shell revision into src/vendor/rime-shell/, each with
 // a generated ESM shim beside it (the originals end in a `module.exports`
 // guard, which is dead code in a browser module).
@@ -37,8 +37,8 @@ const FILES = {
     "CURVES", "speedScale", "spatial", "effect", "legacyDuration", "ease",
   ],
   "src/theme/spring.js": ["step", "atRest", "settleTime"],
-  "src/theme/roles.js": ["rgb", "mix", "channel", "luminance", "contrast", "TARGETS", "hover", "pressed", "resolve"],
-  "src/shapes/fluid/geometry.js": null, // read from its own module.exports block
+  "src/theme/roles.js": ["rgb", "mix", "channel", "luminance", "contrast", "TARGETS", "hover", "pressed", "resolve", "BLACK", "hex"],
+  "src/bar/plates.js": null, // read from its own module.exports block
 };
 
 const args = process.argv.slice(2);

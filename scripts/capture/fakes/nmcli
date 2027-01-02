@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# fakes/nmcli — NetworkManager's command, for the recordings: the questions the
+# shell's bar and panels ask about the Wi-Fi card, answered here; everything
+# else by rime-shell's own tests/lib/fake-nmcli, which changes nothing.
+case "$*" in
+    "-g DEVICE,TYPE dev"*)             echo "wlan0:wifi" ;;
+    "-t -f TYPE device"*)              echo "wifi" ;;
+    "-t -f TYPE,STATE dev"*)           echo "wifi:connected" ;;
+    "-t -f ACTIVE,SSID dev wifi"*)     printf '%s\n' "yes:HomeNet" "no:Cafe Corner" ;;
+    *) exec "$SHELL_ROOT/tests/lib/fake-nmcli" "$@" ;;
+esac

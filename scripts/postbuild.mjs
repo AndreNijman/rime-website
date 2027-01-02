@@ -61,11 +61,13 @@ writeFileSync(join(DIST, ".well-known/security.txt"), [
   "",
 ].join("\n"));
 
-// ── social cards (spec §17.2): the mark, the title, the default scene's field ─
+// ── social cards (spec §17.2): the mark, the title, the wallpaper ──
 const scenes = JSON.parse(readFileSync(join(ROOT, "src/data/scenes.json"), "utf8"));
 const def = scenes.scenes.find((s) => s.default);
-const roles = def.dark.roles;
-const field = join(ROOT, "public", def.dark.field.src);
+// The default wallpaper, with its empty sky behind the words and the bird beside
+// them, under the shade the site's own page tops use and a little more.
+const INK = "#f2f2f2", SHADE = def.shade.strength + 0.1;
+const photo = await sharp(join(ROOT, "public", def.image.sources.jpg.at(-1).src)).resize(1640).extract({ left: 0, top: 250, width: 1200, height: 630 }).toBuffer();
 // The mark's geometry has one home, src/brand/mark.ts.
 const markSrc = readFileSync(join(ROOT, "src/brand/mark.ts"), "utf8");
 const MARK = /\n  path:\s*"([^"]+)"/.exec(markSrc)?.[1];
@@ -78,7 +80,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 // (CI's runners had no Noto Sans) run the headline off the card, and a fourth
 // line was silently dropped. Nothing is cut: the type steps down until every
 // word fits, and a title that still cannot fit fails the build.
-const TITLE_X = 84, TITLE_MAX_W = 1200 - 2 * TITLE_X, TITLE_TOP = 340, TITLE_FOOT = 500;
+const TITLE_X = 84, TITLE_MAX_W = 560, TITLE_TOP = 290, TITLE_FOOT = 510;
 const titleText = (s, size, x, y, fill) =>
   `<text x="${x}" y="${y}" font-family="Noto Sans, sans-serif" font-weight="600" font-size="${size}" letter-spacing="${(-2 * size / 76).toFixed(2)}" fill="${fill}">${esc(s)}</text>`;
 const widths = new Map();
@@ -102,7 +104,7 @@ async function wrapMeasured(text, size) {
   return lines;
 }
 async function layoutTitle(text) {
-  for (const size of [76, 68, 60, 54, 48, 42]) {
+  for (const size of [72, 64, 58, 52, 46, 40, 36]) {
     const lines = await wrapMeasured(text, size);
     const step = Math.round(size * 1.1);
     const fits = (await Promise.all(lines.map((l) => lineWidth(l, size)))).every((w) => w <= TITLE_MAX_W);
@@ -115,18 +117,15 @@ async function card(out, kicker, title) {
   if (!layout) { fail(`social card ${rel(out)}: "${title}" does not fit the card at any size`); return; }
   const { size, step, lines } = layout;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-    <rect width="1200" height="630" fill="${roles.surfaceBase}"/>
-    <g transform="translate(88 92) scale(${(MARK_CARD_H / MARK_H).toFixed(4)})"><path d="${MARK}" fill="${roles.accent}"/></g>
-    <text x="88" y="250" font-family="JetBrains Mono, monospace" font-size="30" fill="${roles.accentText}">${esc(kicker)}</text>
-    ${lines.map((l, i) => titleText(l, size, TITLE_X, TITLE_TOP + i * step, roles.textPrimary)).join("")}
-    <text x="88" y="570" font-family="Noto Sans, sans-serif" font-size="28" fill="${roles.textSecondary}">rimeos.com</text>
+    <defs><linearGradient id="g"><stop offset="0.5" stop-opacity="${SHADE}"/><stop offset="0.8" stop-opacity="0"/></linearGradient></defs>
+    <rect width="1200" height="630" fill="url(#g)"/>
+    <g transform="translate(${TITLE_X} 72) scale(${(MARK_CARD_H / MARK_H).toFixed(4)})"><path d="${MARK}" fill="${INK}"/></g>
+    <text x="${TITLE_X}" y="196" font-family="Noto Sans, sans-serif" font-size="28" fill="${INK}">${esc(kicker)}</text>
+    ${lines.map((l, i) => titleText(l, size, TITLE_X, TITLE_TOP + i * step, INK)).join("")}
+    <text x="${TITLE_X}" y="576" font-family="Noto Sans, sans-serif" font-size="26" fill="${INK}">rimeos.com</text>
   </svg>`;
-  const bg = await sharp(field).resize(1200, 630, { fit: "cover" }).blur(30).toBuffer();
-  const overlay = await sharp(Buffer.from(svg)).png().toBuffer();
-  const base = await sharp(bg).composite([{ input: Buffer.from(`<svg width="1200" height="630"><rect width="1200" height="630" fill="${roles.surfaceBase}" fill-opacity="0.55"/></svg>`) }]).png().toBuffer();
   mkdirSync(dirname(out), { recursive: true });
-  // The field pre-blend already clears 7:1 for text; the card darkens it further.
-  await sharp(base).composite([{ input: overlay }]).png({ compressionLevel: 9 }).toFile(out);
+  await sharp(photo).composite([{ input: await sharp(Buffer.from(svg)).png().toBuffer() }]).png({ compressionLevel: 9 }).toFile(out);
 }
 // The site's own tagline (src/data/site.ts), so the card says what the page says.
 const tagline = /tagline:\s*"([^"]+)"/.exec(readFileSync(join(ROOT, "src/data/site.ts"), "utf8"))[1];

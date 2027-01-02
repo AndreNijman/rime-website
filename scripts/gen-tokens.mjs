@@ -14,6 +14,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as M from "../src/vendor/rime-shell/motion.mjs";
 import { T1 } from "../src/geometry/theme.mjs";
+import { SIZES } from "../src/geometry/bar.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "src/styles/generated/motion.css");
@@ -36,8 +37,7 @@ function durations(reduced, off) {
 }
 const curves = Object.entries(M.CURVES).map(([k, c]) => `  --ease-${kebab(k)}: cubic-bezier(${c.slice(0, 4).join(", ")});`).join("\n");
 const geo = [
-  `  --notch-h: ${T1.notchHeight}px;`, `  --strip: ${T1.borderWidth}px;`, `  --notch-shoulder: ${T1.notchShoulder}px;`,
-  `  --notch-bottom: ${T1.notchBottom}px;`, `  --radius-s: ${T1.radiusS}px;`, `  --radius-m: ${T1.radiusM}px;`,
+  `  --bar-h: ${SIZES.wide.h}px;`, `  --radius-s: ${T1.radiusS}px;`, `  --radius-m: ${T1.radiusM}px;`,
   `  --radius-l: ${T1.radiusL}px;`, `  --radius-xl: ${T1.radiusXL}px;`,
 ].join("\n");
 
@@ -49,6 +49,7 @@ ${durations(false, false)}
 ${curves}
 ${geo}
 }
+@media (max-width: 760px) { :root { --bar-h: ${SIZES.phone.h}px; } }
 :root[data-motion="reduced"] {
 ${durations(true, false)}
 }

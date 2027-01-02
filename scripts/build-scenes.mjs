@@ -2,7 +2,7 @@
 // ─── build-scenes.mjs ────────────────────────────────────────────────────────
 // Wallpaper → matugen → Rime Shell roles → web tokens, for every published
 // scene in content/wallpapers.json. Also the responsive wallpaper images and
-// each scene's Light Field (spec §2.3, §2.4, §14.3).
+// how much each has to be shaded under a page's headline.
 //
 //   node scripts/build-scenes.mjs            regenerate everything (needs matugen)
 //   node scripts/build-scenes.mjs --check    regenerate palettes and diff them
@@ -16,8 +16,9 @@
 //     matugen image <wall> --source-color-index 0 --type scheme-content -m <mode> --dry-run -j hex
 //
 // mapped as src/config/rime-shell-colors.json.example maps it, then resolved by
-// the Shell's own roles.js. Before any of that, this script regenerates the
-// Rime default wallpaper and compares it with that fixture: if the pipeline no
+// the Shell's own roles.js, on pure black in every dark scheme as the Shell's
+// ColorLoader.qml does. Before any of that, this script runs the Rime City
+// wallpaper and compares it with that fixture: if the pipeline no
 // longer reproduces what the Shell's tests pin, nothing is written.
 //
 // GATE: a published palette whose roles miss WCAG AA where the site uses them
@@ -41,7 +42,7 @@ const MEDIA = join(ROOT, "public/media/scenes");
 const SHELL_REF = JSON.parse(readFileSync(join(ROOT, "src/vendor/rime-shell/SOURCE.json"), "utf8")).ref;
 const CHECK = process.argv.includes("--check");
 
-// The fixture the Shell's own tests pin for its default wallpaper.
+// The fixture the Shell's own tests pin, made from the city photograph.
 const FIXTURE = {
   dark:  { background: "#121315", active: "#b2c8ec", text: "#e3e2e5", subtext: "#c4c6ce", border: "#44474d", iconFont: "#061f3b" },
   light: { background: "#faf9fb", active: "#000613", text: "#1b1c1e", subtext: "#44474d", border: "#c4c6ce", iconFont: "#061f3b" },
@@ -86,7 +87,10 @@ const CHECKS = [
 ];
 
 function resolveScheme(src) {
-  const { roles, fired } = Roles.resolve({ background: hexToRgb(src.background), active: hexToRgb(src.active), text: hexToRgb(src.text) });
+  // ColorLoader.qml _defaultBackground: a dark palette's background is pure
+  // black whatever the wallpaper; a light one keeps its own.
+  const background = Roles.luminance(hexToRgb(src.background)) < 0.18 ? Roles.BLACK.background : src.background;
+  const { roles, fired } = Roles.resolve({ background: hexToRgb(background), active: hexToRgb(src.active), text: hexToRgb(src.text) });
   const r = { ...roles };
   r.hover = Roles.hover(roles.surfaceBase, roles.textPrimary);
   r.pressed = Roles.pressed(roles.surfaceBase, roles.textPrimary);
@@ -114,7 +118,7 @@ async function responsive(id, file, hash) {
       const dest = join(MEDIA, name);
       if (!existsSync(dest)) {
         let p = sharp(file).resize({ width: w });
-        p = fmt === "avif" ? p.avif({ quality: 52, effort: 4 }) : fmt === "webp" ? p.webp({ quality: 76 }) : p.jpeg({ quality: 80, mozjpeg: true, progressive: true });
+        p = fmt === "avif" ? p.avif({ quality: 80, effort: 5, chromaSubsampling: "4:4:4" }) : fmt === "webp" ? p.webp({ quality: 76 }) : p.jpeg({ quality: 80, mozjpeg: true, progressive: true });
         await p.toFile(dest);
       }
       out.sources[fmt].push({ w, src: `/media/scenes/${name}` });
@@ -126,30 +130,34 @@ async function responsive(id, file, hash) {
   return out;
 }
 
-// The Light Field: the wallpaper's light, pulled toward the page's own base
-// surface just far enough that primary text on it still clears the Shell's
-// 7:1 target at its worst pixel. The strength is SOLVED, not chosen.
-async function lightField(id, file, hash, scheme, roles) {
-  // 320 × 180, pre-blurred, so it can be drawn full-screen with no runtime
-  // filter: the page composites it once and scrolls over it.
-  const { data, info } = await sharp(file).resize(320, 180, { fit: "cover" }).blur(14).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  const base = hexToRgb(roles.surfaceBase), text = hexToRgb(roles.textPrimary);
-  let k = 0.3, worst = 0, buf;
-  for (; k <= 0.96; k = Math.round((k + 0.02) * 100) / 100) {
-    buf = Buffer.alloc(data.length);
-    worst = Infinity;
-    for (let i = 0; i < data.length; i += 3) {
-      const px = { r: data[i] / 255, g: data[i + 1] / 255, b: data[i + 2] / 255 };
-      const m = Roles.mix(px, base, k);
-      buf[i] = Math.round(m.r * 255); buf[i + 1] = Math.round(m.g * 255); buf[i + 2] = Math.round(m.b * 255);
-      worst = Math.min(worst, Roles.contrast(text, m));
-    }
-    if (worst >= 7.0) break;
+// The shade: how much black lies over the part of the photograph a headline and
+// its first paragraph stand on, so that the bar's light ink keeps WCAG AA for
+// body text there. SOLVED from the picture (its lightest 2 % in the left half
+// and the upper half), not chosen.
+const INK = hexToRgb(Roles.BLACK.text);
+/** The colour of the picture where a phone's page top lets it fade out above the subject (18 to 30 % down). */
+async function skyOf(file) {
+  const { width, height } = await sharp(file).metadata();
+  const top = Math.round(height * 0.18), strip = { left: Math.round(width * 0.35), top, width: Math.round(width * 0.35), height: Math.round(height * 0.12) };
+  const { channels } = await sharp(await sharp(file).extract(strip).toBuffer()).stats();
+  return "#" + channels.slice(0, 3).map((c) => Math.round(c.mean).toString(16).padStart(2, "0")).join("");
+}
+
+async function shadeFor(id, file) {
+  const { data, info } = await sharp(file).resize(320, 200, { fit: "cover" }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const px = [];
+  for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) {
+    if (x > info.width * 0.55 && y > info.height * 0.55) continue;
+    const i = (y * info.width + x) * 3;
+    px.push({ r: data[i] / 255, g: data[i + 1] / 255, b: data[i + 2] / 255 });
   }
-  if (worst < 7.0) throw new Error(`${id}/${scheme}: no Light Field strength keeps text at 7:1 (best ${worst.toFixed(2)})`);
-  const name = `${id}.${hash}.field-${scheme}.webp`;
-  await sharp(buf, { raw: { width: info.width, height: info.height, channels: 3 } }).webp({ quality: 82 }).toFile(join(MEDIA, name));
-  return { src: `/media/scenes/${name}`, strength: k, worstTextContrast: Math.round(worst * 100) / 100 };
+  px.sort((a, b) => Roles.luminance(b) - Roles.luminance(a));
+  const bright = px[Math.floor(px.length * 0.02)], black = { r: 0, g: 0, b: 0 };
+  for (let k = 0; k <= 0.9; k = Math.round((k + 0.01) * 100) / 100) {
+    const ratio = Roles.contrast(INK, Roles.mix(bright, black, k));
+    if (ratio >= 4.6) return { strength: k, textContrast: Math.round(ratio * 100) / 100 };
+  }
+  throw new Error(`${id}: no shade keeps the headline's ink at 4.5:1`);
 }
 
 // ── run ──────────────────────────────────────────────────────────────────────
@@ -161,14 +169,14 @@ if (!matugenVersion) {
 
 // Truth check first: the pipeline must reproduce the Shell's pinned fixture.
 for (const mode of ["dark", "light"]) {
-  const got = matugen(join(WALLS, "rime-wallpaper-default.jpg"), mode);
+  const got = matugen(join(WALLS, "rime-city.jpg"), mode);
   for (const k of Object.keys(FIXTURE[mode]))
     if (got[k] !== FIXTURE[mode][k]) {
       console.error(`✗ ${mode}.${k}: matugen gave ${got[k]}, the Shell's fixture pins ${FIXTURE[mode][k]} — refusing to write palettes`);
       process.exit(1);
     }
 }
-console.log(`✓ reproduces rime-shell's palettes-matugen-4.2.0 fixture for the default wallpaper (${matugenVersion})`);
+console.log(`✓ reproduces rime-shell's palettes-matugen-4.2.0 fixture for the city wallpaper (${matugenVersion})`);
 
 mkdirSync(MEDIA, { recursive: true });
 mkdirSync(dirname(OUT_JSON), { recursive: true });
@@ -193,7 +201,8 @@ for (const w of MANIFEST.wallpapers.filter((w) => w.publish)) {
   }
   if (!CHECK) {
     scene.image = await responsive(w.id, file, hash);
-    for (const mode of ["dark", "light"]) scene[mode].field = await lightField(w.id, file, hash, mode, scene[mode].roles);
+    scene.shade = await shadeFor(w.id, file);
+    scene.sky = await skyOf(file);
   }
   scenes.push(scene);
 }
@@ -220,7 +229,7 @@ if (CHECK) {
 }
 
 // Drop media no scene references any more.
-const keep = new Set(scenes.flatMap((s) => [...Object.values(s.image.sources).flat().map((x) => x.src), s.dark.field.src, s.light.field.src]).map((p) => p.split("/").pop()));
+const keep = new Set(scenes.flatMap((s) => [...Object.values(s.image.sources).flat().map((x) => x.src)]).map((p) => p.split("/").pop()));
 for (const f of readdirSync(MEDIA)) if (!keep.has(f)) rmSync(join(MEDIA, f));
 
 writeFileSync(OUT_JSON, JSON.stringify({ generator, scenes }, null, 2) + "\n");
@@ -238,14 +247,20 @@ const block = (s, mode) => [
   `  --rime-src-subtext: ${s[mode].source.subtext};`,
   `  --rime-src-border: ${s[mode].source.border};`,
   `  --rime-src-icon: ${s[mode].source.iconFont};`,
-  `  --rime-field: url("${s[mode].field.src}");`,
   `  color-scheme: ${mode};`,
 ].join("\n");
+// The photograph behind the top of every page (global.css .page-wall): one size
+// for phones, one for everything else, in AVIF with a JPEG behind it.
+const wall = (s) => {
+  const at = (fmt, w) => (s.image.sources[fmt].find((x) => x.w >= w) ?? s.image.sources[fmt].at(-1)).src;
+  const set = (w) => `image-set(url("${at("avif", w)}") type("image/avif"), url("${at("jpg", w)}") type("image/jpeg"))`;
+  return `  --rime-wall: ${set(2560)};\n  --rime-wall-phone: ${set(1920)};\n  --rime-shade: ${s.shade.strength};\n  --rime-sky: ${s.sky};`;
+};
 let css = `/* GENERATED by scripts/build-scenes.mjs from content/wallpapers.json — do not edit.\n` +
   ` * matugen ${matugenVersion}; roles: rime-shell roles.js @ ${SHELL_REF.slice(0, 8)}. */\n`;
 for (const s of scenes) {
   const sel = (extra) => `${extra}[data-palette="${s.id}"]`;
-  css += `\n${s.default ? ":root,\n" : ""}${sel("")} {\n${block(s, "dark")}\n}\n`;
+  css += `\n${s.default ? ":root,\n" : ""}${sel("")} {\n${wall(s)}\n${block(s, "dark")}\n}\n`;
   css += `:root[data-scheme="light"]${sel("")},\n:root[data-scheme="light"] ${sel("")}${s.default ? `,\n:root[data-scheme="light"]:not([data-palette])` : ""} {\n${block(s, "light")}\n}\n`;
   css += `@media (prefers-color-scheme: light) {\n  :root[data-scheme="auto"]${sel("")},\n  :root[data-scheme="auto"] ${sel("")}${s.default ? `,\n  :root[data-scheme="auto"]:not([data-palette])` : ""} {\n${block(s, "light").replace(/^/gm, "  ")}\n  }\n}\n`;
 }
