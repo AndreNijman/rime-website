@@ -13,6 +13,8 @@ name: Deploy rimeos.com
 #     wins; a pull request's "## Release note" section gives its words);
 #   · written records are kept on the `release-records` branch, so each is
 #     written once, and the protected main is never pushed to;
+#   · Darkroom's list of versions is read the same way (scripts/sync-darkroom.mjs),
+#     so a new version of the app, with its notes, is on /darkroom by itself;
 #   · the same build and gates as CI, then wrangler, then the new pages are
 #     checked live.
 #
@@ -66,13 +68,18 @@ jobs:
         id: live
         run: node scripts/sync-releases.mjs --check-live
 
+      - name: Is every Darkroom version on rimeos.com?
+        id: darkroom
+        run: node scripts/sync-darkroom.mjs --check-live
+
       - name: Decide
         id: go
         env:
           EVENT: ${{ github.event_name }}
           MISSING: ${{ steps.live.outputs.missing }}
+          DARKROOM: ${{ steps.darkroom.outputs.stale }}
         run: |
-          if [ "$EVENT" != schedule ] || [ -n "$MISSING" ]; then
+          if [ "$EVENT" != schedule ] || [ -n "$MISSING" ] || [ "$DARKROOM" = true ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
@@ -83,6 +90,10 @@ jobs:
         id: sync
         if: steps.go.outputs.run == 'true'
         run: node scripts/sync-releases.mjs
+
+      - name: Bring in Darkroom's list of versions
+        if: steps.go.outputs.run == 'true'
+        run: node scripts/sync-darkroom.mjs
 
       - name: Unit tests
         if: steps.go.outputs.run == 'true'
