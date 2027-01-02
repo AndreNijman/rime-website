@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2027.01.03.2. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2027.01.03.3"
+product: "rime"
+name: "Rime 2027.01.03.3"
+title: "Let a laptop left alone on battery go to sleep"
+date: "2027-01-02T21:17:50Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "2 changes, to the system and Rime Shell."
+predecessor: "2027.01.03.2"
+provenance:
+  osRevision: "96eb93e6e631f755204b7428c921119e6127b9ba"
+  shellRevision: "fea46581417f2b385a8f6dd58f84f570b8bd4f25"
+  imageDigest: null
+  nixManifest: "sha256:71c8d2a357b10ea2d26cc79b0a19e2c9fb8c31ebb121057e3fbd68fba556f694"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "nix-builds-give-way-to-the-desktop-and-idle-lapt"
+  - "let-a-laptop-left-alone-on-battery-go-to-sleep"
+changes:
+  - id: "nix-builds-give-way-to-the-desktop-and-idle-lapt"
+    area: "system"
+    kind: "improved"
+    title: "Nix builds give way to the desktop, and idle laptops sleep on battery"
+    summary: "Building apps and updates in the background now gives way to what you are doing, so the desktop stays more responsive. A laptop left alone on battery goes to sleep after 15 minutes."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/353"
+    breaking: false
+  - id: "let-a-laptop-left-alone-on-battery-go-to-sleep"
+    area: "shell"
+    kind: "fixed"
+    title: "Let a laptop left alone on battery go to sleep"
+    summary: "A laptop left alone on battery now goes to sleep after 15 minutes, as it was always meant to. It stays awake while plugged in, while Caffeine is on or while an agent is working."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/151"
+    breaking: false
+knownIssues: []
+rollback: null
