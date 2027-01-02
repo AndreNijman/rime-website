@@ -221,9 +221,8 @@ publishing: `gh workflow run deploy.yml -R AndreNijman/rime-website`.
   picture of the window, so the divider and the filmstrip work. Those photos
   (`lanterns`, `plane`) are before and after an edit in Darkroom, in the same
   3:2 crop. The lantern photo is Andre Nijman's; the plane is Evelyn's, and the credit
-  under the window has to stay with it. The phone pictures show public domain photos from NASA
-  (images.nasa.gov: KSC-20190925-PH-GEB01_0003, 0006, 0008, 0009 and 0010,
-  KSC-2009-1988, KSC-2009-2851).
+  under the window has to stay with it. The phone pictures
+  hold the lantern photo too.
 
 ## Gates
 
