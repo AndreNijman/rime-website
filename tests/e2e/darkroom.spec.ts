@@ -23,6 +23,7 @@ test.describe("darkroom", () => {
     await expect(old.getByText(feed.releases[1].notes[0])).toBeHidden();
     await old.locator("summary").click();
     await expect(old.getByText(feed.releases[1].notes[0])).toBeVisible();
+    await expect(old.getByText(feed.releases[1].files[0].sha256).first()).toBeVisible();
     await expect(old.locator(`a[href="${feed.releases[1].files[0].url}"]`)).toBeVisible();
   });
   test("the rest of the site leads there", async ({ page }) => {

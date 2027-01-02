@@ -11,7 +11,7 @@ import CommandChip from "../components/CommandChip.astro";
 import DarkroomPicture from "../components/DarkroomPicture.astro";
 import { SITE } from "../data/site";
 import { webPage } from "../lib/seo";
-import { darkroomReleases, hasDarkroom, newestFor, day, mb, SYSTEM, type DarkroomFile } from "../lib/darkroom";
+import { darkroomReleases, hasDarkroom, newestFor, day, mb, SYSTEM } from "../lib/darkroom";
 
 export const getStaticPaths = () => (hasDarkroom ? [{ params: { app: "darkroom" } }] : []);
 
@@ -22,11 +22,9 @@ const NEEDS = {
   linux: "One file for 64-bit PCs: Ubuntu 22.04 or anything as new",
 };
 const KIND: Record<string, string> = { apk: "APK", setup: "installer", appimage: "AppImage" };
-const ARCH = { arm64: "ARM", x86_64: "Intel and AMD" };
 const systems = (["android", "windows", "linux"] as const).map((system) => ({ system, name: SYSTEM[system], needs: NEEDS[system], got: newestFor(system) }));
-const linux = newestFor("linux")?.files.find((f) => f.arch === "x86_64");
+const linux = newestFor("linux")?.files[0];
 const sums = systems.flatMap((s) => s.got?.files ?? []);
-const fileLabel = (f: DarkroomFile, all: DarkroomFile[]) => `${SYSTEM[f.system]}${all.filter((o) => o.system === f.system).length > 1 ? `, ${ARCH[f.arch]}` : ""}`;
 const release = (v: string) => `${SITE.repos.darkroom}/releases/tag/v${v}`;
 
 const description = "Darkroom is a free, open source photo and video editor for Android, Windows and Linux. It opens RAW files, reads Lightroom presets and .cube LUTs, and never changes your original.";
@@ -62,10 +60,10 @@ const schema = [
             <div class="dr-files">
               {s.got.files.map((f) => (
                 <a class="btn btn-primary" href={f.url} data-darkroom-download={s.system}>
-                  <Icon name="download" /> Download {KIND[f.kind]}{s.got!.files.length > 1 && <span> for {ARCH[f.arch]}</span>}
+                  <Icon name="download" /> Download {KIND[f.kind]}
                 </a>
               ))}
-              <p class="caption tnum">Version {s.got.version}, {s.got.files.map((f) => mb(f.size)).join(" or ")}</p>
+              <p class="caption tnum">Version {s.got.version}, {s.got.files.map((f) => mb(f.size)).join("")}</p>
             </div>
           ) : <p class="dr-none small muted">No download yet.</p>}
         </li>
@@ -155,7 +153,7 @@ const schema = [
     <p class="small muted dr-after">On a phone's paid connection nothing is fetched until you press Update. If you'd rather decide every time, choose “When I press” under updates in the app. A copy installed with Nix, or one you built yourself, only tells you what is new. Before it installs anything, Darkroom checks the list of versions against its signature and the file against its size and SHA-256.</p>
     {sums.length > 0 && (
       <details class="dr-sums">
-        <summary>SHA-256 of each download</summary>
+        <summary>SHA-256 of each newest download</summary>
         <dl>{sums.map((f) => <div><dt class="mono">{f.name}</dt><dd class="mono">{f.sha256}</dd></div>)}</dl>
       </details>
     )}
@@ -184,9 +182,10 @@ const schema = [
               <div class="dr-old">
                 {r.notes.length ? <ul class="facts">{r.notes.map((n) => <li>{n}</li>)}</ul> : <p class="muted">No notes came with this version.</p>}
                 <p class="small dr-oldfiles">
-                  {r.files.map((f) => <a href={f.url}>{fileLabel(f, r.files)} ({mb(f.size)})</a>)}
+                  {r.files.map((f) => <a href={f.url}>{SYSTEM[f.system]} ({mb(f.size)})</a>)}
                   <a href={release(r.version)}>On GitHub</a>
                 </p>
+                {r.files.length > 0 && <dl class="small">{r.files.map((f) => <div><dt><span class="mono">{f.name}</span>, SHA-256</dt><dd class="mono">{f.sha256}</dd></div>)}</dl>}
               </div>
             </details>
           </li>
@@ -255,9 +254,10 @@ const schema = [
   details[open] > summary::after { content: "−"; }
   .dr-sums { margin-top: 18px; border-block: 1px solid var(--rime-hairline); }
   .dr-sums summary { font-weight: 600; }
-  .dr-sums dl { margin: 0 0 16px; display: grid; gap: 10px; }
-  .dr-sums dt { color: var(--rime-text-secondary); }
-  .dr-sums dd { margin: 0; overflow-wrap: anywhere; }
+  .dr-sums dl, .dr-old dl { margin: 0; display: grid; gap: 10px; }
+  .dr-sums dl { margin-bottom: 16px; }
+  .dr-sums dt, .dr-old dt { color: var(--rime-text-secondary); }
+  .dr-sums dd, .dr-old dd { margin: 0; overflow-wrap: anywhere; }
   .dr-versions { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rime-hairline); }
   .dr-versions > li { border-bottom: 1px solid var(--rime-hairline); scroll-margin-top: calc(var(--notch-h) + 24px); }
   .dr-v { font-weight: 600; font-variant-numeric: tabular-nums; min-width: 4.5em; }

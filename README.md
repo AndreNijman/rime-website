@@ -207,8 +207,8 @@ publishing: `gh workflow run deploy.yml -R AndreNijman/rime-website`.
 - `npm run darkroom` writes `content/darkroom.json` from the published list;
   `npm run darkroom -- --from tests/fixtures/darkroom-feed.json` uses the example.
 - Without that file there is no page and no link to one.
-- `src/lib/darkroom-feed.mjs` checks the list: a file outside Darkroom's GitHub
-  releases, or without a size and SHA-256, is refused. If the list is missing
+- `src/lib/darkroom-feed.mjs` checks the list: a file that isn't in that
+  version's GitHub release, or without a size and SHA-256, is refused. If the list is missing
   or wrong, the site keeps what it shows. A list with no versions takes the page down.
 - What the page says the app does is checked by hand against Darkroom's
   `FEATURES.md`. Change the Windows warning once the installer is signed.

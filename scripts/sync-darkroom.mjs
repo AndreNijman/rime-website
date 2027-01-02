@@ -8,6 +8,7 @@
 //   node scripts/sync-darkroom.mjs                write content/darkroom.json
 //   node scripts/sync-darkroom.mjs --from <file>  the same from a file (CI, trying the page)
 //   node scripts/sync-darkroom.mjs --check-live   does rimeos.com/darkroom.json say what the list says?
+//   node scripts/sync-darkroom.mjs --check-deployed   does it say what was just built?
 //
 // content/darkroom.json is not committed. Without it the site has no Darkroom
 // page and no link to one, which is how it stays until the first list is out.
@@ -18,7 +19,7 @@
 // Only when neither the list nor the site's own copy can be read does a build
 // fail, because then it would drop the page without knowing.
 // ─────────────────────────────────────────────────────────────────────────────
-import { appendFileSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { FEED_URL, readFeed } from "../src/lib/darkroom-feed.mjs";
@@ -26,19 +27,34 @@ import { FEED_URL, readFeed } from "../src/lib/darkroom-feed.mjs";
 const OUT = join(resolve(dirname(fileURLToPath(import.meta.url)), ".."), "content/darkroom.json");
 const LIVE_URL = "https://rimeos.com/darkroom.json";
 
-/** { feed } when it reads, { missing: true } on 404, { error } otherwise. */
-export async function load(url, get = fetch) {
+const MOST = 1024 * 1024; // about two thousand versions
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function text(res) {
+  const parts = [];
+  let size = 0;
+  for await (const part of res.body ?? []) {
+    size += part.length;
+    if (size > MOST) throw new Error(`more than ${MOST} bytes`);
+    parts.push(part);
+  }
+  return Buffer.concat(parts).toString("utf8");
+}
+
+/** { feed } when it reads, { missing: true } when every try says 404, { error } otherwise. */
+export async function load(url, get = fetch, pause = 1000) {
   let error;
   for (let attempt = 0; attempt < 3; attempt++) {
-    if (attempt) await new Promise((r) => setTimeout(r, 1000 * attempt));
+    if (attempt) await wait(pause * attempt);
     try {
       const res = await get(url, { headers: { "Cache-Control": "no-cache" }, signal: AbortSignal.timeout(20_000) });
-      if (res.status === 404) return { missing: true };
+      // A list published a moment ago can still answer 404.
+      if (res.status === 404) continue;
       if (!res.ok) { error = `HTTP ${res.status}`; continue; }
-      return { feed: readFeed(JSON.parse(await res.text())) };
+      return { feed: readFeed(JSON.parse(await text(res))) };
     } catch (e) { error = e.message; }
   }
-  return { error };
+  return error ? { error } : { missing: true };
 }
 
 /** What the site should show, given what the list and the live site answered. */
@@ -51,6 +67,8 @@ export function choose(list, live) {
 }
 
 export const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+/** Does the live site show what was built? Built without a list, it has no JSON either. */
+export const shows = (live, built) => (built ? same(live.feed, built) : !!live.missing);
 const say = (feed) => (feed?.releases.length ? `${feed.releases.length} version(s), newest ${feed.releases[0].version}` : "nothing released");
 
 async function main(args) {
@@ -60,6 +78,15 @@ async function main(args) {
     writeFileSync(OUT, JSON.stringify(feed, null, 2) + "\n");
     console.log(`content/darkroom.json from ${from}: ${say(feed)}`);
     return;
+  }
+  if (args.includes("--check-deployed")) {
+    const built = existsSync(OUT) ? readFeed(JSON.parse(readFileSync(OUT, "utf8"))) : null;
+    for (let attempt = 0; attempt < 6; attempt++) {
+      if (attempt) await wait(10_000);
+      if (shows(await load(LIVE_URL), built)) { console.log(`rimeos.com shows Darkroom as built: ${say(built)}`); return; }
+    }
+    console.error(`::error::rimeos.com/darkroom.json is not what was deployed (${say(built)})`);
+    process.exit(1);
   }
   const [list, live] = await Promise.all([load(FEED_URL), load(LIVE_URL)]);
   const want = choose(list, live);
