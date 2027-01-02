@@ -5,12 +5,12 @@ section: "Reference"
 order: 30
 sources:
   - "https://github.com/AndreNijman/rime-os/blob/f57aba29a/nix/modules/screen-reader-session.nix"
-  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/src/services/config_tab/KeybindService.qml"
-  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/README.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/desktop/hypr/rime/keybindings.lua"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/desktop/labwc/rc.xml"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/libexec/rime-shell-firstrun"
-verified: "rime-os@865a3f478"
+  - "https://github.com/AndreNijman/rime-shell/blob/ab1c5088/src/services/config_tab/KeybindService.qml"
+  - "https://github.com/AndreNijman/rime-shell/blob/ab1c5088/README.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/desktop/hypr/rime/keybindings.lua"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/desktop/labwc/rc.xml"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/libexec/rime-shell-firstrun"
+verified: "rime-os@75e674950"
 ---
 
 ## Changing them
@@ -39,7 +39,9 @@ key with the Windows or Command logo.
 | SUPER+Z | Dashboard: Tasks |
 | SUPER+C | Settings |
 
-Agents and Phone can have shortcuts too; they have none until you set one.
+Agents and Phone can have shortcuts too; they have none until you set one. The
+Agents page and push to talk work only after you turn on **Agent features** in
+Settings, **Advanced, Other settings**.
 
 ## Panels
 
@@ -67,7 +69,7 @@ Agents and Phone can have shortcuts too; they have none until you set one.
 |---|---|
 | SUPER+B | Focus Mode |
 | ALT+F9 | Screen recording |
-| SUPER+ALT+V | Push to talk |
+| SUPER+ALT+V | Push to talk (once Agent features are on) |
 | SUPER+ALT+S | Screen reader on or off |
 | PRINT | Screenshot of an area (the screen freezes while you pick) |
 | SUPER+PRINT | Screenshot of the whole screen |
@@ -126,7 +128,7 @@ in Settings. The other two can:
 
 | Shortcut | Does |
 |---|---|
-| SUPER + left mouse drag | Move a window |
+| SUPER + left mouse drag | Move a window, or Rime's Settings and notepad |
 | SUPER + right mouse drag | Resize a window |
 | SUPER + scroll wheel | Next or previous workspace |
 | SUPER+TAB | Workspace overview (on Rime Scrolling, niri's own overview) |

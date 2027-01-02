@@ -120,7 +120,7 @@ const updates = (p: string) => `${SITE.repos.os}/blob/${SITE.updatesAt}/${p}`;
         <CommandChip cmd="sudo rime install htop" />
         <CommandChip cmd="sudo rime install org.gimp.GIMP" />
         <CommandChip cmd="rime env create fedora" />
-        <p class="small muted">A reverse-DNS ID installs from Flathub. <code>rime env</code> makes rootless containers for other distributions, with GPU access if you ask; on NixOS, run <code>sudo rime install podman</code> first. Local <code>.rpm</code>, <code>.deb</code> and AppImage files work on the image-based edition only.</p>
+        <p class="small muted">A reverse-DNS ID installs from Flathub. <code>rime env</code> makes rootless containers for other distributions, with GPU access if you ask; on NixOS, run <code>sudo rime install podman</code> first. Local <code>.rpm</code> and <code>.deb</code> files install on the image-based edition only. An AppImage runs as it is on NixOS: make it executable and open it.</p>
         <Evidence links={[{ label: "docs/packages.md", href: os("docs/packages.md") }, { label: "Packages, in the docs", href: "/docs/packages" }]}>
           On the image-based edition the sources are Fedora, RPM Fusion and any COPR you enable, and kernels, glibc, systemd and the boot stack are refused.
         </Evidence>

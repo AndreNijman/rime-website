@@ -4,14 +4,14 @@ description: "A laptop with agent sessions running keeps working, VPN included, 
 section: "Use"
 order: 60
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/lid.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/lid.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rimed-core/src/lid.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/units/rime-lid.service"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/agent-runtime.md"
-  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/src/services/lid.js"
-  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/src/services/home/QuickSettings.qml"
-verified: "rime-os@865a3f478"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/lid.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/lid.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rimed-core/src/lid.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/units/rime-lid.service"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/agent-runtime.md"
+  - "https://github.com/AndreNijman/rime-shell/blob/ab1c5088/src/services/lid.js"
+  - "https://github.com/AndreNijman/rime-shell/blob/ab1c5088/src/services/home/QuickSettings.qml"
+verified: "rime-os@75e674950"
 ---
 
 ## What happens when you close the lid

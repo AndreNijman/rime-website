@@ -4,13 +4,13 @@ description: "Your agent sessions on an Android phone, and the phone working wit
 section: "Use"
 order: 65
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/remote.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/android-app.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/android/signing-certificate.sha256"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/remote.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/units/rime-remoted.service"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/relay/wrangler.jsonc"
-verified: "rime-os@865a3f478"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/remote.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/android-app.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/android/signing-certificate.sha256"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/remote.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/units/rime-remoted.service"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/relay/wrangler.jsonc"
+verified: "rime-os@75e674950"
 ---
 
 ## What it is

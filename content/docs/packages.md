@@ -5,11 +5,11 @@ section: "Use"
 order: 30
 sources:
   - "https://github.com/AndreNijman/rime-os/blob/f57aba29a/nix/pkgs/rime-vendor-apps/pins.nix"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/packages.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/main.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/libexec/rime-pkg"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/README.md"
-verified: "rime-os@865a3f478"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/packages.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/main.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/libexec/rime-pkg"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/README.md"
+verified: "rime-os@75e674950"
 ---
 
 ## On the NixOS edition
@@ -43,6 +43,15 @@ first:
 ```sh
 sudo rime install podman
 ```
+
+An AppImage needs no install on this edition. Make it executable and run it:
+
+```sh
+chmod +x Thing.AppImage
+./Thing.AppImage
+```
+
+Rime does not check who made it, and `rime update` does not update it.
 
 Everything from here to [Flatpaks](#flatpaks) describes the **image-based
 edition**. [The move to NixOS](/docs/nixos) says which one you have.

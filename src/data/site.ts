@@ -15,7 +15,7 @@ export const SITE = {
     darkroom: "https://github.com/AndreNijman/rime-darkroom",
   },
   // The OS and Shell revisions this site's product claims were checked against.
-  pinned: { os: "865a3f478", shell: "ab1c5088" },
+  pinned: { os: "75e674950", shell: "ab1c5088" },
   // The Shell revision the recordings show (src/data/stage.json).
   recorded: { shell: "e9f61027", when: "January 2027" },
   // The move to NixOS and the update client were checked again at this revision.

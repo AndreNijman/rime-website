@@ -139,6 +139,7 @@ The old system stays on the disk and in the boot menu.
 | Download for an update | only the parts that changed | image layers |
 | Systems kept to go back to | the newest three, the one you booted, and pinned ones | the one you booted and one more, and pinned ones |
 | `rime install` | Rime's catalogue, then Flathub | Fedora, RPM Fusion, COPRs, Flathub, `.rpm`, `.deb`, AppImage |
+| An AppImage | make it executable and run it | install it with `rime install --allow-unsigned` |
 | GNOME, KDE Plasma, COSMIC | `sudo rime install gnome`, `kde` or `cosmic` | not available |
 | `rime env` | after `sudo rime install podman` | ready |
 | `rime trust --gate` | is the running system a signed Rime release? | would the next update be accepted? |
