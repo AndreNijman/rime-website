@@ -15,9 +15,14 @@ export const SITE = {
     darkroom: "https://github.com/AndreNijman/rime-darkroom",
   },
   // The OS and Shell revisions this site's product claims were checked against.
-  pinned: { os: "865a3f478", shell: "e9f61027" },
+  pinned: { os: "865a3f478", shell: "ab1c5088" },
   // The Shell revision the recordings show (src/data/stage.json).
   recorded: { shell: "e9f61027", when: "January 2027" },
+  // The move to NixOS and the update client were checked again at this revision.
+  updatesAt: "75e674950",
+  // The last day the image-based (bootc) edition is published: rime-os
+  // files/system/nixos-move/nixos-move.json, `bootc_until`.
+  imageEditionUntil: "1 February 2027",
   // Spec §6.4 held /agents back until the product was ready; it was published
   // on 2026-09-29.
   agentsPublished: true,
