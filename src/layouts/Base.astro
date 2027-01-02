@@ -23,7 +23,7 @@ interface Props {
   schema?: Node[];          // page-specific JSON-LD nodes (src/lib/seo.ts)
 }
 const { title, description = SITE.description, canonical, og = "/og/default.jpg", noindex = false, bodyClass, palette, ogAlt, ogType = "website", published, modified, schema = [] } = Astro.props;
-const fullTitle = title ? `${title} — Rime` : `Rime — ${SITE.tagline}`;
+const fullTitle = title ? `${title} | Rime` : `Rime: ${SITE.tagline}`;
 // build.format "file" builds the home page as /index(.html), which the host
 // redirects to /: a canonical of /index pointed search engines at a redirect.
 const path = (canonical ?? Astro.url.pathname).replace(/\.html$/, "").replace(/(^|\/)index$/, "").replace(/\/$/, "") || "/";
