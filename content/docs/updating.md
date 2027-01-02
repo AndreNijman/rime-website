@@ -12,6 +12,9 @@ sources:
   - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/libexec/rime-boot-migrate"
   - "https://github.com/AndreNijman/rime-os/blob/75e674950/Containerfile.core"
   - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/live-update.md"
+  - "https://github.com/AndreNijman/rime-os/blob/9ad31f132/docs/nixos/updates-and-release.md"
+  - "https://github.com/AndreNijman/rime-shell/blob/01ce5aae/src/services/ReleaseNotesService.qml"
+  - "https://github.com/AndreNijman/rime-shell/blob/01ce5aae/src/services/ReleaseService.qml"
 verified: "rime-os@75e674950"
 ---
 
@@ -71,6 +74,22 @@ terminal shows in both places too.
 
 Releases up to 2027.01.02.5, and the image-based edition, open a terminal on
 `sudo rime update` instead.
+
+### What's in this update
+
+From release 2027.01.03, while an update is waiting, **Settings → Updates →
+What's in this update** opens the release notes in a window of their own. The menu
+of the bar's update icon has it too. The notes arrive with the check that finds the
+update, inside the signed release, so you can read them before you download
+anything and without a connection. **On the web** opens the same notes on
+rimeos.com.
+
+After an update the window opens once by itself. It doesn't take the keyboard, and
+it waits while something is fullscreen. To get a notification instead, turn off
+**Open what's new after an update** in Settings, **Advanced, Other settings**.
+
+If an update brings no notes, Rime Shell
+[fetches them from rimeos.com](/docs/privacy-on-rime#release-notes).
 
 ### After it
 

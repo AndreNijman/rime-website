@@ -14,6 +14,7 @@ sources:
   - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/qualify.rs"
   - "https://github.com/AndreNijman/rime-os/blob/75e674950/Containerfile.core"
   - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/nixos/fedora-defaults.md"
+  - "https://github.com/AndreNijman/rime-shell/blob/01ce5aae/src/services/ReleaseNotesService.qml"
 verified: "rime-os@75e674950"
 ---
 
@@ -31,6 +32,7 @@ turn it off.
 |---|---|---|---|
 | Rime Remote relay | Rime's relay on Cloudflare | always, per account | `systemctl --user mask --now rime-remoted.service` |
 | Update check | GitHub's container registry | 2 minutes after start, then every 6 hours | mask its timer |
+| Release notes | rimeos.com | when an update did not bring its own | no setting yet |
 | Connectivity check | Fedora | every 5 minutes while online | a NetworkManager setting |
 | Count Me (image-based edition only) | Fedora's mirrors | weekly | mask Fedora's timer |
 | Flathub setup | Flathub | once, at first boot | runs once |
@@ -103,6 +105,24 @@ sudo systemctl mask --now rime-update-check.timer
 
 On the NixOS edition system units are read-only, so that command does not work
 there, and Rime has no setting for it yet.
+
+### Release notes
+
+On the NixOS edition, from release 2027.01.03, the notes come with the update
+check, inside the signed release. Rime Shell then has nothing to fetch.
+
+When an update has no notes with it, Rime Shell reads them from this site:
+`https://rimeos.com/updates/index.json`, then one file for each release it is
+missing. It asks again at growing intervals, up to about an hour apart, until it
+has them, and keeps them in `~/.cache/rime-shell/release-notes.json`. These are
+plain downloads of public files, with nothing about you or the machine added. Like
+any web server, ours sees the address they come from; [Privacy](/privacy) says what
+the site keeps.
+
+Earlier releases ask rimeos.com after an update whether the release's page is up,
+then open it in your browser. Rime has no setting that stops the fetching.
+Turning off **Open what's new after an update** only stops the window from opening
+by itself.
 
 ### NetworkManager's connectivity check
 

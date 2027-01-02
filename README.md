@@ -159,9 +159,11 @@ line from the first release to the newest (a unit test holds it to that), so
 image tag users receive is promoted. `npm run build` fails if any release in
 the index lacks its page or JSON, or if they disagree.
 
-**Every release gets a page without anyone writing one.** Rime Shell holds an
-updated machine's what's-new page until `/updates/<id>` answers, so a release
-with no record was a page that never opened. `scripts/sync-releases.mjs`
+**Every release gets a page without anyone writing one.** Releases from
+2027.01.03 carry their own notes, but Rime Shell still reads
+`/updates/index.json` and `/updates/<id>.json` when an update came without them,
+its "On the web" button opens `/updates/<id>`, and older releases wait for that
+page before they open it. `scripts/sync-releases.mjs`
 writes the record for any release newer than the newest one here: the release
 id, Shell revision and digest come from the published image's labels
 (`rime-os:daily-<commit>`), the build and date from the rime-os build-image
@@ -187,15 +189,16 @@ carry one) is never copied. A record on main is never overwritten, so
 a hand-written one (or a generated one polished and committed) always wins.
 `node scripts/sync-releases.mjs --dry-run` prints what it would write.
 
-### The OS side (spec §7, Phase 6 — not in this repository)
+### The OS side (spec §7, not in this repository)
 
-For the "open what changed after an update" hand-off, the image needs
-`/usr/share/rime/release.json` with at least `id` and
-`notes: "https://rimeos.com/updates/<id>"`, and Rime Shell a ReleaseService that
-opens `<notes>?from=<previous id>` once per user after a forward update (never
-after a rollback or on first install). Everything this site must provide for
-that exists: stable canonical URLs, the `?from=` view, and the JSON. The site is
-informational only; nothing here is consulted by an update.
+After a forward update, Rime Shell shows what changed once per user, in a window
+of its own (rime-shell `src/services/ReleaseService.qml` and
+`ReleaseNotesService.qml`). The notes come inside the signed release. Without them
+it fetches `/updates/index.json` and `/updates/<id>.json` from here, so the address
+and shape of those files are a contract with installed machines. Its "On the web"
+button opens `/updates/<id>?from=<previous id>`. Releases before 2027.01.03 open
+that address in the browser after an update instead. The site is informational
+only; nothing here decides whether an update is installed.
 
 ## Darkroom
 

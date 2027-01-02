@@ -1,9 +1,10 @@
 name: Deploy rimeos.com
 
 # rimeos.com is deployed from here: on every push to main, and whenever a Rime
-# release is published that the site does not have yet. An updated machine
-# holds its what's-new page until /updates/<id> answers, so a release nobody
-# wrote up used to be a page that never opened. Now:
+# release is published that the site does not have yet. A machine
+# whose update came without notes reads them from /updates/<id>.json, and one
+# from before 2027.01.03 waits for /updates/<id> before it opens that page, so
+# every release needs one. So:
 #
 #   · every 15 minutes, scripts/sync-releases.mjs --check-live asks rimeos.com
 #     for the newest releases (rime-os holds no credential for this
