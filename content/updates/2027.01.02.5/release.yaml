@@ -1,0 +1,28 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2027.01.02.4. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2027.01.02.5"
+product: "rime"
+name: "Rime 2027.01.02.5"
+title: "Maintenance build"
+date: "2027-01-02T11:49:20Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: true
+summary: "A maintenance build: newer packages and build fixes, with no change you would notice in Rime."
+predecessor: "2027.01.02.4"
+provenance:
+  osRevision: "f10d11c7b2b0dcfcd674acafd227e19bc97965c8"
+  shellRevision: "e9f61027ce6ddb7b3957e0bdffd09efc6904ce57"
+  imageDigest: null
+  nixManifest: "sha256:75f556e6ed7b17f7b41cce67df4cb412ad64925b041676ffde377121aeebf0bc"
+  build: null
+  iso: null
+  reissues: []
+highlights: []
+changes: []
+knownIssues: []
+rollback: null
