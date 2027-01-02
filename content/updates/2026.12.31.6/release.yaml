@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.31.5. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.31.6"
+product: "rime"
+name: "Rime 2026.12.31.6"
+title: "Experimental new top bar, panels and Settings look, with agent features off by default"
+date: "2026-12-31T15:28:17Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "2 changes, to the system and Rime Shell."
+predecessor: "2026.12.31.5"
+provenance:
+  osRevision: "1f950e52071cb1e5839f49e5c19ecaa772ccd775"
+  shellRevision: "6c626fe2824406ca362720850abb0cff45692fc7"
+  imageDigest: null
+  nixManifest: "sha256:ab40abe077c4a94d2a540e8e9069e3e816145415f00aace365ebc1cae7cf991e"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "the-installer-says-how-long-the-secure-boot-scre"
+  - "experimental-new-top-bar-panels-and-settings-loo"
+changes:
+  - id: "the-installer-says-how-long-the-secure-boot-scre"
+    area: "system"
+    kind: "fixed"
+    title: "The installer says how long the Secure Boot screen stays"
+    summary: "The installer now says that the blue Secure Boot screen may restart the computer by itself after about five minutes, and which boot menu entry to choose if you missed it."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/338"
+    breaking: false
+  - id: "experimental-new-top-bar-panels-and-settings-loo"
+    area: "shell"
+    kind: "new"
+    title: "Experimental new top bar, panels and Settings look, with agent features off by default"
+    summary: "Three experimental top bar styles (Drift, Floe and Thaw) with matching panels and a refreshed Settings look are now available to try under Settings → Appearance, while Classic stays the default. Agent features are now off by default and can be enabled in Settings → Misc."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/133"
+    breaking: false
+knownIssues: []
+rollback: null

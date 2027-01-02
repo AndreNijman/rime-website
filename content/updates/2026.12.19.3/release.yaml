@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.19.2. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.19.3"
+product: "rime"
+name: "Rime 2026.12.19.3"
+title: "Power-key follow-ups, and make the greeter a11y CI steps able to fail"
+date: "2026-12-18T20:55:23Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "- At the login screen, a stray power-key press while typing a username no longer moves the cursor to the password field when the menu is dismissed by typing on. Dismissing the menu any other way, such as Enter, Tab or Escape, still leads to the password field."
+predecessor: "2026.12.19.2"
+provenance:
+  osRevision: "0ae8becea675f51b820750cced1ba5692f0ad610"
+  shellRevision: "43aac4bc1f2c32d5dea95e796e5b05b51d01583c"
+  imageDigest: "sha256:651f12097587a13c4614af8f9b604b54f46a93309d6dc1d4f8d54fcb199f1519"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/50376067138"
+  iso: null
+  reissues: []
+highlights:
+  - "power-key-follow-ups-and-make-the-greeter-a11y-c"
+changes:
+  - id: "power-key-follow-ups-and-make-the-greeter-a11y-c"
+    area: "system"
+    kind: "fixed"
+    title: "Power-key follow-ups, and make the greeter a11y CI steps able to fail"
+    summary: "- At the login screen, a stray power-key press while typing a username no longer moves the cursor to the password field when the menu is dismissed by typing on. Dismissing the menu any other way, such as Enter, Tab or Escape, still leads to the password field."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/246"
+    breaking: false
+knownIssues: []
+rollback: null

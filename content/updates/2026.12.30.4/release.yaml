@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.30.3. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.30.4"
+product: "rime"
+name: "Rime 2026.12.30.4"
+title: "Performance mode keeps its CPU power limits, and battery settings return after a game"
+date: "2026-12-29T23:18:18Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "Performance mode now keeps its CPU power limits after every start, and leaving a game on battery returns the laptop to its battery setting."
+predecessor: "2026.12.30.3"
+provenance:
+  osRevision: "073a7519dfebe9d979f9bf80e502e7966f88a194"
+  shellRevision: "e8eccbbfe5aece413607ee0534110c0460e7d12d"
+  imageDigest: "sha256:033a8a4713aee357d906940b599efdb9e0dd7310485a7dea898f51751ab11968"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/52627394441"
+  iso: null
+  reissues: []
+highlights:
+  - "performance-mode-keeps-its-cpu-power-limits-and"
+changes:
+  - id: "performance-mode-keeps-its-cpu-power-limits-and"
+    area: "system"
+    kind: "improved"
+    title: "Performance mode keeps its CPU power limits, and battery settings return after a game"
+    summary: "Performance mode now keeps its CPU power limits after every start, and leaving a game on battery returns the laptop to its battery setting."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/315"
+    breaking: false
+knownIssues: []
+rollback: null

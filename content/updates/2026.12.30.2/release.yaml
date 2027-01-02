@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.30. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.30.2"
+product: "rime"
+name: "Rime 2026.12.30.2"
+title: "Whole Rime logo on the boot splash and login screen"
+date: "2026-12-29T20:06:08Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "The Rime logo on the boot splash and login screen no longer has the end of its \"e\" cut off."
+predecessor: "2026.12.30"
+provenance:
+  osRevision: "957e693b2e648fead940ba74fac2313f270884c0"
+  shellRevision: "2c0601deed27b3dbcd59fed1f077e7bea3d33b75"
+  imageDigest: "sha256:a5db8dd292a998ddb39748c2840de4b82b10434fa67b70f276cb9007d29a578e"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/52589109241"
+  iso: null
+  reissues: []
+highlights:
+  - "whole-rime-logo-on-the-boot-splash-and-login-scr"
+changes:
+  - id: "whole-rime-logo-on-the-boot-splash-and-login-scr"
+    area: "system"
+    kind: "fixed"
+    title: "Whole Rime logo on the boot splash and login screen"
+    summary: "The Rime logo on the boot splash and login screen no longer has the end of its \"e\" cut off."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/309"
+    breaking: false
+knownIssues: []
+rollback: null

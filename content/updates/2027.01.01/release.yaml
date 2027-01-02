@@ -1,0 +1,37 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.31.6. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2027.01.01"
+product: "rime"
+name: "Rime 2027.01.01"
+title: "Detect NixOS paths in Gaming Mode readiness checks"
+date: "2027-01-01T05:17:57Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "Settings → Gaming and rime gaming now detect Gaming Mode's session entry, launcher, switch helper, sudoers rule and realtime limits on NixOS Rime installs instead of reporting them as missing."
+predecessor: "2026.12.31.6"
+provenance:
+  osRevision: "c9152b2cc91b80ea28ea6aa64ce6522ccf69bfb6"
+  shellRevision: "6c626fe2824406ca362720850abb0cff45692fc7"
+  imageDigest: null
+  nixManifest: "sha256:34dc35b093ea1fe1fb312898de2e8bf2198a6d0e430b8505b05f8b8ca938208b"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "detect-nixos-paths-in-gaming-mode-readiness-chec"
+changes:
+  - id: "detect-nixos-paths-in-gaming-mode-readiness-chec"
+    area: "gaming"
+    kind: "fixed"
+    title: "Detect NixOS paths in Gaming Mode readiness checks"
+    summary: "Settings → Gaming and rime gaming now detect Gaming Mode's session entry, launcher, switch helper, sudoers rule and realtime limits on NixOS Rime installs instead of reporting them as missing."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/341"
+    breaking: false
+knownIssues: []
+rollback: null

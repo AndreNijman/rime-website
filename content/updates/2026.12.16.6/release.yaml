@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.16.5. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.16.6"
+product: "rime"
+name: "Rime 2026.12.16.6"
+title: "Stop Orca from starting in every desktop after one GNOME login"
+date: "2026-12-15T23:36:42Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "2 changes, to the system and Rime Shell."
+predecessor: "2026.12.16.5"
+provenance:
+  osRevision: "a741a56596528e45de20f3be9248bd713f4d2158"
+  shellRevision: "354b0d7235aa52e8516b91578986ab733866ac34"
+  imageDigest: null
+  nixManifest: "sha256:e1e751e66045678e0c62e9ebad80f32d2513f46b9b284945d535ad49e1da59a2"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "stop-orca-from-starting-in-every-desktop-after-o"
+  - "settings-desktops-says-when-a-desktop-change-tak"
+changes:
+  - id: "stop-orca-from-starting-in-every-desktop-after-o"
+    area: "system"
+    kind: "fixed"
+    title: "Stop Orca from starting in every desktop after one GNOME login"
+    summary: "Orca no longer starts by itself in Hyprland, niri, Plasma or COSMIC after the screen reader was used in GNOME. Links GNOME left behind, including ones to an older Orca build, are cleaned up at the next login. A reader turned on with Super+Alt+S stops when that session ends."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/236"
+    breaking: false
+  - id: "settings-desktops-says-when-a-desktop-change-tak"
+    area: "shell"
+    kind: "fixed"
+    title: "Settings → Desktops says when a desktop change takes effect, and shows what happened on each row"
+    summary: "Settings → Desktops now says that adding or removing a desktop usually takes effect at the next restart. After you install or remove a desktop, its row shows what happened, including \"Removes at the next restart\" and \"Restart to finish\"."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/84"
+    breaking: false
+knownIssues: []
+rollback: null

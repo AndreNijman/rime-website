@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.30.4. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.30.5"
+product: "rime"
+name: "Rime 2026.12.30.5"
+title: "Faster when memory runs low"
+date: "2026-12-30T00:09:24Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "Rime is faster when memory runs low: swapped memory is now compressed once instead of twice."
+predecessor: "2026.12.30.4"
+provenance:
+  osRevision: "c6e7df7365194721ea4cae917ec8ae7043ee9c82"
+  shellRevision: "e8eccbbfe5aece413607ee0534110c0460e7d12d"
+  imageDigest: "sha256:9872e92555fba6e58abb62ccb5de57a23328c91c10e594451fe21ffe0ab7c258"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/52635987171"
+  iso: null
+  reissues: []
+highlights:
+  - "faster-when-memory-runs-low"
+changes:
+  - id: "faster-when-memory-runs-low"
+    area: "system"
+    kind: "improved"
+    title: "Faster when memory runs low"
+    summary: "Rime is faster when memory runs low: swapped memory is now compressed once instead of twice."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/320"
+    breaking: false
+knownIssues: []
+rollback: null

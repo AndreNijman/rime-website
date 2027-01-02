@@ -1,0 +1,37 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.28. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.28.2"
+product: "rime"
+name: "Rime 2026.12.28.2"
+title: "Controls for Sony earbuds"
+date: "2026-12-28T12:37:46Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "From rime-shell pull request #95."
+predecessor: "2026.12.28"
+provenance:
+  osRevision: "64caccc8d8c5a3e7e1853f98c6e8689b61c224e4"
+  shellRevision: "9d80daf2d8e2c8c3ebf4c181d438849a5483bc56"
+  imageDigest: null
+  nixManifest: "sha256:bda75b1ac3e5d8c2b1fca528c37b41c56bd5e27047fb57c26775b2ab8c84bc7e"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "controls-for-sony-earbuds"
+changes:
+  - id: "controls-for-sony-earbuds"
+    area: "shell"
+    kind: "new"
+    title: "Controls for Sony earbuds"
+    summary: "From rime-shell pull request #95."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/95"
+    breaking: false
+knownIssues: []
+rollback: null

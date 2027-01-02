@@ -1,0 +1,55 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.20.3. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.21"
+product: "rime"
+name: "Rime 2026.12.21"
+title: "The automatic move to NixOS is on for one test machine"
+date: "2026-12-21T02:01:17Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "2 changes, to the system."
+predecessor: "2026.12.20.3"
+provenance:
+  osRevision: "822f2bfe54dac07acbee59b994ed30413e0a4962"
+  shellRevision: "242ecd15663cadb9be3a15197084eaffdbbac28b"
+  imageDigest: "sha256:f7d807c2f1673b1ea14b4d714dfb4d54a3e9a250f8e87570e7859a6ad8d5c2fd"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/50709489176"
+  iso: null
+  reissues: []
+highlights:
+  - "releases-need-half-as-many-build-jobs"
+  - "the-automatic-move-to-nixos-is-on-for-one-test-m"
+changes:
+  - id: "releases-need-half-as-many-build-jobs"
+    area: "system"
+    kind: "improved"
+    title: "Releases need half as many build jobs"
+    summary: "Releases need half the build jobs: each job builds a variant together with its virtualization twin, so the 48 variants build in 24 jobs at once instead of in two waves of 32 and 16."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/262"
+    breaking: false
+  - id: "the-automatic-move-to-nixos-is-on-for-one-test-m"
+    area: "system"
+    kind: "new"
+    title: "The automatic move to NixOS is on for one test machine"
+    summary: "The automatic move to Rime OS on NixOS is switched on for one test machine. No other machine is affected."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/263"
+    breaking: false
+knownIssues: []
+rollback: null

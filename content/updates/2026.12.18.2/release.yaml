@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.18. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.18.2"
+product: "rime"
+name: "Rime 2026.12.18.2"
+title: "Faster, steadier CI, and a fix for a GNOME first login that bounced to the greeter"
+date: "2026-12-18T15:41:57Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "The first GNOME login after boot could drop you back at the login screen. GNOME now waits for your user service manager before it starts."
+predecessor: "2026.12.18"
+provenance:
+  osRevision: "c34748b9d0389224433b7ebecaf3a0c869ff27b4"
+  shellRevision: "f2dbd4655833d2f7f4ccf30d083ada6cae95d4c9"
+  imageDigest: "sha256:a1e5f0f22b1ec31ef3315b5fef62788a870b177d4f3c2ea7705d059bdc99ddaa"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/50325304832"
+  iso: null
+  reissues: []
+highlights:
+  - "faster-steadier-ci-and-a-fix-for-a-gnome-first-l"
+changes:
+  - id: "faster-steadier-ci-and-a-fix-for-a-gnome-first-l"
+    area: "system"
+    kind: "improved"
+    title: "Faster, steadier CI, and a fix for a GNOME first login that bounced to the greeter"
+    summary: "The first GNOME login after boot could drop you back at the login screen. GNOME now waits for your user service manager before it starts."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/243"
+    breaking: false
+knownIssues: []
+rollback: null

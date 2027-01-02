@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.19.3. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.19.4"
+product: "rime"
+name: "Rime 2026.12.19.4"
+title: "Updates reach the edge channel sooner after a merge"
+date: "2026-12-18T22:31:39Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "A fix merged to Rime reaches the edge channel sooner: releases no longer wait for the previous one to finish, and a merge that changes nothing in the system publishes nothing. The step that makes delta updates, which had stopped producing them, is fixed."
+predecessor: "2026.12.19.3"
+provenance:
+  osRevision: "68598b8f6b94576805f0a4e8439309ca8229b886"
+  shellRevision: "43aac4bc1f2c32d5dea95e796e5b05b51d01583c"
+  imageDigest: "sha256:b27770f2d8c544753e8f7e8d8e1158fd0d0fd30012708a35ed0524d1f59823ea"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/50399926341"
+  iso: null
+  reissues: []
+highlights:
+  - "updates-reach-the-edge-channel-sooner-after-a-me"
+changes:
+  - id: "updates-reach-the-edge-channel-sooner-after-a-me"
+    area: "system"
+    kind: "improved"
+    title: "Updates reach the edge channel sooner after a merge"
+    summary: "A fix merged to Rime reaches the edge channel sooner: releases no longer wait for the previous one to finish, and a merge that changes nothing in the system publishes nothing. The step that makes delta updates, which had stopped producing them, is fixed."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/245"
+    breaking: false
+knownIssues: []
+rollback: null

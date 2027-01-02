@@ -1,0 +1,55 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.19. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.19.2"
+product: "rime"
+name: "Rime 2026.12.19.2"
+title: "Stop a flaky sandbox test from failing releases"
+date: "2026-12-18T19:25:16Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "2 changes, to the system and Rime Shell."
+predecessor: "2026.12.19"
+provenance:
+  osRevision: "2f9d515abeec7804084d93a039d2eba3f96755cb"
+  shellRevision: "43aac4bc1f2c32d5dea95e796e5b05b51d01583c"
+  imageDigest: "sha256:36d74f203584dbc8d72aefa7d442ec225f395cdb734e5608fda2712b552349e3"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/50356993002"
+  iso: null
+  reissues: []
+highlights:
+  - "stop-a-flaky-sandbox-test-from-failing-releases"
+  - "fix-the-shell-s-rough-edges-bell-dot-battery-pan"
+changes:
+  - id: "stop-a-flaky-sandbox-test-from-failing-releases"
+    area: "system"
+    kind: "fixed"
+    title: "Stop a flaky sandbox test from failing releases"
+    summary: "No user-visible change. Releases are less likely to be delayed by a test that failed at random."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/247"
+    breaking: false
+  - id: "fix-the-shell-s-rough-edges-bell-dot-battery-pan"
+    area: "shell"
+    kind: "fixed"
+    title: "Fix the shell's rough edges: bell dot, battery pane, clock calendar, tooltips and Home fit"
+    summary: "The bell now shows when notifications are unread, the battery and clock open a battery panel and the calendar, and every bar icon names itself and its shortcut on hover. The Dashboard's Home page fits at 1366x768 and 1080p, and typing \"set\" in the launcher finds Rime's own Settings first."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/87"
+    breaking: false
+knownIssues: []
+rollback: null

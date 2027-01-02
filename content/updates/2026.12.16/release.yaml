@@ -1,0 +1,64 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.15.10. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.16"
+product: "rime"
+name: "Rime 2026.12.16"
+title: "The notch shows the focused window's current title"
+date: "2026-12-15T16:44:32Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "3 changes, to the system and Rime Shell."
+predecessor: "2026.12.15.10"
+provenance:
+  osRevision: "42fe76872ef859dd4bdb78fe5d264ff32976124c"
+  shellRevision: "7068ce8b43621346f760b9ec2f1c7491174e779b"
+  imageDigest: "sha256:8ffb587a7c98b785cb709f822ddf622807eccc23abfe44db679e65cdfec2111e"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/49583712431"
+  iso: null
+  reissues: []
+highlights:
+  - "login-screen-no-second-error-after-a-wrong-passw"
+  - "release-checks-run-beside-the-build-so-updates-a"
+  - "the-notch-shows-the-focused-window-s-current-tit"
+changes:
+  - id: "login-screen-no-second-error-after-a-wrong-passw"
+    area: "system"
+    kind: "fixed"
+    title: "Login screen: no second error after a wrong password"
+    summary: "A wrong password at the login screen now shows only that the password was wrong, without a second \"Auth unavailable\" error."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/237"
+    breaking: false
+  - id: "release-checks-run-beside-the-build-so-updates-a"
+    area: "system"
+    kind: "improved"
+    title: "Release checks run beside the build, so updates are published sooner"
+    summary: "On some boots the startup logo could flash on screen for about a second when you logged out or the login screen restarted. It no longer does."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/231"
+    breaking: false
+  - id: "the-notch-shows-the-focused-window-s-current-tit"
+    area: "shell"
+    kind: "new"
+    title: "The notch shows the focused window's current title"
+    summary: "The notch now shows the focused window's current title, such as the page you are on or the folder you have open, and follows it as it changes."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/81"
+    breaking: false
+knownIssues: []
+rollback: null
