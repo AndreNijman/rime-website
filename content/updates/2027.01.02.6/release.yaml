@@ -1,0 +1,55 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2027.01.02.5. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2027.01.02.6"
+product: "rime"
+name: "Rime 2027.01.02.6"
+title: "Turn the automatic move back on for every machine"
+date: "2027-01-02T13:51:27Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "3 changes, to the system and Rime Shell."
+predecessor: "2027.01.02.5"
+provenance:
+  osRevision: "75e674950769ff72210539de7ac83be1b4ee24be"
+  shellRevision: "ab1c5088622cd387885c9315df5654f8304268c0"
+  imageDigest: null
+  nixManifest: "sha256:747f1cc7726f045239f4b79f306bcabb605bc15037c3e63660544838d1dfde5e"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "turn-the-automatic-move-back-on-for-every-machin"
+  - "report-how-far-an-update-has-got"
+  - "update-without-a-terminal-and-show-how-far-it-is"
+changes:
+  - id: "turn-the-automatic-move-back-on-for-every-machin"
+    area: "system"
+    kind: "new"
+    title: "Turn the automatic move back on for every machine"
+    summary: "From rime-os pull request #349."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/349"
+    breaking: false
+  - id: "report-how-far-an-update-has-got"
+    area: "system"
+    kind: "new"
+    title: "Report how far an update has got"
+    summary: "Rime now reports how far an update has got, so the bar and Settings can show it while it downloads and installs."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/350"
+    breaking: false
+  - id: "update-without-a-terminal-and-show-how-far-it-is"
+    area: "shell"
+    kind: "new"
+    title: "Update without a terminal, and show how far it is"
+    summary: "Updating Rime from Settings or the bar no longer opens a terminal. The bar shows how far the download is, and a click on it opens Updates in Settings with the details."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/146"
+    breaking: false
+knownIssues: []
+rollback: null
