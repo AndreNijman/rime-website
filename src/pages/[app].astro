@@ -44,6 +44,7 @@ const schema = [
 ---
 <Base title="Darkroom" description={description} schema={schema}>
   <header class="page-hero">
+    <img class="dr-icon" src="/brand/darkroom-icon.svg" width="88" height="88" alt="" />
     <p class="eyebrow">Darkroom {latest.version}</p>
     <h1>A photo and video editor that opens your RAW files.</h1>
     <p class="lead">Darkroom runs on Android, Windows and Linux. It reads Lightroom presets and <code>.cube</code> LUTs, grades colour in layers, and never changes your original. It's free and open source. It's also early, so expect rough edges.</p>
@@ -211,6 +212,8 @@ const schema = [
   .split-2 > div > p + p { margin-top: 12px; }
   .stack > * + * { margin-top: 14px; }
   .dr-notes li { color: var(--rime-text-primary); }
+
+  .dr-icon { width: clamp(64px, 7vw, 88px); height: auto; }
 
   .dr-get { padding-bottom: clamp(32px, 4vw, 56px); }
   .dr-systems { list-style: none; margin: 0 0 14px; padding: 0; border-top: 1px solid var(--rime-hairline); }

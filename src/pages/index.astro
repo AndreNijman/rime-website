@@ -160,7 +160,10 @@ const osrc = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
   {hasDarkroom && (
     <section class="section" id="darkroom" aria-labelledby="darkroom-title">
       <div class="container-wide split-2 home-split">
-        <h2 id="darkroom-title">Darkroom, for your photos and video.</h2>
+        <div>
+          <img class="darkroom-icon" src="/brand/darkroom-icon.svg" width="72" height="72" alt="" loading="lazy" />
+          <h2 id="darkroom-title">Darkroom, for your photos and video.</h2>
+        </div>
         <div class="stack">
           <p class="lead">Rime's photo and video editor, which also runs on Android, Windows and other Linux systems. It opens RAW files, reads Lightroom presets and LUTs, and never changes your original.</p>
           <p><a href="/darkroom" class="more">See Darkroom and download it <Icon name="arrow-right" size={16} /></a></p>
@@ -211,6 +214,7 @@ const osrc = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
   .work-row p { color: var(--rime-text-secondary); max-width: 58ch; }
   @media (max-width: 760px) { .work-row { grid-template-columns: minmax(0, 1fr); } .work-row h3 { grid-row: auto; } }
   .work-more, .why-more { margin-top: 28px; }
+  .darkroom-icon { margin-bottom: 20px; }
   .darkroom-shot { margin-top: clamp(28px, 4vw, 48px); }
   .pillars { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 clamp(24px, 4vw, 56px); }
   .pillars li { padding: 20px 0 28px; border-top: 1px solid var(--rime-hairline); }
