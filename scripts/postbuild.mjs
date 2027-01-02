@@ -67,7 +67,7 @@ const def = scenes.scenes.find((s) => s.default);
 // The default wallpaper, with its empty sky behind the words and the bird beside
 // them, under the shade the site's own page tops use and a little more.
 const INK = "#f2f2f2", SHADE = def.shade.strength + 0.1;
-const photo = await sharp(join(ROOT, "public", def.image.sources.jpg.at(-1).src)).resize(1640).extract({ left: 0, top: 250, width: 1200, height: 630 }).toBuffer();
+const photo = await sharp(join(ROOT, "public", def.image.sources.jpg.at(-1).src)).resize(1640).extract({ left: 0, top: 250, width: 1200, height: 630 }).png({ compressionLevel: 1 }).toBuffer();
 // The mark's geometry has one home, src/brand/mark.ts.
 const markSrc = readFileSync(join(ROOT, "src/brand/mark.ts"), "utf8");
 const MARK = /\n  path:\s*"([^"]+)"/.exec(markSrc)?.[1];
@@ -83,15 +83,15 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const TITLE_X = 84, TITLE_MAX_W = 560, TITLE_TOP = 290, TITLE_FOOT = 510;
 const titleText = (s, size, x, y, fill) =>
   `<text x="${x}" y="${y}" font-family="Noto Sans, sans-serif" font-weight="600" font-size="${size}" letter-spacing="${(-2 * size / 76).toFixed(2)}" fill="${fill}">${esc(s)}</text>`;
-const widths = new Map();
+// Measured once per line, at one size: the type and its spacing scale together.
+const widths = new Map(), MEASURE = 36;
 async function lineWidth(s, size) {
-  const key = `${size}\u0000${s}`;
-  if (widths.has(key)) return widths.get(key);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="3000" height="${Math.ceil(size * 1.6)}">${titleText(s, size, 0, Math.round(size * 1.2), "#fff")}</svg>`;
-  const { info } = await sharp(Buffer.from(svg)).trim().toBuffer({ resolveWithObject: true });
-  const w = info.width + Math.max(0, -(info.trimOffsetLeft ?? 0));
-  widths.set(key, w);
-  return w;
+  if (!widths.has(s)) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="${Math.ceil(MEASURE * 1.6)}">${titleText(s, MEASURE, 0, Math.round(MEASURE * 1.2), "#fff")}</svg>`;
+    const { info } = await sharp(Buffer.from(svg)).trim().toBuffer({ resolveWithObject: true });
+    widths.set(s, info.width + 1);
+  }
+  return widths.get(s) * size / MEASURE;
 }
 async function wrapMeasured(text, size) {
   const lines = [];
@@ -125,12 +125,12 @@ async function card(out, kicker, title) {
     <text x="${TITLE_X}" y="576" font-family="Noto Sans, sans-serif" font-size="26" fill="${INK}">rimeos.com</text>
   </svg>`;
   mkdirSync(dirname(out), { recursive: true });
-  await sharp(photo).composite([{ input: await sharp(Buffer.from(svg)).png().toBuffer() }]).png({ compressionLevel: 9 }).toFile(out);
+  await sharp(photo).composite([{ input: Buffer.from(svg) }]).jpeg({ quality: 84 }).toFile(out);
 }
 // The site's own tagline (src/data/site.ts), so the card says what the page says.
 const tagline = /tagline:\s*"([^"]+)"/.exec(readFileSync(join(ROOT, "src/data/site.ts"), "utf8"))[1];
-await card(join(DIST, "og/default.png"), "Rime", tagline);
-for (const r of index.releases) await card(join(DIST, `og/updates/${r.id}.png`), r.name, r.title);
+await card(join(DIST, "og/default.jpg"), "Rime", tagline);
+for (const r of index.releases) await card(join(DIST, `og/updates/${r.id}.jpg`), r.name, r.title);
 
 // ── links, assets, alt text, CSP-safe markup, JS budget ───────────────────────
 const exists = (p) => {

@@ -22,7 +22,7 @@ interface Props {
   modified?: Date;          // article:modified_time
   schema?: Node[];          // page-specific JSON-LD nodes (src/lib/seo.ts)
 }
-const { title, description = SITE.description, canonical, og = "/og/default.png", noindex = false, bodyClass, palette, ogAlt, ogType = "website", published, modified, schema = [] } = Astro.props;
+const { title, description = SITE.description, canonical, og = "/og/default.jpg", noindex = false, bodyClass, palette, ogAlt, ogType = "website", published, modified, schema = [] } = Astro.props;
 const fullTitle = title ? `${title} — Rime` : `Rime — ${SITE.tagline}`;
 // build.format "file" builds the home page as /index(.html), which the host
 // redirects to /: a canonical of /index pointed search engines at a redirect.
