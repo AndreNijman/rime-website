@@ -10,3 +10,4 @@ tests/tools/dbg.mjs
 .wrangler/
 scripts/capture/.build/
 __pycache__/
+content/darkroom.json

@@ -9,6 +9,7 @@ import CommandChip from "../components/CommandChip.astro";
 import { software, webPage } from "../lib/seo";
 import { SITE } from "../data/site";
 import downloads from "../../content/downloads.json";
+import { hasDarkroom } from "../lib/darkroom";
 import RemoteDownload from "../components/RemoteDownload.astro";
 const cur = downloads.current, iso = cur.artifacts.find((a) => a.kind === "iso")!;
 // Present only when the release carries a verified Windows app.
@@ -141,6 +142,14 @@ const schema = [
     <p class="measure muted">The phone app for your agent sessions: watch them, reply, pause, stop and start them from anywhere. It also brings the phone's notifications, messages, calls, photos and music to the computer, moves files and the clipboard both ways, and turns the phone into a touchpad and keyboard. Pair it from a Rime machine's Settings once it's installed. <a href="/agents#remote">What it does, and what it can't</a>.</p>
     <RemoteDownload heading={false} />
   </section>
+
+  {hasDarkroom && (
+    <section class="container section-tight" id="darkroom" aria-labelledby="dr-h">
+      <h2 id="dr-h">Darkroom for Android, Windows and Linux</h2>
+      <p class="measure muted">Rime's photo and video editor. It doesn't need Rime.</p>
+      <p><a class="btn" href="/darkroom">Download Darkroom <Icon name="arrow-right" /></a></p>
+    </section>
+  )}
 
   <section class="container section-tight" id="first-update" aria-labelledby="fu-h">
     <h2 id="fu-h" class="h4">Installed from the APEX-OS installer?</h2>

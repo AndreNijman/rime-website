@@ -1,3 +1,4 @@
+import { hasDarkroom } from "../lib/darkroom";
 // Site-wide facts and navigation (spec §4.2). Pages link by these; nothing
 // else hard-codes a repository URL.
 export const SITE = {
@@ -11,6 +12,7 @@ export const SITE = {
     os: "https://github.com/AndreNijman/rime-os",
     shell: "https://github.com/AndreNijman/rime-shell",
     website: "https://github.com/AndreNijman/rime-website",
+    darkroom: "https://github.com/AndreNijman/rime-darkroom",
   },
   // The OS and Shell revisions this site's product claims were checked against.
   pinned: { os: "865a3f478", shell: "e8eccbbf" },
@@ -33,6 +35,8 @@ export const NAV: NavGroup[] = [
       { label: "Why Rime", href: "/why" },
       { label: "Journal", href: "/journal" },
       { label: "Source", href: "/source" },
+      // Only once a version of it is out (src/lib/darkroom.ts).
+      ...(hasDarkroom ? [{ label: "Darkroom photo editor", href: "/darkroom" }] : []),
     ],
   },
   {
@@ -112,6 +116,7 @@ export const FOOTER: NavItem[][] = [
     { label: "Docs", href: "/docs" },
     { label: "Updates", href: "/updates" },
     { label: "Journal", href: "/journal" },
+    ...(hasDarkroom ? [{ label: "Darkroom", href: "/darkroom" }] : []),
   ],
   [
     { label: "Source", href: "/source" },
@@ -129,7 +134,7 @@ export function sectionFor(path: string): string {
   const map: Record<string, string> = {
     "/shell": "Shell", "/system": "System", "/agents": "Agents", "/why": "Why Rime", "/personalise": "Personalise", "/security": "Security",
     "/download": "Download", "/install": "Install", "/docs": "Docs", "/updates": "Updates",
-    "/journal": "Journal", "/source": "Source", "/privacy": "Privacy", "/brand": "Brand", "/sitemap": "Site map",
+    "/journal": "Journal", "/source": "Source", "/privacy": "Privacy", "/brand": "Brand", "/sitemap": "Site map", "/darkroom": "Darkroom",
   };
   return map[top] ?? "Rime";
 }

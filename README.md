@@ -31,6 +31,7 @@ content/
   docs/*.md                   user docs (collection schema in src/content.config.ts)
   journal/*.md                engineering notes
   wallpapers.json             every scene the site may show, with source and licence
+  darkroom.json               GENERATED, not committed: Darkroom's versions (npm run darkroom)
   downloads.json              GENERATED from the GitHub release (npm run downloads)
 assets/wallpapers/            scene sources (Rime's default + five generated for the site)
 src/
@@ -191,6 +192,29 @@ opens `<notes>?from=<previous id>` once per user after a forward update (never
 after a rollback or on first install). Everything this site must provide for
 that exists: stable canonical URLs, the `?from=` view, and the JSON. The site is
 informational only; nothing here is consulted by an update.
+
+## Darkroom
+
+`/darkroom` is the page of [Rime Darkroom](https://github.com/AndreNijman/rime-darkroom).
+Its downloads, release notes and earlier versions are the list Darkroom's own
+release workflow publishes (`releases/feed.json` on its main branch). The
+deploy workflow compares that list with `rimeos.com/darkroom.json` and deploys
+when they differ, so a new version needs no edit here. It is scheduled every 15
+minutes, but GitHub starts scheduled runs late (4 to 9 hours apart in December
+2026). To have a version on the site within minutes, start the workflow after
+publishing: `gh workflow run deploy.yml -R AndreNijman/rime-website`.
+
+- `npm run darkroom` writes `content/darkroom.json` from the published list;
+  `npm run darkroom -- --from tests/fixtures/darkroom-feed.json` uses the example.
+- Without that file there is no page and no link to one.
+- `src/lib/darkroom-feed.mjs` checks the list: a file that isn't in that
+  version's GitHub release, or without a size and SHA-256, is refused. If the list is missing
+  or wrong, the site keeps what it shows. A list with no versions takes the page down.
+- What the page says the app does is checked by hand against Darkroom's
+  `FEATURES.md`. Change the Windows warning once the installer is signed.
+- `node scripts/darkroom-pictures.mjs <folder>` publishes new pictures. They
+  show public domain photos from NASA (images.nasa.gov: KSC-20190925-PH-GEB01_0003,
+  0006, 0008, 0009 and 0010, KSC-2009-1988, KSC-2009-2851).
 
 ## Gates
 

@@ -13,6 +13,8 @@ import GetRime from "../components/GetRime.astro";
 import { latestRelease, releaseHeadline } from "../lib/releases";
 import { SITE } from "../data/site";
 import { software } from "../lib/seo";
+import DarkroomPicture from "../components/DarkroomPicture.astro";
+import { hasDarkroom } from "../lib/darkroom";
 import downloads from "../../content/downloads.json";
 const remote = (downloads as { remote?: { versionName: string } | null }).remote;
 const latest = (await latestRelease())!;
@@ -215,6 +217,23 @@ const osrc = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     </div>
   </section>
 
+  {hasDarkroom && (
+    <section class="section" id="darkroom" aria-labelledby="darkroom-title">
+      <div class="container split split-text">
+        <div class="section-head">
+          <h2 id="darkroom-title">Darkroom, for your photos and video.</h2>
+        </div>
+        <div class="stack">
+          <p class="lead">Rime's photo and video editor, which also runs on Android, Windows and other Linux systems. It opens RAW files, reads Lightroom presets and LUTs, and never changes your original.</p>
+          <p><a href="/darkroom" class="more">See Darkroom and download it <Icon name="arrow-right" size={16} /></a></p>
+        </div>
+      </div>
+      <div class="container darkroom-shot">
+        <DarkroomPicture name="desktop" sizes="(max-width: 1280px) 92vw, 1180px" alt="Darkroom: a photo of a snowy egret split into before and after, with the colour grading wheels beside it" />
+      </div>
+    </section>
+  )}
+
   <!-- 8 — Latest update -->
   <section class="section" id="latest" aria-labelledby="latest-title">
     <div class="container-wide">
@@ -269,6 +288,7 @@ const osrc = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
   .work-row p { color: var(--rime-text-secondary); max-width: 58ch; }
   @media (max-width: 760px) { .work-row { grid-template-columns: 1fr; } .work-row h3 { grid-row: auto; } }
   .work-more { margin-top: 28px; }
+  .darkroom-shot { margin-top: clamp(28px, 4vw, 48px); }
   .pillars { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; margin-top: clamp(28px, 4vw, 48px); }
   .pillar {
     display: grid; align-content: start; gap: 10px; padding: clamp(20px, 2.4vw, 28px); border-radius: 22px; text-decoration: none; color: inherit;
