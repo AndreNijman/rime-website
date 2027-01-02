@@ -140,7 +140,20 @@ export function initFrame(): void {
 
   // ── over the photograph, or past it ───────────────────────────────────────
   const hero = document.querySelector<HTMLElement>(".page-hero");
-  const past = () => { if (hero) frame.toggleAttribute("data-past", hero.getBoundingClientRect().bottom < g.h + 8); };
+  const words = hero ? [...hero.children] as HTMLElement[] : [];
+  const past = () => {
+    if (!hero) return;
+    frame.toggleAttribute("data-past", hero.getBoundingClientRect().bottom < g.h + 8);
+    // Over the photograph the bar has nothing behind its links, so the page's
+    // own words fade out on their way under it (.page-hero > [data-under]).
+    const tops = words.map((w) => w.getBoundingClientRect().top);
+    words.forEach((w, i) => {
+      const under = g.h - tops[i];
+      w.toggleAttribute("data-under", under > -24);
+      if (under > -24) w.style.setProperty("--under", `${under}px`);
+      else w.style.removeProperty("--under");
+    });
+  };
   window.addEventListener("scroll", past, { passive: true });
 
   const onResize = () => {
