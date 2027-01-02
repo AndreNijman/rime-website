@@ -10,14 +10,14 @@ sources:
   - "https://github.com/AndreNijman/rime-os/blob/3bdb14ea8/installer/rime-installer-gui"
   - "https://github.com/AndreNijman/rime-os/blob/3bdb14ea8/.github/workflows/build-installer-iso.yml"
   - "https://github.com/AndreNijman/rime-os/releases/tag/v2.1.0"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/README.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/README.md"
   - "https://github.com/AndreNijman/rime-os/blob/1672d059/README.md"
   - "https://github.com/AndreNijman/rime-os/blob/1672d059/installer/build-live-iso.sh"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/trust-enforcement.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/trust.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/ops.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/libexec/rime-migrate-from-apex"
-verified: "rime-os@865a3f478"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/trust-enforcement.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/trust.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/ops.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/libexec/rime-migrate-from-apex"
+verified: "rime-os@75e674950"
 ---
 
 The installer is a network installer: a small ISO that boots a live
@@ -186,6 +186,11 @@ firmware setup.
 The stick boots with Secure Boot on or off, on UEFI or legacy BIOS: it starts
 through Fedora's signed shim and kernel.
 
+**"Verification failed: Security Violation"** instead of the menu means the
+computer did not read the stick correctly. Try another USB port on the computer
+itself, then write the ISO again, then try another stick. Leave Secure Boot on:
+it has just caught a damaged file.
+
 The menu has three entries:
 
 | Entry | Use it when |
@@ -272,13 +277,24 @@ The install takes 10 to 25 minutes, depending on your connection. When it
 finishes, remove the stick and restart.
 
 If you set a Secure Boot password, a blue **MOK management** screen appears
-once. Choose **Enroll MOK**, **Continue**, **Yes**, type the password, then
-**Reboot**. The firmware uses this screen to confirm that a person is at the
-machine.
+once. If it says *Press any key*, press one within 10 seconds. Choose **Enroll
+MOK**, **Continue**, **Yes**, type the password, then **Reboot**. The screen is
+there to confirm that a person is at the machine. Do it soon: after about five
+minutes the computer may restart by itself, without the key.
 
-If Secure Boot is on and you skipped enrolment, the installed kernel does not
-boot: it is signed with Rime's own key, which the boot chain trusts only once it
-is enrolled. Turn Secure Boot off in the firmware settings to boot it.
+If Secure Boot is on and the key is not enrolled, because you skipped it or
+missed that screen, the computer stops at **bad shim signature**: the kernel is
+signed with Rime's own key, which the boot chain trusts only once it is
+enrolled. You can still enrol it, without the password:
+
+1. Press a key twice to get the boot menu, and choose **Enrol the Rime OS Secure
+   Boot key**.
+2. On the blue screen, press a key and choose **Enroll key from disk**.
+3. Open the EFI partition (`EFI-SYSTEM`, `RIME-ESP` or `RIMEESP`), then `EFI`,
+   `rime` and `rime-mok.der`.
+4. Choose **Continue**, **Yes**, **Reboot**.
+
+Or turn Secure Boot off in the firmware settings.
 [Verify what you run](/docs/verify) says what Secure Boot does and does not
 cover on Rime.
 

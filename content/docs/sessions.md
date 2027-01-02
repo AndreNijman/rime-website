@@ -5,17 +5,17 @@ section: "Use"
 order: 40
 sources:
   - "https://github.com/AndreNijman/rime-os/blob/f57aba29a/flake.lock"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/README.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/Containerfile.base"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/desktop/rime-greet/GreetContext.qml"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/desktop/wayland-sessions/rime-gaming.desktop"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/gaming-and-sessions.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/recovery.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/desktop/labwc/rc.xml"
-  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/README.md"
-  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/src/services/compositor/CompositorService.qml"
-  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/src/services/config_tab/KeybindService.qml"
-verified: "rime-os@865a3f478"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/README.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/Containerfile.base"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/desktop/rime-greet/GreetContext.qml"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/desktop/wayland-sessions/rime-gaming.desktop"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/gaming-and-sessions.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/recovery.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/desktop/labwc/rc.xml"
+  - "https://github.com/AndreNijman/rime-shell/blob/ab1c5088/README.md"
+  - "https://github.com/AndreNijman/rime-shell/blob/ab1c5088/src/services/compositor/CompositorService.qml"
+  - "https://github.com/AndreNijman/rime-shell/blob/ab1c5088/src/services/config_tab/KeybindService.qml"
+verified: "rime-os@75e674950"
 ---
 
 ## Rime's five sessions
@@ -54,7 +54,8 @@ The default, and the session Rime Shell supports most fully.
 - Windows open, move and change workspace on springs; a closing window shrinks
   away over 200 ms. Hyprland's animations follow Rime Shell's motion speed and
   Reduce Motion setting.
-- SUPER with the left mouse button drags a window; SUPER with the right button
+- SUPER with the left mouse button drags a window, Rime's own Settings and
+  notepad included; SUPER with the right button
   resizes it. SUPER with the scroll wheel changes workspace.
 - Ten workspaces, plus a scratchpad (SUPER+S).
 - The tiling layout (dwindle, master, monocle or scrolling) shows in the top bar
@@ -82,7 +83,8 @@ tile, recording a shortcut by pressing it, and window picking for screenshots.
 ## Rime Floating (labwc)
 
 - Windows float and have title bars, so the top bar reserves its full height.
-- The top bar names the window you are in. Press the name for every open window.
+- The top bar shows an icon for each open app. With more than five, or too little
+  room, an arrow beside them lists every open window.
 - Alt+Tab is labwc's own switcher, across every desktop.
 - SUPER with an arrow key moves a window to that edge of the screen;
   SUPER+SHIFT with an arrow key snaps it to that edge. SUPER+SHIFT+SPACE keeps a

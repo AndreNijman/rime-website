@@ -4,17 +4,17 @@ description: "Every network contact a stock Rime install makes without being ask
 section: "Reference"
 order: 40
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/units/rime-remoted.service"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/remote.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/relay/wrangler.jsonc"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/NetworkManager/21-rime-connectivity.conf"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/units/10-rime-countme-nonfatal.conf"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/units/rime-update-check.timer"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/update-channels.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/qualify.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/Containerfile.core"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/nixos/fedora-defaults.md"
-verified: "rime-os@865a3f478"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/units/rime-remoted.service"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/remote.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/relay/wrangler.jsonc"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/NetworkManager/21-rime-connectivity.conf"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/units/10-rime-countme-nonfatal.conf"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/units/rime-update-check.timer"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/update-channels.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/qualify.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/Containerfile.core"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/nixos/fedora-defaults.md"
+verified: "rime-os@75e674950"
 ---
 
 ## The short version

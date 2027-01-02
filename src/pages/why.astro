@@ -30,7 +30,7 @@ const SRC = [
   ["CachyOS wiki: sched-ext", "https://wiki.cachyos.org/configuration/sched-ext/"],
   ["Bazzite: handheld scheduler configuration", "https://github.com/ublue-os/bazzite/blob/main/system_files/deck/shared/etc/scx_loader/config.toml"],
   ["GamingOnLinux: SteamOS 3.8", "https://www.gamingonlinux.com/2026/06/steamos-3-8-is-out-with-initial-steam-machine-support-desktop-mode-upgrades-new-graphics-drivers/"],
-  ["Fedora 43 packages: scx_rustland", "https://mdapi.fedoraproject.org/f43/pkg/scx_rustland"],
+  ["Fedora packages: scx_rustland", "https://packages.fedoraproject.org/pkgs/rust-scx_rustland/scx_rustland/"],
   ["Fedora Magazine: the Linux MCP server", "https://fedoramagazine.org/find-out-how-your-fedora-system-really-feels-with-the-linux-mcp-server/"],
   ["Ubuntu 26.04 LTS release notes", "https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/"],
   ["KDE Connect", "https://kdeconnect.kde.org/"],
@@ -77,7 +77,7 @@ const n = (i: number) => `<a href="#src-${i}" class="fn" aria-label="source ${i}
   <section class="container-wide section-tight" id="compare" aria-labelledby="cmp-h">
     <div class="container-inner">
       <h2 id="cmp-h" class="h2s">How it compares</h2>
-      <p class="muted cmp-lead">Topic by topic, against the distributions people usually weigh Rime against. Every statement about another distribution links to its own documentation or code; numbers in the table are the sources at the end of the page, checked on 29 September 2026. The Rime column was checked again on 30 December 2026.</p>
+      <p class="muted cmp-lead">Topic by topic, against the distributions people usually weigh Rime against. Every statement about another distribution links to its own documentation or code; numbers in the table are the sources at the end of the page, checked on 29 September 2026. The Rime column was checked again on 2 January 2027.</p>
     </div>
     <table class="compare" role="table">
       <thead><tr role="row"><th scope="col" role="columnheader">Topic</th><th scope="col" role="columnheader">Rime</th><th scope="col" role="columnheader">Elsewhere</th><th scope="col" role="columnheader">Where that leaves Rime</th></tr></thead>
@@ -96,7 +96,7 @@ const n = (i: number) => `<a href="#src-${i}" class="fn" aria-label="source ${i}
         </tr>
         <tr role="row">
           <th scope="row" role="rowheader">Installing more software</th>
-          <td role="cell" data-label="Rime">One command, <code>rime install</code>: names from Rime's own catalogue, then Flathub. It does not take <code>.rpm</code>, <code>.deb</code> or AppImage files; the image-based edition does, along with Fedora and COPR packages.</td>
+          <td role="cell" data-label="Rime">One command, <code>rime install</code>: names from Rime's own catalogue, then Flathub. It does not take <code>.rpm</code> or <code>.deb</code> files; the image-based edition does, along with Fedora and COPR packages. AppImages run without being installed.</td>
           <td role="cell" data-label="Elsewhere">Fedora Atomic layers packages with rpm-ostree, alongside Toolbox and Flatpak <Fragment set:html={n(1)} />. System extensions are not new: fedora-sysexts and KDE Linux use them <Fragment set:html={n(11)} /> <Fragment set:html={n(12)} />. Universal Blue images add Homebrew <Fragment set:html={n(13)} />.</td>
           <td role="cell" data-label="Where that leaves Rime">Not a new mechanism, and a much shorter list than Fedora's or NixOS's own. Anything in neither the catalogue nor Flathub goes in a <code>rime env</code> container.</td>
         </tr>

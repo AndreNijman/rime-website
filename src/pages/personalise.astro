@@ -14,7 +14,7 @@ const g = scenes.generator;
 <Base title="Personalise" description="Rime takes its colours from your wallpaper: matugen reads it, and every surface, text and accent role in the desktop is derived from the result.">
   <header class="page-hero">
     <h1>Your wallpaper sets the colour.</h1>
-    <p class="lead">Rime takes its palette from what you put behind your windows: panels, text, accent, selection and the lock screen. In the dark the background itself stays pure black.</p>
+    <p class="lead">Rime takes its palette from what you put behind your windows: panels, text, accent, selection and the lock screen. In the dark the background itself stays pure black, unless you give it a colour of your own.</p>
   </header>
 
   <section class="container-wide" id="palette" aria-labelledby="pal-h">
@@ -55,12 +55,13 @@ const g = scenes.generator;
       <ul class="facts">
         <li>Body text aims for 7:1 on every surface, secondary text 4.5:1, icons 3:1. If a wallpaper's palette misses a target, a stronger mix replaces that role, and the Shell logs which one.</li>
         <li>Warnings, errors and success keep fixed hues: they have to read as alarming on every wallpaper, and every one clears 4.5:1.</li>
-        <li>The accent is always the scheme's primary colour. There is no manual accent override.</li>
-        <li>In the dark the background is pure black with every wallpaper. A light palette keeps its own, since its text is dark.</li>
+        <li>The accent is the scheme's primary colour. In Settings, Appearance you can have matugen choose another way (content, tonal spot, fidelity, fruit salad, neutral or monochrome).</li>
+        <li>You can also set your own background, accent, text, icon and border colours there. They change Rime Shell only: the terminal and the window borders keep the wallpaper's.</li>
+        <li>Until you set your own, the dark background is pure black with every wallpaper. A light palette keeps its own, since its text is dark.</li>
       </ul>
     </div>
     <Evidence links={[{ label: "roles.js", href: s("src/theme/roles.js") }, { label: "Colors.qml", href: s("src/theme/Colors.qml") }, { label: "WallpaperService.qml", href: s("src/services/WallpaperService.qml") }, { label: "matugen.toml.in", href: s("src/config/matugen.toml.in") }]}>
-      The command, as the Shell runs it: <code>{g.command}</code>.
+      The command, as the Shell runs it until you pick another scheme: <code>{g.command}</code>.
     </Evidence>
   </section>
 
