@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.18.2. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.19"
+product: "rime"
+name: "Rime 2026.12.19"
+title: "Faster image builds from merge to published image"
+date: "2026-12-18T17:41:48Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "Image builds publish faster after a merge. Nothing changes on an installed machine: the image contents are the same, and so is the size of rime update."
+predecessor: "2026.12.18.2"
+provenance:
+  osRevision: "9c9805f714b41173335a36472b3d97c1432333b5"
+  shellRevision: "f2dbd4655833d2f7f4ccf30d083ada6cae95d4c9"
+  imageDigest: "sha256:67ae9b885e2297d755cbdaa7435c1c237669181a79421e47be2d2a7546a85e61"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/50345257571"
+  iso: null
+  reissues: []
+highlights:
+  - "faster-image-builds-from-merge-to-published-imag"
+changes:
+  - id: "faster-image-builds-from-merge-to-published-imag"
+    area: "system"
+    kind: "improved"
+    title: "Faster image builds from merge to published image"
+    summary: "Image builds publish faster after a merge. Nothing changes on an installed machine: the image contents are the same, and so is the size of rime update."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/242"
+    breaking: false
+knownIssues: []
+rollback: null

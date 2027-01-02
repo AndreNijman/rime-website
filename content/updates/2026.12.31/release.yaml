@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.30.9. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.31"
+product: "rime"
+name: "Rime 2026.12.31"
+title: "Ask for enough disk space for every update"
+date: "2026-12-30T20:56:24Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "Rime now asks for at least 17 GB of disk, 19 GB with gaming, so there is always room for a full update."
+predecessor: "2026.12.30.9"
+provenance:
+  osRevision: "db9c04dc54c6d04b210f9ed447d518e6b5d37049"
+  shellRevision: "e8eccbbfe5aece413607ee0534110c0460e7d12d"
+  imageDigest: "sha256:f224f3ad7be08deebea5e6d5ddd5910f7fdef0c9d204c9e3f3e4c5757c223003"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/52835807530"
+  iso: null
+  reissues: []
+highlights:
+  - "ask-for-enough-disk-space-for-every-update"
+changes:
+  - id: "ask-for-enough-disk-space-for-every-update"
+    area: "system"
+    kind: "fixed"
+    title: "Ask for enough disk space for every update"
+    summary: "Rime now asks for at least 17 GB of disk, 19 GB with gaming, so there is always room for a full update."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/329"
+    breaking: false
+knownIssues: []
+rollback: null

@@ -1,0 +1,55 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.19.7. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.19.8"
+product: "rime"
+name: "Rime 2026.12.19.8"
+title: "Draw the Drift mark in the bar and About"
+date: "2026-12-19T08:24:58Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "3 changes, to the system and Rime Shell."
+predecessor: "2026.12.19.7"
+provenance:
+  osRevision: "b109a41c6396e514df5a406ebca3bc3ff02ec070"
+  shellRevision: "c84263367ce80ba9b8a613c5fafcdf23ebdebf3a"
+  imageDigest: null
+  nixManifest: "sha256:98afa71714bac12736403e4e346e8f42221423ad61c9a7f3abb790fecc8b82e5"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "bound-the-cache-gate-s-git-listing-and-report-a"
+  - "end-cosmic-s-logout-hang-in-cosmic-settings-daem"
+  - "draw-the-drift-mark-in-the-bar-and-about"
+changes:
+  - id: "bound-the-cache-gate-s-git-listing-and-report-a"
+    area: "system"
+    kind: "fixed"
+    title: "Bound the cache gate's git listing and report a failed start"
+    summary: "Nothing changes on installed machines. A release no longer fails when the build host's look-up of Rime's cache stalls for one try."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/253"
+    breaking: false
+  - id: "end-cosmic-s-logout-hang-in-cosmic-settings-daem"
+    area: "system"
+    kind: "fixed"
+    title: "End COSMIC's logout hang in cosmic-settings-daemon"
+    summary: "- Logging out of COSMIC no longer sometimes takes a minute and a half."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/254"
+    breaking: false
+  - id: "draw-the-drift-mark-in-the-bar-and-about"
+    area: "shell"
+    kind: "new"
+    title: "Draw the Drift mark in the bar and About"
+    summary: "The Rime button in the bar and the About page show the new Drift logo."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/89"
+    breaking: false
+knownIssues: []
+rollback: null

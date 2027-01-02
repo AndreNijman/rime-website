@@ -4,14 +4,14 @@ description: "A laptop with agent sessions running keeps working, VPN included, 
 section: "Use"
 order: 60
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/lid.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/lid.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rimed-core/src/lid.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/units/rime-lid.service"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/agent-runtime.md"
-  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/src/services/lid.js"
-  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/src/services/home/QuickSettings.qml"
-verified: "rime-os@865a3f478"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/lid.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/lid.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rimed-core/src/lid.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/units/rime-lid.service"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/agent-runtime.md"
+  - "https://github.com/AndreNijman/rime-shell/blob/ab1c5088/src/services/lid.js"
+  - "https://github.com/AndreNijman/rime-shell/blob/ab1c5088/src/services/home/QuickSettings.qml"
+verified: "rime-os@75e674950"
 ---
 
 ## What happens when you close the lid
@@ -59,13 +59,13 @@ The pin is saved in `~/.config/rime/lid.toml`.
 
 ### In Rime Shell
 
-- **Quick Settings**, on the Dashboard's Home page, has a **Lid stays awake**
-  tile. Tapping it switches between *on* and *auto*. The tile is lit when you
+- **Quick settings**, the last icon in the top bar, has a **Lid stays awake**
+  switch, under the arrow. Tapping it switches between *on* and *auto*. It is lit when you
   have pinned it on; the line under it says what the machine is doing.
-- Settings, **System, Closing the Lid** shows the same decision, the last
-  closed period, and the *off* setting, which the tile cannot select.
+- Settings, **System, Closing the lid** shows the same decision, the last
+  closed period, and the *off* setting, which the switch cannot select.
 
-**Caffeine** is a different thing. It keeps the screen from dimming, blanking
+**Keep awake** is a different thing. It keeps the screen from dimming, blanking
 and locking while you work, and does nothing about the lid.
 
 ## The guards

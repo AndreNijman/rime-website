@@ -1,0 +1,71 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.16.2. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.16.3"
+product: "rime"
+name: "Rime 2026.12.16.3"
+title: "Login screen names each desktop and shows its logo"
+date: "2026-12-15T19:02:18Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "5 changes, to the system and Rime Shell."
+predecessor: "2026.12.16.2"
+provenance:
+  osRevision: "711e6504d4732b6dff4e06a32a0be7c504023775"
+  shellRevision: "94cdab5de4f6f0e6b960e7683629223c7086a97b"
+  imageDigest: null
+  nixManifest: "sha256:d86616769c9a77cd70c4a65491763712b9bbbd9521eafe97896034b068180f81"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "release-checks-run-beside-the-build-so-updates-a"
+  - "open-folders-in-the-desktop-s-own-file-manager-n"
+  - "login-screen-names-each-desktop-and-shows-its-lo"
+changes:
+  - id: "release-checks-run-beside-the-build-so-updates-a"
+    area: "system"
+    kind: "improved"
+    title: "Release checks run beside the build, so updates are published sooner"
+    summary: "On some boots the startup logo could flash on screen for about a second when you logged out or the login screen restarted. It no longer does."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/231"
+    breaking: false
+  - id: "open-folders-in-the-desktop-s-own-file-manager-n"
+    area: "system"
+    kind: "fixed"
+    title: "Open folders in the desktop's own file manager, not in an installed Flatpak app"
+    summary: "Folders now open in the file manager of the desktop you are using, even after you install a Flatpak app that can also open folders (such as a disk-usage tool). PDFs, images, music and videos also keep opening in Rime's own viewers unless you choose another app."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/239"
+    breaking: false
+  - id: "login-screen-names-each-desktop-and-shows-its-lo"
+    area: "system"
+    kind: "new"
+    title: "Login screen names each desktop and shows its logo"
+    summary: "The login screen now lists each desktop by its own name (Hyprland, niri, labwc, GNOME, KDE Plasma, COSMIC) with its logo beside it. A desktop you picked before the update is still the one you get."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/238"
+    breaking: false
+  - id: "the-notch-shows-the-focused-window-s-current-tit"
+    area: "shell"
+    kind: "new"
+    title: "The notch shows the focused window's current title"
+    summary: "The notch now shows the focused window's current title, such as the page you are on or the folder you have open, and follows it as it changes."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/81"
+    breaking: false
+  - id: "settings-names-each-compositor-hyprland-niri-or"
+    area: "shell"
+    kind: "new"
+    title: "Settings names each compositor Hyprland, niri or labwc"
+    summary: "Settings now calls each desktop by its own name, Hyprland, niri or labwc, the same names the login screen uses."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/83"
+    breaking: false
+knownIssues: []
+rollback: null

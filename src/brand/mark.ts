@@ -6,8 +6,8 @@
 // The geometry is copied from rime-os (`source` below; docs/branding.md there
 // is the rule book) and nothing else in the site knows its shape: the header,
 // footer, opening animation, brand page and social cards all read this file.
-// The static files (public/favicon.*, public/apple-touch-icon.png,
-// public/brand/*) are rime-os exports; scripts/brand-assets.mjs re-copies them.
+// The static files are made from rime-os exports by scripts/brand-assets.mjs:
+// public/brand/rime-* as they are, the tab and touch icons in orange.
 //
 // Colour: the mark is ONE colour, the accent. On this site that is the current
 // scene's accent role; where there is no scene it is Rime Blue on dark and

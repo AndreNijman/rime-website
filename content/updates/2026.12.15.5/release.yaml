@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.15.4. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.15.5"
+product: "rime"
+name: "Rime 2026.12.15.5"
+title: "Every release now builds and publishes all desktop variants"
+date: "2026-12-15T00:23:29Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "2 changes, to the system."
+predecessor: "2026.12.15.4"
+provenance:
+  osRevision: "536625ec3e542a24e23ffa4aed50e21cfb6c0772"
+  shellRevision: "56521846c646b1083999f9744642696c321acfca"
+  imageDigest: null
+  nixManifest: "sha256:38e265e86dd01afb0b7760225cc0683e24521688c35aa0e6eae4ad5841a20a17"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "a-live-update-is-no-longer-undone-because-an-unr"
+  - "every-release-now-builds-and-publishes-all-deskt"
+changes:
+  - id: "a-live-update-is-no-longer-undone-because-an-unr"
+    area: "system"
+    kind: "fixed"
+    title: "A live update is no longer undone because an unrelated service was waiting to retry"
+    summary: "A live update is no longer rolled back to the next restart just because the update check, or another timer- or socket-started service, was waiting to retry after a failure."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/227"
+    breaking: false
+  - id: "every-release-now-builds-and-publishes-all-deskt"
+    area: "system"
+    kind: "new"
+    title: "Every release now builds and publishes all desktop variants"
+    summary: "Rime OS on NixOS now publishes every variant in every release. If you switched on GNOME, KDE Plasma or COSMIC with rime install, it arrives at your next update. That update downloads more for each desktop: about 265 MiB for GNOME, 880 MiB for KDE Plasma and 900 MiB for COSMIC."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/224"
+    breaking: false
+knownIssues: []
+rollback: null

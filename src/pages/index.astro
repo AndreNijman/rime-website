@@ -2,86 +2,70 @@
 import Base from "../layouts/Base.astro";
 import ProductStage from "../components/ProductStage.astro";
 import PaletteRail from "../components/PaletteRail.astro";
-import MotionLab from "../components/MotionLab.astro";
 import DeploymentFlow from "../components/DeploymentFlow.astro";
 import CommandChip from "../components/CommandChip.astro";
 import Evidence from "../components/Evidence.astro";
 import Icon from "../components/Icon.astro";
-import Convergence from "../components/Convergence.astro";
 import LatestRelease from "../components/LatestRelease.astro";
 import GetRime from "../components/GetRime.astro";
 import { latestRelease, releaseHeadline } from "../lib/releases";
 import { SITE } from "../data/site";
 import { software } from "../lib/seo";
+import DarkroomCompare from "../components/DarkroomCompare.astro";
+import { hasDarkroom } from "../lib/darkroom";
 import downloads from "../../content/downloads.json";
 const remote = (downloads as { remote?: { versionName: string } | null }).remote;
 const latest = (await latestRelease())!;
-const src = (p: string) => `${SITE.repos.shell}/blob/${SITE.pinned.shell}/${p}`;
 const osrc = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
 ---
 <Base schema={[software({ version: latest.id })]} description={SITE.description}>
-  <!-- 0 — Entry -->
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="container-wide hero-grid">
-      <div class="hero-copy">
-        <Convergence />
-        <a class="hero-release" href={`/updates/${latest.id}`}>
-          <span class="mono">{latest.name}</span><span>{releaseHeadline(latest)}</span><Icon name="arrow-right" size={15} />
-        </a>
-        <h1 id="hero-title" class="display hero-title">
-          <span class="hero-line">A Linux system</span>
-          <span class="hero-line">that moves as one.</span>
-        </h1>
-        <p class="lead hero-lead">One signed system that updates in one step and can go back. A desktop that grows from its own notches. Agents that work for you, fenced in.</p>
-        <div class="hero-actions">
-          <a href="/download" class="btn btn-primary btn-lg"><Icon name="download" /> Download Rime</a>
-          <a href="/why" class="btn btn-lg">Why Rime <Icon name="arrow-right" /></a>
+  <header class="page-hero home-hero">
+    <h1>{SITE.tagline}</h1>
+    <p class="lead">One signed system that updates in one step and can go back. A desktop that opens out of its own bar and takes its colour from your wallpaper. Coding agents that stay in a sandbox.</p>
+    <div class="hero-actions">
+      <a href="/download" class="btn btn-primary btn-lg"><Icon name="download" /> Download Rime</a>
+      <a href="/why" class="btn btn-lg">Why Rime</a>
+    </div>
+    <p class="hero-release"><a href={`/updates/${latest.id}`}>{latest.name}: {releaseHeadline(latest)}</a></p>
+  </header>
+
+  <section class="section first" id="shell" aria-labelledby="shell-title">
+    <div class="container-wide">
+      <div class="split-2 home-split">
+        <h2 id="shell-title">A bar with nothing in the way.</h2>
+        <div class="stack">
+          <p class="lead">The clock hangs from the middle of the screen with whatever is playing beside it, and everything else stands straight on the wallpaper. Press the clock and its black plate grows into the Dashboard. Press an icon and its panel pours out from under it, then folds back where it came from.</p>
+          <p><a href="/shell" class="more">Rime Shell, panel by panel <Icon name="arrow-right" size={16} /></a></p>
         </div>
       </div>
-    </div>
-    <div class="container-wide hero-stage">
-      <ProductStage id="hero-stage" tour eager acts={["dashboard", "agents", "network", "notifications"]} caption={`The real Rime Shell, recorded at 3840 × 2400 in ${SITE.recorded.when} and played back as you use it. The Dashboard has been tidied since. Click the centre notch, the Wi-Fi icon or the bell.`} />
+      <ProductStage id="home-stage" tour caption={`The real Rime Shell, recorded in ${SITE.recorded.when}. Click the clock or an icon at the right of its bar.`} />
     </div>
   </section>
 
-  <!-- 1 — Why Rime -->
   <section class="section" id="why" aria-labelledby="why-title">
     <div class="container-wide">
       <div class="section-head">
         <h2 id="why-title">One operating system, not a pile of parts.</h2>
-        <p class="lead">Many distributions hand you a base and leave the rest to you. Rime builds the system, the desktop, the agent runtime and the gaming stack as one system, tests them together, signs the result, and updates it in one step.</p>
+        <p class="lead">Many distributions hand you a base and leave the rest to you. Rime builds the system, the desktop, the agent runtime and the gaming stack together, tests them together, signs the result and updates it in one step.</p>
       </div>
-      <div class="pillars">
-        <a class="pillar" href="/system#updates">
-          <h3>One system, updated live or staged</h3>
-          <p>When it can, an update switches parts that can change in place, such as Rime Shell and Rime's own services, over while you work, and puts them back if a check fails. The kernel and system libraries wait for your next reboot. The previous system stays, one command away.</p>
-        </a>
-        <a class="pillar" href="/security#updates">
-          <h3>Checked before it's installed</h3>
-          <p><code>rime update</code> refuses a release that Rime's own build workflow did not sign, and says why.</p>
-        </a>
-        <a class="pillar" href="/agents">
-          <h3>Agents, built in and fenced in</h3>
-          <p>Claude Code, Codex and others run as sessions the system tracks: sandboxed, root only when you approve it, using credentials they can never read.</p>
-        </a>
-        <a class="pillar" href="/system#packages">
-          <h3>Software that doesn't block updates</h3>
-          <p>What you install sits beside the system, not inside it: programs from Rime's catalogue, everything else from Flathub.</p>
-        </a>
-        <a class="pillar" href="/system#gaming">
-          <h3>Gaming, set up in the system</h3>
-          <p>Rime builds its own CachyOS kernel with the BORE scheduler and NTSYNC for Windows games. The NVIDIA driver ships signed for GTX 16, RTX 20 and newer; AMD and Intel run on Mesa.</p>
-        </a>
-        <a class="pillar" href="/shell">
-          <h3>One desktop, designed as a whole</h3>
-          <p>The same Shell, palette and motion on tiling, scrolling and floating sessions, from the login screen to the lock screen.</p>
-        </a>
-      </div>
+      <ul class="pillars">
+        <li><h3><a href="/system#updates">Updated live or staged</a></h3>
+          <p>When it can, an update switches over the parts that can change in place while you work, and puts them back if a check fails. The kernel and system libraries wait for your next reboot. The previous system stays, one command away.</p></li>
+        <li><h3><a href="/security#updates">Checked before it's installed</a></h3>
+          <p><code>rime update</code> refuses a release that Rime's own build workflow did not sign, and says why.</p></li>
+        <li><h3><a href="/agents">Agents, fenced in</a></h3>
+          <p>Claude Code, Codex and others run as sessions the system tracks: sandboxed, root only when you approve it, using credentials they can never read.</p></li>
+        <li><h3><a href="/system#packages">Software that doesn't block updates</a></h3>
+          <p>What you install sits beside the system, not inside it: programs from Rime's catalogue, everything else from Flathub.</p></li>
+        <li><h3><a href="/system#gaming">Gaming, already set up</a></h3>
+          <p>Rime builds its own CachyOS kernel with the BORE scheduler and NTSYNC for Windows games. The NVIDIA driver ships signed for GTX 16, RTX 20 and newer; AMD and Intel run on Mesa.</p></li>
+        <li><h3><a href="/shell">One desktop throughout</a></h3>
+          <p>The same Shell on tiling, scrolling and floating sessions, and the same plates and colours on the login and lock screens.</p></li>
+      </ul>
       <p class="why-more"><a href="/why" class="more">How Rime compares with other distributions <Icon name="arrow-right" size={16} /></a></p>
     </div>
   </section>
 
-  <!-- 2 — System -->
   <section class="section" id="system" aria-labelledby="system-title">
     <div class="container-wide">
       <div class="section-head">
@@ -103,15 +87,12 @@ const osrc = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     </div>
   </section>
 
-  <!-- 3 — Agents -->
   <section class="section" id="agents" aria-labelledby="agents-title">
-    <div class="container split split-text">
-      <div class="section-head">
-        <h2 id="agents-title">Agents that answer to you.</h2>
-      </div>
+    <div class="container-wide split-2 home-split">
+      <h2 id="agents-title">Agents that answer to you.</h2>
       <div class="stack">
-        <p class="lead">Rime runs coding agents as sessions the system keeps track of. Type <code>a</code> and Claude Code, Codex, OpenCode, Gemini or Kimi starts in a sandbox that holds your project and nothing else. The Agent Center puts every session that needs you at the top. When an agent needs the system changed, it asks, and you approve it at the machine.</p>
-        <ul class="agent-facts">
+        <p class="lead">Rime runs coding agents as sessions the system keeps track of. Type <code>a</code> and Claude Code, Codex, OpenCode, Gemini or Kimi starts in a sandbox that holds your project and nothing else. When an agent needs the system changed, it asks, and you approve it at the machine.</p>
+        <ul class="facts">
           <li><strong>Root only when you say so.</strong> A closed list of eight requests, each approved by you at the machine, never from inside the agent's terminal. Lifting a session's sandbox takes your administrator password too, and has a time limit.</li>
           <li><strong>Credentials it can use, never read.</strong> Git pushes and deploys run through a root broker that does the work itself and returns only the result, never the credential.</li>
           <li><strong>Close the lid, keep working.</strong> A laptop with live sessions stays awake with the lid shut, VPN included, and still suspends if it gets too hot or too low.</li>
@@ -122,61 +103,22 @@ const osrc = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     </div>
   </section>
 
-  <!-- 4 — Shell -->
-  <section class="section" id="shell" aria-labelledby="shell-title">
-    <div class="container split split-text">
-      <div class="section-head">
-        <h2 id="shell-title">Everything grows from where it belongs.</h2>
-      </div>
-      <div class="stack">
-        <p class="lead">The Dashboard is the centre notch, grown. Wi-Fi and notifications pour out of the right notch and share one surface, so switching between them reshapes it instead of closing and reopening it. Close either and it folds back into the notch it came from.</p>
-        <Evidence links={[
-          { label: "SurfaceLifecycle.qml", href: src("src/components/SurfaceLifecycle.qml") },
-          { label: "geometry.js", href: src("src/shapes/fluid/geometry.js") },
-          { label: "RightPanel.qml", href: src("src/popups/RightPanel.qml") },
-        ]}>
-          Surfaces run on springs that keep their velocity. Reverse one halfway and it bends back instead of restarting from rest.
-        </Evidence>
-        <p><a href="/shell" class="more">Every surface, on the Shell page <Icon name="arrow-right" size={16} /></a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5 — Personalise -->
-  <section class="section personalise" id="colour" aria-labelledby="colour-title">
+  <section class="section" id="colour" aria-labelledby="colour-title">
     <div class="container-wide">
       <div class="section-head">
-        <h2 id="colour-title">Your wallpaper becomes the palette.</h2>
-        <p class="lead">Rime reads your wallpaper with matugen and derives every surface, text and accent role from it. Change the wallpaper and the desktop retunes: bar, panels, lock screen, window borders, terminal prompt.</p>
+        <h2 id="colour-title">Your wallpaper sets the colour.</h2>
+        <p class="lead">Rime reads your wallpaper with matugen and takes its accent, text and panel colours from it. In the dark the background stays pure black unless you choose a colour for it. Pick one of the two wallpapers that come with Rime: the desktop changes first, then this page.</p>
       </div>
       <div class="pers-grid">
         <PaletteRail stage="colour-stage" />
-        <ProductStage id="colour-stage" controls={false} label="The desktop in the chosen wallpaper's palette" caption="Pick a wallpaper: the stage switches to the real shell recorded in its palette, and this page follows." />
+        <ProductStage id="colour-stage" controls={false} still="quick" acts={["dashboard", "quick", "network", "notifications"]} label="The desktop in the chosen wallpaper's palette" caption="The same desktop, recorded with each wallpaper." />
       </div>
-      <Evidence links={[
-        { label: "scripts/build-scenes.mjs", href: "/source#palettes" },
-        { label: "roles.js", href: src("src/theme/roles.js") },
-        { label: "WallpaperService.qml", href: src("src/services/WallpaperService.qml") },
-      ]}>
-        These palettes are what Rime's own command produced — <code>matugen image … --type scheme-content</code> — resolved by the Shell's <code>roles.js</code> and checked for contrast before this page was built. For Rime's default wallpaper the result matches the Shell's test fixture byte for byte. The first wallpaper ships with Rime; the other five were generated for this site.
-      </Evidence>
+      <p class="why-more"><a href="/personalise" class="more">What follows the wallpaper <Icon name="arrow-right" size={16} /></a></p>
     </div>
   </section>
 
-  <!-- 6 — Motion -->
-  <section class="section" id="motion" aria-labelledby="motion-title">
-    <div class="container-wide">
-      <div class="section-head">
-        <h2 id="motion-title">Motion has an origin.</h2>
-        <p class="lead">Nothing fades up out of the middle of the screen. A surface starts as the notch or edge it grows from, and its outline is rebuilt every frame from a few named measurements — width, depth, shoulder, corner — each carried by its own spring.</p>
-      </div>
-      <MotionLab />
-    </div>
-  </section>
-
-  <!-- 7 — Work and play -->
   <section class="section" id="work" aria-labelledby="work-title">
-    <div class="container">
+    <div class="container-wide">
       <div class="section-head">
         <h2 id="work-title">For work, and for play.</h2>
       </div>
@@ -215,73 +157,70 @@ const osrc = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
     </div>
   </section>
 
-  <!-- 8 — Latest update -->
+  {hasDarkroom && (
+    <section class="section" id="darkroom" aria-labelledby="darkroom-title">
+      <div class="container-wide split-2 home-split">
+        <div>
+          <img class="darkroom-icon" src="/brand/darkroom-icon.svg" width="72" height="72" alt="" loading="lazy" />
+          <h2 id="darkroom-title">Darkroom, for your photos and video.</h2>
+        </div>
+        <div class="stack">
+          <p class="lead">Rime's photo and video editor, which also runs on Android, Windows and other Linux systems. It opens RAW files, reads Lightroom presets and LUTs, and never changes your original.</p>
+          <p><a href="/darkroom" class="more">See Darkroom and download it <Icon name="arrow-right" size={16} /></a></p>
+        </div>
+      </div>
+      <div class="container-wide darkroom-shot">
+        <DarkroomCompare id="home-darkroom" width="(max-width: 1280px) 92vw, 1180px" />
+      </div>
+    </section>
+  )}
+
   <section class="section" id="latest" aria-labelledby="latest-title">
     <div class="container-wide">
       <LatestRelease release={latest} headingId="latest-title" />
     </div>
   </section>
 
-  <!-- 9 — Get Rime -->
   <section class="section" id="get" aria-labelledby="get-title">
-    <div class="container">
+    <div class="container-wide">
       <GetRime headingId="get-title" />
     </div>
   </section>
 </Base>
 
 <style>
-  .hero { padding-top: calc(var(--notch-h) + clamp(28px, 5vw, 72px)); padding-bottom: clamp(48px, 7vw, 96px); position: relative; }
-  .hero-grid { display: grid; }
-  .hero-copy { display: grid; justify-items: start; gap: 20px; max-width: 1100px; }
-  .hero-release {
-    display: inline-flex; align-items: center; gap: 12px; padding: 8px 14px 8px 12px; border-radius: 999px;
-    background: color-mix(in srgb, var(--rime-surface-raised) 80%, transparent); text-decoration: none; font-size: 0.9rem;
-    box-shadow: inset 0 0 0 1px var(--rime-hairline);
-    transition: background-color var(--dur-hover) var(--ease-effects);
-  }
-  @media (hover: hover) { .hero-release:hover { background: var(--rime-surface-high); } }
-  .hero-release:active { background: var(--rime-surface-high); }
-  @media (max-width: 760px), (pointer: coarse) { .hero-release { min-height: 44px; } .more { min-height: 44px; } }
-  @media (max-width: 720px) {
-    .hero-actions { justify-self: stretch; }
-    .hero-actions .btn { flex: 1 1 100%; }
-    .hero-release { max-width: 100%; }
-  }
-  .hero-release .mono { color: var(--rime-accent-text); font-size: 0.78rem; }
-  .hero-title { position: relative; display: grid; }
-  .hero-line { display: block; }
-  .hero-lead { max-width: 60ch; font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem); }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
-  .hero-stage { margin-top: clamp(32px, 4.5vw, 64px); }
-
-  .split-text { align-items: start; }
+  /* The photograph fills the first screen: the words in its empty sky, the bird beside them. */
+  .home-hero { min-height: min(100svh, 1100px); align-content: center; padding-top: var(--bar-h); gap: 22px; }
+  @media (min-width: 901px) { .home-hero::before { background-position: 0 46%; background-size: max(128vw, calc(100svh * 1.72)) auto; } }
+  .home-hero h1 { max-width: 17ch; font-size: clamp(2.5rem, 1.5rem + 3.7vw, 5rem); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+  .hero-release { font-size: 0.95rem; }
+  .hero-release a { text-underline-offset: 4px; text-decoration-thickness: 1px; text-decoration-color: rgb(242 242 242 / 0.5); }
+  @media (max-width: 900px) { .home-hero { --strip: 440px; --pic: 680px; align-content: start; min-height: min(100svh, 980px); padding-top: calc(var(--bar-h) + clamp(28px, 7svh, 72px)); } }
+  @media (max-width: 520px) { .home-hero h1 { font-size: clamp(2rem, 11vw, 2.7rem); max-width: none; text-wrap: balance; } .hero-actions .btn { flex: 1 1 auto; padding-inline: 14px; } .hero-release a { display: inline-block; padding-block: 11px; } }
+  .first { padding-top: clamp(28px, 5vw, 72px); }
+  .home-split { margin-bottom: clamp(28px, 4vw, 52px); }
+  #agents .home-split, #darkroom .home-split { margin-bottom: 0; }
   .more { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; }
   @media (hover: hover) { .more:hover { text-decoration: underline; text-decoration-color: var(--rime-accent); } }
-  .personalise .section-head { margin-bottom: clamp(28px, 4vw, 48px); }
-  .pers-grid { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: start; margin-bottom: 36px; }
-  @media (max-width: 900px) { .pers-grid { grid-template-columns: 1fr; } }
-  #motion .section-head, #system .section-head { margin-bottom: clamp(28px, 4vw, 48px); }
+  @media (max-width: 760px), (pointer: coarse) { .more { min-height: 44px; } }
+  .pers-grid { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: start; }
+  @media (max-width: 900px) { .pers-grid { grid-template-columns: minmax(0, 1fr); } }
+  #colour .section-head, #system .section-head { margin-bottom: clamp(28px, 4vw, 48px); }
   .sys-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-top: 36px; }
   .work { display: grid; margin-top: 40px; border-top: 1px solid var(--rime-hairline); }
   .work-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px 40px; padding: 28px 0; border-bottom: 1px solid var(--rime-hairline); align-items: start; }
   .work-row h3 { grid-row: span 2; }
   .work-row p { color: var(--rime-text-secondary); max-width: 58ch; }
-  @media (max-width: 760px) { .work-row { grid-template-columns: 1fr; } .work-row h3 { grid-row: auto; } }
-  .work-more { margin-top: 28px; }
-  .pillars { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px; margin-top: clamp(28px, 4vw, 48px); }
-  .pillar {
-    display: grid; align-content: start; gap: 10px; padding: clamp(20px, 2.4vw, 28px); border-radius: 22px; text-decoration: none; color: inherit;
-    background: var(--rime-surface-raised); box-shadow: inset 0 0 0 1px var(--rime-hairline);
-    transition: background-color var(--dur-hover) var(--ease-effects);
-  }
-  @media (hover: hover) { .pillar:hover { background: var(--rime-surface-high); } }
-  .pillar h3 { font-size: 1.12rem; }
-  .pillar p { color: var(--rime-text-secondary); }
-  .pillar code { font-size: 0.84em; }
-  .why-more { margin-top: 28px; }
-  .agent-facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
-  .agent-facts li { padding-left: 18px; position: relative; color: var(--rime-text-secondary); max-width: 62ch; }
-  .agent-facts li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--rime-accent); }
-  .agent-facts strong { color: var(--rime-text-primary); }
+  @media (max-width: 760px) { .work-row { grid-template-columns: minmax(0, 1fr); } .work-row h3 { grid-row: auto; } }
+  .work-more, .why-more { margin-top: 28px; }
+  .darkroom-icon { margin-bottom: 20px; }
+  .darkroom-shot { margin-top: clamp(28px, 4vw, 48px); }
+  .pillars { list-style: none; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 clamp(24px, 4vw, 56px); }
+  .pillars li { padding: 20px 0 28px; border-top: 1px solid var(--rime-hairline); }
+  .pillars h3 { font-size: 1.15rem; margin-bottom: 8px; }
+  .pillars a { text-decoration: none; }
+  @media (hover: hover) { .pillars a:hover { text-decoration: underline; text-decoration-color: var(--rime-accent); } }
+  @media (max-width: 760px), (pointer: coarse) { .pillars h3 a { display: flex; align-items: center; min-height: 44px; } .pillars li { padding-top: 10px; } .pillars h3 { margin-bottom: 2px; } }
+  .pillars p { color: var(--rime-text-secondary); max-width: 46ch; }
 </style>

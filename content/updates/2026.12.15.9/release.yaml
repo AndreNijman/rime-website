@@ -1,0 +1,37 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.15.8. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.15.9"
+product: "rime"
+name: "Rime 2026.12.15.9"
+title: "Boot splash no longer flashes between login screens"
+date: "2026-12-15T12:17:18Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "On some boots the startup logo could flash on screen for about a second when you logged out or the login screen restarted. It no longer does."
+predecessor: "2026.12.15.8"
+provenance:
+  osRevision: "c48423cd96cf7a6cb76bc7c57af2a9f74cc6a571"
+  shellRevision: "6ea09c1525217fd919ae8354c59b42a6a3854184"
+  imageDigest: null
+  nixManifest: "sha256:f6037cd9b59dbde403d9164f1bd2c1234d2546b8df036acd97f17f64f2cce5b1"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "boot-splash-no-longer-flashes-between-login-scre"
+changes:
+  - id: "boot-splash-no-longer-flashes-between-login-scre"
+    area: "system"
+    kind: "fixed"
+    title: "Boot splash no longer flashes between login screens"
+    summary: "On some boots the startup logo could flash on screen for about a second when you logged out or the login screen restarted. It no longer does."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/232"
+    breaking: false
+knownIssues: []
+rollback: null

@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.14.3. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.14.4"
+product: "rime"
+name: "Rime 2026.12.14.4"
+title: "Opt-in: render the desktop on the GPU that drives the external monitor"
+date: "2026-12-14T10:21:23Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "Laptops whose external monitor is wired to the discrete GPU can opt in to rendering on that GPU, which removes a copy of every frame for that monitor. Nothing changes unless you turn it on."
+predecessor: "2026.12.14.3"
+provenance:
+  osRevision: "e618e02d69906a28cb8f773b2657a0b188cfd490"
+  shellRevision: "bfb39cf8dbc84af106867fc8cc1baf4c555c034d"
+  imageDigest: "sha256:7b3826a72e38ff97d3dc0ade090b66c79440268a26d9a8db11549e4e3e05044e"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/49260004434"
+  iso: null
+  reissues: []
+highlights:
+  - "opt-in-render-the-desktop-on-the-gpu-that-drives"
+changes:
+  - id: "opt-in-render-the-desktop-on-the-gpu-that-drives"
+    area: "system"
+    kind: "improved"
+    title: "Opt-in: render the desktop on the GPU that drives the external monitor"
+    summary: "Laptops whose external monitor is wired to the discrete GPU can opt in to rendering on that GPU, which removes a copy of every frame for that monitor. Nothing changes unless you turn it on."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/217"
+    breaking: false
+knownIssues: []
+rollback: null

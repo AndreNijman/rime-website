@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46.933 46.933" width="46.933" height="46.933">
   <title>Rime</title>
-  <style>path{fill:#3682AA}@media (prefers-color-scheme: dark){path{fill:#91C2DC}}</style>
-  <g transform="translate(1.467 5.37) scale(1)"><path id="top" fill="#3682AA" d="M17.327 0L33.804 9.512L0 29.029L0 10.003Z"/><path id="bottom" fill="#3682AA" d="M44 7.165L44 26.191L26.673 36.194L10.196 26.682Z"/></g>
+  <style>path{fill:#DB6A1C}@media (prefers-color-scheme: dark){path{fill:#F28A33}}</style>
+  <g transform="translate(1.467 5.37) scale(1)"><path id="top" fill="#DB6A1C" d="M17.327 0L33.804 9.512L0 29.029L0 10.003Z"/><path id="bottom" fill="#DB6A1C" d="M44 7.165L44 26.191L26.673 36.194L10.196 26.682Z"/></g>
 </svg>

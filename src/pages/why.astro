@@ -30,7 +30,7 @@ const SRC = [
   ["CachyOS wiki: sched-ext", "https://wiki.cachyos.org/configuration/sched-ext/"],
   ["Bazzite: handheld scheduler configuration", "https://github.com/ublue-os/bazzite/blob/main/system_files/deck/shared/etc/scx_loader/config.toml"],
   ["GamingOnLinux: SteamOS 3.8", "https://www.gamingonlinux.com/2026/06/steamos-3-8-is-out-with-initial-steam-machine-support-desktop-mode-upgrades-new-graphics-drivers/"],
-  ["Fedora 43 packages: scx_rustland", "https://mdapi.fedoraproject.org/f43/pkg/scx_rustland"],
+  ["Fedora packages: scx_rustland", "https://packages.fedoraproject.org/pkgs/rust-scx_rustland/scx_rustland/"],
   ["Fedora Magazine: the Linux MCP server", "https://fedoramagazine.org/find-out-how-your-fedora-system-really-feels-with-the-linux-mcp-server/"],
   ["Ubuntu 26.04 LTS release notes", "https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/"],
   ["KDE Connect", "https://kdeconnect.kde.org/"],
@@ -43,13 +43,12 @@ const SRC = [
 const n = (i: number) => `<a href="#src-${i}" class="fn" aria-label="source ${i}">${i}</a>`;
 ---
 <Base title="Why Rime" description="What Rime puts together that other Linux distributions leave to you, how it compares topic by topic with Fedora Atomic, Universal Blue, NixOS, Ubuntu and CachyOS, and where Rime is still young.">
-  <header class="container page-hero">
-    <p class="eyebrow">Why Rime</p>
+  <header class="page-hero">
     <h1>What Rime puts together.</h1>
     <p class="lead">Other distributions do parts of what Rime does, and some do those parts better. What Rime offers is all of it as one system: the base, the desktop, the agents and the games are built together, checked before they arrive, and updated in one step. Here is what that means, how it compares, and where Rime is still young.</p>
   </header>
 
-  <section class="container section-tight" id="one" aria-labelledby="one-h">
+  <section class="container-wide section-tight" id="one" aria-labelledby="one-h">
     <h2 id="one-h" class="h2s">What only works as one system</h2>
     <div class="grid-2">
       <article>
@@ -78,7 +77,7 @@ const n = (i: number) => `<a href="#src-${i}" class="fn" aria-label="source ${i}
   <section class="container-wide section-tight" id="compare" aria-labelledby="cmp-h">
     <div class="container-inner">
       <h2 id="cmp-h" class="h2s">How it compares</h2>
-      <p class="muted cmp-lead">Topic by topic, against the distributions people usually weigh Rime against. Every statement about another distribution links to its own documentation or code; numbers in the table are the sources at the end of the page, checked on 29 September 2026. The Rime column was checked again on 30 December 2026.</p>
+      <p class="muted cmp-lead">Topic by topic, against the distributions people usually weigh Rime against. Every statement about another distribution links to its own documentation or code; numbers in the table are the sources at the end of the page, checked on 29 September 2026. The Rime column was checked again on 2 January 2027.</p>
     </div>
     <table class="compare" role="table">
       <thead><tr role="row"><th scope="col" role="columnheader">Topic</th><th scope="col" role="columnheader">Rime</th><th scope="col" role="columnheader">Elsewhere</th><th scope="col" role="columnheader">Where that leaves Rime</th></tr></thead>
@@ -97,7 +96,7 @@ const n = (i: number) => `<a href="#src-${i}" class="fn" aria-label="source ${i}
         </tr>
         <tr role="row">
           <th scope="row" role="rowheader">Installing more software</th>
-          <td role="cell" data-label="Rime">One command, <code>rime install</code>: names from Rime's own catalogue, then Flathub. It does not take <code>.rpm</code>, <code>.deb</code> or AppImage files.</td>
+          <td role="cell" data-label="Rime">One command, <code>rime install</code>: names from Rime's own catalogue, then Flathub. It does not take <code>.rpm</code> or <code>.deb</code> files. AppImages run without being installed.</td>
           <td role="cell" data-label="Elsewhere">Fedora Atomic layers packages with rpm-ostree, alongside Toolbox and Flatpak <Fragment set:html={n(1)} />. System extensions are not new: fedora-sysexts and KDE Linux use them <Fragment set:html={n(11)} /> <Fragment set:html={n(12)} />. Universal Blue images add Homebrew <Fragment set:html={n(13)} />.</td>
           <td role="cell" data-label="Where that leaves Rime">Not a new mechanism, and a much shorter list than Fedora's or NixOS's own. Anything in neither the catalogue nor Flathub goes in a <code>rime env</code> container.</td>
         </tr>
@@ -121,7 +120,7 @@ const n = (i: number) => `<a href="#src-${i}" class="fn" aria-label="source ${i}
         </tr>
         <tr role="row">
           <th scope="row" role="rowheader">The desktop</th>
-          <td role="cell" data-label="Rime">One Shell on Hyprland, niri and labwc, and the same design on the login screen, lock screen and boot splash, coloured from your wallpaper. GNOME, KDE Plasma and COSMIC can be added beside it.</td>
+          <td role="cell" data-label="Rime">One Shell on Hyprland, niri and labwc, and the same design on the login screen, lock screen and boot splash, coloured from your wallpaper, on a black background by default. GNOME, KDE Plasma and COSMIC can be added beside it.</td>
           <td role="cell" data-label="Elsewhere">GNOME, KDE Plasma and COSMIC (in Pop!_OS 24.04 <Fragment set:html={n(21)} />) are complete desktops with years of work behind them and far more users.</td>
           <td role="cell" data-label="Where that leaves Rime">Rime's desktop is more of a single design, and much younger.</td>
         </tr>
@@ -129,14 +128,14 @@ const n = (i: number) => `<a href="#src-${i}" class="fn" aria-label="source ${i}
     </table>
   </section>
 
-  <section class="container section-tight" id="younger" aria-labelledby="y-h">
+  <section class="container-wide section-tight" id="younger" aria-labelledby="y-h">
     <h2 id="y-h" class="h2s">Where Rime is younger</h2>
     <p class="muted y-lead">These are real, and worth knowing before you install.</p>
     <ul class="facts">
       <li><strong>It is new and small.</strong> Rime OS's history starts in July 2026, and it has been tested on a handful of machines. Bazzite alone reports tens of thousands of active devices <Fragment set:html={n(22)} />.</li>
       <li><strong>No certified hardware.</strong> Framework and the Ubuntu Certified programme test specific laptops with Ubuntu and Fedora <Fragment set:html={n(23)} /> <Fragment set:html={n(24)} />. Rime has no such list yet.</li>
       <li><strong>One update channel.</strong> Every published release goes to every machine. There is no slower stable channel yet.</li>
-      <li><strong>It has just changed its base.</strong> Rime moved from a Fedora image to NixOS in December 2026. Moving older installs over is paused for now, and they keep getting updates. Some disk layouts can't move. <a href="/docs/nixos">Moving an older install</a></li>
+      <li><strong>It has just changed its base.</strong> Rime moved from a Fedora image to NixOS in December 2026. An update moves older installs over. Some disk layouts can't move, and image updates end on {SITE.imageEditionUntil}. <a href="/docs/nixos">Moving an older install</a></li>
       <li><strong>No automatic rollback.</strong> Going back is one command and a reboot; nothing notices a bad boot and does it for you yet.</li>
       <li><strong>Secure Boot and encryption.</strong> Rime's kernel does not enforce module signatures or lockdown under Secure Boot; Fedora's kernel does. TPM unlock is offered only with Secure Boot enforcing, and an encrypted install on real hardware has not been verified end to end. Ubuntu 26.04 ships TPM-backed encryption as a supported feature <Fragment set:html={n(25)} />.</li>
       <li><strong>Rime Remote is Android only.</strong> {remote && `It is at version ${remote.versionName.split("+")[0]}. `}There is no iPhone app.</li>
@@ -146,7 +145,7 @@ const n = (i: number) => `<a href="#src-${i}" class="fn" aria-label="source ${i}
     </Evidence>
   </section>
 
-  <section class="container section-tight" id="who" aria-labelledby="w-h">
+  <section class="container-wide section-tight" id="who" aria-labelledby="w-h">
     <h2 id="w-h" class="h2s">Who Rime is for</h2>
     <div class="grid-2">
       <article class="for">
@@ -170,7 +169,7 @@ const n = (i: number) => `<a href="#src-${i}" class="fn" aria-label="source ${i}
     <p class="why-end"><a class="btn btn-primary" href="/download"><Icon name="download" /> Download Rime</a> <a class="btn" href="/system">The system</a> <a class="btn" href="/agents">Agents</a></p>
   </section>
 
-  <section class="container section-tight" id="sources" aria-labelledby="src-h">
+  <section class="container-wide section-tight" id="sources" aria-labelledby="src-h">
     <h2 id="src-h" class="h3s">Sources</h2>
     <ol class="sources">
       {SRC.map(([label, href], i) => <li id={`src-${i + 1}`}><a href={href}>{label}</a></li>)}
@@ -179,9 +178,6 @@ const n = (i: number) => `<a href="#src-${i}" class="fn" aria-label="source ${i}
 </Base>
 
 <style>
-  .page-hero { padding-top: calc(var(--notch-h) + clamp(40px, 6vw, 88px)); padding-bottom: clamp(24px, 3vw, 40px); display: grid; gap: 18px; }
-  .page-hero .lead { max-width: 64ch; }
-  .h2s { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); margin-bottom: 16px; }
   .h3s { font-size: 1.2rem; margin-bottom: 12px; }
   section.section-tight { border-top: 1px solid var(--rime-hairline); }
   .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); }
@@ -192,7 +188,7 @@ const n = (i: number) => `<a href="#src-${i}" class="fn" aria-label="source ${i}
   .cmp-lead { max-width: 70ch; margin-bottom: 24px; }
   .compare { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
   .compare th, .compare td { text-align: left; vertical-align: top; padding: 16px 14px; border-bottom: 1px solid var(--rime-hairline); }
-  .compare thead th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--rime-text-secondary); }
+  .compare thead th { font-size: 0.8rem; color: var(--rime-text-secondary); }
   .compare tbody th { width: 14%; color: var(--rime-text-primary); }
   .compare td { color: var(--rime-text-secondary); }
   .compare td:nth-child(2) { color: var(--rime-text-primary); }
@@ -207,15 +203,11 @@ const n = (i: number) => `<a href="#src-${i}" class="fn" aria-label="source ${i}
     .compare td::before { content: attr(data-label); display: block; font-size: 0.76rem; font-weight: 600; color: var(--rime-text-secondary); margin-bottom: 2px; }
     .compare td:last-child { width: auto; }
   }
-  :global(.fn) { display: inline; padding: 0 5px; border-radius: 6px; font-size: 0.72rem; text-align: center; text-decoration: none; background: var(--rime-surface-raised); box-shadow: inset 0 0 0 1px var(--rime-hairline); color: var(--rime-text-secondary); vertical-align: 1px; }
+  :global(.fn) { display: inline; padding: 0 5px; border-radius: 6px; font-size: 0.72rem; text-align: center; text-decoration: none; background: var(--rime-surface-raised); color: var(--rime-text-secondary); vertical-align: 1px; }
   @media (hover: hover) { :global(.fn:hover) { color: var(--rime-text-primary); } }
   .y-lead { margin-bottom: 18px; }
-  .facts { margin: 0 0 20px; padding: 0; list-style: none; display: grid; gap: 12px; }
-  .facts li { padding-left: 18px; position: relative; color: var(--rime-text-secondary); max-width: 72ch; }
-  .facts li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--rime-accent); }
-  .facts strong { color: var(--rime-text-primary); }
-  .for { padding: clamp(20px, 2.4vw, 28px); border-radius: 22px; background: var(--rime-surface-raised); box-shadow: inset 0 0 0 1px var(--rime-hairline); }
-  .why-end { margin-top: 28px; }
+  .why-end { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .h2s + .grid-2 { margin-top: 24px; }
   .sources { margin: 0; padding-left: 1.4em; display: grid; gap: 6px; font-size: 0.88rem; color: var(--rime-text-secondary); }
   .sources a { color: var(--rime-text-secondary); overflow-wrap: anywhere; }
   .sources li:target { color: var(--rime-text-primary); }

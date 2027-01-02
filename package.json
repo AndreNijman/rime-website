@@ -17,6 +17,7 @@
     "test:e2e": "playwright test",
     "vendor:shell": "node scripts/sync-shell.mjs",
     "verify:vendor": "node scripts/sync-shell.mjs --check-upstream",
+    "darkroom": "node scripts/sync-darkroom.mjs",
     "downloads": "node scripts/fetch-downloads.mjs",
     "scenes": "node scripts/build-scenes.mjs",
     "scenes:check": "node scripts/build-scenes.mjs --check",

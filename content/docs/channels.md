@@ -4,12 +4,12 @@ description: "Only the edge channel exists today. What the channel design is, wh
 section: "Reference"
 order: 20
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/update-channels.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/channel.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rimed-core/src/channel.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/.github/workflows/build-image.yml"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/.github/workflows/promote-channel.yml"
-verified: "rime-os@865a3f478"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/update-channels.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/channel.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rimed-core/src/channel.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/.github/workflows/build-image.yml"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/.github/workflows/promote-channel.yml"
+verified: "rime-os@75e674950"
 ---
 
 ## Where things stand

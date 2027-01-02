@@ -4,14 +4,14 @@ description: "Go back to the previous system, keep a known-good one, and know wh
 section: "Use"
 order: 20
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/rollback.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/recovery.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/update-channels.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/main.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/ops.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/boot-v2.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/libexec/rime-migrate-from-apex"
-verified: "rime-os@865a3f478"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/rollback.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/recovery.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/update-channels.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/main.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/ops.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/boot-v2.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/libexec/rime-migrate-from-apex"
+verified: "rime-os@75e674950"
 ---
 
 ## Go back to the previous system

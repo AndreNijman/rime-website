@@ -4,15 +4,15 @@ description: "Check the installer download, verify the system image and its SBOM
 section: "Reference"
 order: 10
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/trust-enforcement.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/trust.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/main.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/.github/workflows/build-image.yml"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/trust/enforcement.conf"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/Containerfile.core"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/README.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/trust-enforcement.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/trust.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/main.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/.github/workflows/build-image.yml"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/trust/enforcement.conf"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/Containerfile.core"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/README.md"
   - "https://github.com/AndreNijman/rime-os/blob/f57aba29a/docs/nixos/installer.md"
-verified: "rime-os@865a3f478"
+verified: "rime-os@75e674950"
 ---
 
 ## The installer download

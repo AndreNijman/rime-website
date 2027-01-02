@@ -1,29 +1,27 @@
 // ─── The product stage at runtime ────────────────────────────────────────────
 // Plays the recordings of the real Rime Shell (ProductStage.astro,
-// src/data/stage.json). The desktop has four states — rest, the Dashboard,
-// Wi-Fi and the notification centre — and every transition between them was
-// recorded from the shell as one clip of the part of the screen it changes.
-// A clip ends on exactly the frame the next one starts on (scripts/capture/
-// cut.py), so the stage chains them: the last clip stays paused on its final
-// frame, and the next is shown only once its first frame is on screen.
+// src/data/stage.json). The desktop rests, or one panel is open, and the
+// transitions between them were recorded from the shell, each as one clip of
+// the part of the screen it changes. A clip ends on exactly the frame the next
+// one starts on (scripts/capture/cut.py), so the stage chains them: the last
+// clip stays paused on its final frame, and the next is shown only once its
+// first frame is on screen.
 //
-// A transition with no recording of its own (another scene's Wi-Fi to
-// Dashboard) plays through rest. Under Reduce Motion the stage plays the
-// shell's own Reduce Motion recordings, or, for scenes without them, fades the
-// settled surface in, as the shell does; with motion off it jumps. A guided
-// tour plays while the stage is on screen and motion is full; any interaction
-// hands control to the visitor.
+// A transition with no recording of its own (the Dashboard to Wi-Fi) plays
+// through rest. Under Reduce Motion the settled panel fades in, as it does in
+// the shell; with motion off it jumps. A guided tour plays while the stage is
+// on screen and motion is full; any interaction hands control to the visitor.
 // ─────────────────────────────────────────────────────────────────────────────
 import data from "../data/stage.json";
 import { Follower } from "../motion/spring";
 import { BASE, effect, isReduced, motionMode, onMotionChange, springRole } from "../motion/policy";
 import { currentScheme, onSchemeChange } from "./prefs";
 
-type Act = "dashboard" | "agents" | "network" | "notifications";
+type Act = "dashboard" | "quick" | "network" | "notifications" | "agents";
 type State = Act | "rest";
 type Clip = { from: State; to: State; box: number[]; duration: number; settle?: number; av1: string; h264: string };
 type Still = { avif: { w: number; src: string }[]; jpg: string };
-type Variant = { scene: string; scheme: "dark" | "light"; reduced: boolean; rest?: Still; restFrom?: string; clips: Record<string, Clip> };
+type Variant = { scene: string; scheme: "dark" | "light"; rest: Still; clips: Record<string, Clip> };
 
 const VARIANTS = data.variants as unknown as Record<string, Variant>;
 const [FW, FH] = data.size;            // the recording: 3840 × 2400
@@ -106,7 +104,6 @@ function setup(fig: HTMLElement): StageHandle {
   const clipsEl = fig.querySelector<HTMLElement>("[data-clips]")!;
   const dismiss = fig.querySelector<HTMLElement>("[data-dismiss]")!;
   const acts = [...fig.querySelectorAll<HTMLElement>("[data-act]")];
-  const tabs = [...fig.querySelectorAll<HTMLElement>("[data-tab]")];   // the open Dashboard's own tab bar
   const offered = new Set(acts.map((b) => b.dataset.act));
   const tourBtn = fig.querySelector<HTMLElement>("[data-tour-toggle]");
   const forceReduced = fig.dataset.motion === "reduced";
@@ -115,14 +112,13 @@ function setup(fig: HTMLElement): StageHandle {
   let state: State = "rest";
   const reduced = () => forceReduced || isReduced();
   const variantKey = () => {
-    let base = `${scene}-${currentScheme()}`;
-    if (!VARIANTS[base]) base = `${scene}-dark`;
-    return reduced() && VARIANTS[`${base}-reduced`] ? `${base}-reduced` : base;
+    const key = `${scene}-${currentScheme()}`;
+    return VARIANTS[key] ? key : `${scene}-dark`;
   };
 
   // ── the desk: scaled to the stage; on a phone a 4:5 cut that pans ─────────
   let narrow = false, k = 1;
-  const cutFor = (s: State) => (s === "network" || s === "notifications" ? LW - CUT : LW / 2 - CUT / 2);
+  const cutFor = (s: State) => (s === "network" || s === "notifications" || s === "quick" ? LW - CUT : LW / 2 - CUT / 2);
   const pan = new Follower(cutFor("rest"), springRole("page"), () => apply());
   function apply() {
     desk.style.transform = narrow ? `translateX(${(-pan.value * k).toFixed(2)}px) scale(${k})` : `scale(${k})`;
@@ -244,7 +240,7 @@ function setup(fig: HTMLElement): StageHandle {
       const vk = variantKey();
       mark(to);
       if (motionMode() === "off" && !forceReduced) await jump(vk, to);
-      else if (reduced() && !VARIANTS[vk].reduced) await jump(vk, to, effect(BASE.fadeIn));
+      else if (reduced()) await jump(vk, to, effect(BASE.fadeIn));
       else for (const n of route(vk, state, to)) await play(vk, n);
       state = to;
       preload();
@@ -293,13 +289,6 @@ function setup(fig: HTMLElement): StageHandle {
       const a = b.dataset.act as Act;
       void go(state === a ? "rest" : a);
     });
-  // The Dashboard's tabs, while it is open: the recorded page slide to that tab.
-  for (const b of tabs)
-    b.addEventListener("click", () => {
-      stopTour();
-      const t = b.dataset.tab as Act;
-      if (state !== t) void go(t);
-    });
   // A click on the desktop outside the open surface closes it, as on the desk.
   dismiss.addEventListener("click", (e) => {
     const c = VARIANTS[variantKey()].clips[`rest-${state}`];
@@ -314,9 +303,8 @@ function setup(fig: HTMLElement): StageHandle {
   });
 
   // ── the tour ───────────────────────────────────────────────────────────────
-  // Only what the stage offers: the Agents step (the Dashboard's tab slide)
-  // where the stage has an Agents button.
-  const STEPS = ([[1100, "dashboard"], [2400, "agents"], [3400, "rest"], [1300, "network"], [2300, "notifications"], [2600, "rest"], [2000, "dashboard"]] as [number, State][])
+  // Only what the stage offers; the last step leads into the second.
+  const STEPS = ([[1100, "dashboard"], [3000, "rest"], [1300, "quick"], [2400, "network"], [2300, "notifications"], [2600, "rest"], [1800, "dashboard"]] as [number, State][])
     .filter(([, s]) => s === "rest" || offered.has(s));
   let touring = !!tourBtn && !reduced(), visible = false, step = 0, timer = 0;
   function kick() {
@@ -326,7 +314,7 @@ function setup(fig: HTMLElement): StageHandle {
     timer = window.setTimeout(async () => {
       if (!touring || !visible) return;
       await go(to);
-      step = step % STEPS.length === STEPS.length - 1 ? 1 : step + 1;   // the last step leads into the second
+      step = step % STEPS.length === STEPS.length - 1 ? 1 : step + 1;
       kick();
     }, delay);
   }
@@ -354,7 +342,7 @@ function setup(fig: HTMLElement): StageHandle {
   new IntersectionObserver(([en]) => { if (en.isIntersecting) preload(); }, { rootMargin: "300px 0px" }).observe(stage);
 
   // Follow a palette the visitor chose elsewhere on the site.
-  const wantScene = document.documentElement.dataset.palette;
+  const wantScene = fig.dataset.fixed === undefined ? document.documentElement.dataset.palette : undefined;
   if (wantScene && wantScene !== scene) setScene(wantScene, false);
 
   return {

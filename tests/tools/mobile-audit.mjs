@@ -63,7 +63,7 @@ for (const [w, h] of SIZES) {
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: "dark", reducedMotion: "reduce" });
 const p = await ctx.newPage();
 await p.goto(base + "/", { waitUntil: "networkidle" });
-for (const [name, sel] of [["bloom", "[data-bloom-trigger]"], ["pour", ".frame-get"]]) {
+for (const [name, sel] of [["bloom", "[data-bloom-trigger]"], ["pour", ".frame-download"]]) {
   await p.tap(sel); await p.waitForTimeout(700);
   const small = await p.evaluate((layer) => [...document.querySelectorAll(`[data-${layer}] a[href], [data-${layer}] button, [data-${layer}] input`)]
     .filter((el) => { const r = el.getBoundingClientRect(); return r.width && (r.width < 44 || r.height < 44) && !(el.tagName === "A" && getComputedStyle(el).display === "inline" && el.closest("p, li")); })

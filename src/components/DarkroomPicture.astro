@@ -1,0 +1,14 @@
+---
+// A picture of Darkroom itself (scripts/darkroom-pictures.mjs).
+import pictures from "../data/darkroom-pictures.json";
+interface Props { name: keyof typeof pictures; alt: string; sizes: string; eager?: boolean }
+const { name, alt, sizes, eager = false } = Astro.props;
+const p = pictures[name];
+---
+<picture class="dr-pic">
+  <source type="image/avif" srcset={p.avif} sizes={sizes} />
+  <img src={p.src} width={p.width} height={p.height} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" />
+</picture>
+<style>
+  .dr-pic img { width: 100%; border-radius: var(--radius-l); box-shadow: 0 0 0 1px var(--rime-hairline); }
+</style>

@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.29.5. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.30"
+product: "rime"
+name: "Rime 2026.12.30"
+title: "Clean fullscreen, whole notifications, and quick tiles that work"
+date: "2026-12-29T18:35:45Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "Films and games stay clear of the bar when you use another monitor, and notifications over them are drawn whole. Do Not Disturb and the other quick tiles respond to clicks again, the media player shows only music, and the Declutter layout is now the standard layout."
+predecessor: "2026.12.29.5"
+provenance:
+  osRevision: "047041c058e56316c37255d16c302ad0542d1717"
+  shellRevision: "58f67047dcce95c9db0a6ae1c19c24f970c61bf4"
+  imageDigest: "sha256:560bf9872f9fd412eb893126b31a5441919ff9474e47c4594182b4d6bed1627a"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/52584821065"
+  iso: null
+  reissues: []
+highlights:
+  - "clean-fullscreen-whole-notifications-and-quick-t"
+changes:
+  - id: "clean-fullscreen-whole-notifications-and-quick-t"
+    area: "shell"
+    kind: "fixed"
+    title: "Clean fullscreen, whole notifications, and quick tiles that work"
+    summary: "Films and games stay clear of the bar when you use another monitor, and notifications over them are drawn whole. Do Not Disturb and the other quick tiles respond to clicks again, the media player shows only music, and the Declutter layout is now the standard layout."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/128"
+    breaking: false
+knownIssues: []
+rollback: null

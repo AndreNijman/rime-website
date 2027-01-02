@@ -5,11 +5,11 @@ section: "Use"
 order: 30
 sources:
   - "https://github.com/AndreNijman/rime-os/blob/f57aba29a/nix/pkgs/rime-vendor-apps/pins.nix"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/packages.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/main.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/libexec/rime-pkg"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/README.md"
-verified: "rime-os@865a3f478"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/packages.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/main.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/libexec/rime-pkg"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/README.md"
+verified: "rime-os@75e674950"
 ---
 
 ## Install and remove
@@ -36,8 +36,7 @@ is short. It holds:
   `docker`, `qemu` and `libvirt`; and the desktops `gnome`, `kde` and `cosmic`.
   Steam, containers and virtual machines arrive with the next `sudo rime update`.
 
-What it does not take: `.rpm`, `.deb` and AppImage files, Fedora packages, COPRs,
-and `github:OWNER/REPO`. For software that is on neither list, use a
+What it does not take: `.rpm` and `.deb` files, Fedora packages, COPRs, and `github:OWNER/REPO`. For software that is on neither list, use a
 [capsule](#capsules-software-that-expects-a-mutable-system). Install podman
 first:
 
@@ -45,6 +44,15 @@ first:
 sudo rime install podman
 sudo rime update      # installs the system that has it
 ```
+
+An AppImage needs no install. Make it executable and run it:
+
+```sh
+chmod +x Thing.AppImage
+./Thing.AppImage
+```
+
+Rime does not check who made it, and `rime update` does not update it.
 
 ## On an older, image-based install
 

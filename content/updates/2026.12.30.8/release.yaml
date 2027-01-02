@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.30.7. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.30.8"
+product: "rime"
+name: "Rime 2026.12.30.8"
+title: "Linux 7.3.10 for PCs, and phone images build again"
+date: "2026-12-30T05:24:24Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "Rime now runs Linux 7.3.10, with updated NVIDIA drivers and packages."
+predecessor: "2026.12.30.7"
+provenance:
+  osRevision: "7c2c049c909b7ae73f209fc2fc7c901cab3ece8e"
+  shellRevision: "e8eccbbfe5aece413607ee0534110c0460e7d12d"
+  imageDigest: "sha256:c35285ba95e5be7d174ecbdf962ed39f6f7f0210914fe4b3b8fe09beaa4be05b"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/52684251709"
+  iso: null
+  reissues: []
+highlights:
+  - "linux-7-3-10-for-pcs-and-phone-images-build-agai"
+changes:
+  - id: "linux-7-3-10-for-pcs-and-phone-images-build-agai"
+    area: "system"
+    kind: "improved"
+    title: "Linux 7.3.10 for PCs, and phone images build again"
+    summary: "Rime now runs Linux 7.3.10, with updated NVIDIA drivers and packages."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/327"
+    breaking: false
+knownIssues: []
+rollback: null

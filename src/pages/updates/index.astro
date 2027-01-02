@@ -13,17 +13,16 @@ const areas = ["shell", "system", "security", "gaming", "agents", "developer"].f
 const text = (r: (typeof all)[number]) => [r.name, r.title, r.summary, ...r.changes.map((c) => `${c.title} ${c.summary}`)].join(" ").toLowerCase();
 ---
 <Base title="Updates" description="Every Rime release, with what changed, what is known to be wrong, and exactly what was built.">
-  <section class="container upd-hero">
-    <p class="eyebrow">Updates</p>
+  <header class="page-hero">
     <h1>What changed, release by release.</h1>
     <p class="lead">Every Rime release with a change you would notice, newest first. Each one has a permanent page: the changes, the known issues, the exact revisions it was built from, and how to go back. Maintenance builds, which only bring newer packages, keep their pages but are not listed here.</p>
-  </section>
+  </header>
 
   <section class="container-wide">
     <LatestRelease release={latest} headingId="latest-h" />
   </section>
 
-  <section class="container upd-list-wrap" aria-labelledby="all-h">
+  <section class="container-wide upd-list-wrap" aria-labelledby="all-h">
     <div class="upd-head">
       <h2 id="all-h">All releases</h2>
       <form class="filters" data-filters role="search" aria-label="Filter releases">
@@ -104,21 +103,19 @@ const text = (r: (typeof all)[number]) => [r.name, r.title, r.summary, ...r.chan
 </script>
 
 <style>
-  .upd-hero { padding-top: calc(var(--notch-h) + clamp(40px, 6vw, 88px)); padding-bottom: clamp(32px, 4vw, 56px); display: grid; gap: 16px; }
-  .upd-hero .lead { max-width: 60ch; }
   .upd-list-wrap { padding-top: clamp(56px, 7vw, 96px); }
   .upd-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 14px; }
   .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   :global(html:not(.js)) .filters { display: none; }
   .filters fieldset { border: 0; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
-  .f-search { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 999px; background: var(--rime-surface-raised); box-shadow: inset 0 0 0 1px var(--rime-hairline); color: var(--rime-text-secondary); }
+  .f-search { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: var(--radius-m); background: var(--rime-surface-raised); color: var(--rime-text-secondary); }
   .f-search:focus-within { box-shadow: inset 0 0 0 2px var(--rime-accent-text); }
   .f-search input { border: 0; background: none; height: 100%; width: 200px; color: var(--rime-text-primary); }
   .f-search input:focus-visible { outline: none; box-shadow: none; }
   .f-chip { position: relative; cursor: pointer; }
   .f-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .f-chip span { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--rime-surface-raised); box-shadow: inset 0 0 0 1px var(--rime-hairline); font-size: 0.88rem; font-weight: 600; color: var(--rime-text-secondary); transition: background-color var(--dur-hover) var(--ease-effects), color var(--dur-state) var(--ease-effects); }
-  .f-chip input:checked + span { background: var(--rime-surface-selected); color: var(--rime-text-primary); box-shadow: inset 0 0 0 1px var(--rime-outline-strong); }
+  .f-chip span { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: var(--radius-m); background: var(--rime-surface-raised); font-size: 0.88rem; font-weight: 600; color: var(--rime-text-secondary); transition: background-color var(--dur-hover) var(--ease-effects), color var(--dur-state) var(--ease-effects); }
+  .f-chip input:checked + span { background: var(--rime-surface-selected); color: var(--rime-text-primary); }
   .f-chip input:focus-visible + span { outline: 2px solid var(--rime-text-primary); outline-offset: 2px; }
   @media (max-width: 760px), (pointer: coarse) {
     .f-chip span { height: 44px; padding: 0 16px; }
@@ -130,14 +127,13 @@ const text = (r: (typeof all)[number]) => [r.name, r.title, r.summary, ...r.chan
     .filters { width: 100%; }
     .f-search { flex: 1 1 100%; padding: 0 16px; }
     .f-search input { width: 100%; min-width: 0; font-size: 1.0625rem; }
-    .upd-item { padding: 20px 18px; }
     .upd-changes li { grid-template-columns: 74px minmax(0, 1fr); }
     .upd-changes li span:last-child { overflow-wrap: break-word; min-width: 0; }
     .feeds a { min-height: 44px; }
   }
   .upd-channels { margin-bottom: 28px; max-width: 80ch; }
-  .upd-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  .upd-item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 32px; padding: 22px 24px; border-radius: var(--radius-xl); background: var(--rime-surface-raised); box-shadow: inset 0 0 0 1px var(--rime-hairline); }
+  .upd-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rime-hairline); }
+  .upd-item { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 32px; padding: 24px 0; border-bottom: 1px solid var(--rime-hairline); }
   @media (max-width: 800px) { .upd-item { grid-template-columns: 1fr; } }
   .upd-link { display: grid; gap: 6px; align-content: start; text-decoration: none; }
   @media (hover: hover) { .upd-link:hover .upd-title { text-decoration: underline; text-decoration-color: var(--rime-accent); } }
@@ -147,7 +143,6 @@ const text = (r: (typeof all)[number]) => [r.name, r.title, r.summary, ...r.chan
   .upd-changes li { display: grid; grid-template-columns: 82px 1fr; gap: 10px; }
   .upd-changes li[hidden] { display: none; }
   .ch-kind { color: var(--rime-text-secondary); font-size: 0.8rem; padding-top: 2px; }
-  .upd-list--quiet .upd-item { background: transparent; }
   .upd-before { font-size: 1.5rem; margin-top: 56px; }
   .upd-before-note { margin: 8px 0 18px; max-width: 70ch; }
   .upd-empty { padding: 20px 0; color: var(--rime-text-secondary); }

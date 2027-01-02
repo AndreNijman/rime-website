@@ -1,0 +1,37 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.15.5. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.15.6"
+product: "rime"
+name: "Rime 2026.12.15.6"
+title: "Starting the computer is one picture, from the vendor logo to the login screen"
+date: "2026-12-15T03:06:06Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "Starting the computer now shows one continuous Rime splash from the first second until the login screen fades in, with no text screens in between, and an encrypted disk's passphrase can be typed at the splash."
+predecessor: "2026.12.15.5"
+provenance:
+  osRevision: "92e4d74012a3ae9bfd2251268cacbe6fb8f929ff"
+  shellRevision: "56521846c646b1083999f9744642696c321acfca"
+  imageDigest: null
+  nixManifest: "sha256:eb12cdbb01a6b21091f639bbc77d87e033c5032bc2731896536b64551d83d43f"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "starting-the-computer-is-one-picture-from-the-ve"
+changes:
+  - id: "starting-the-computer-is-one-picture-from-the-ve"
+    area: "system"
+    kind: "new"
+    title: "Starting the computer is one picture, from the vendor logo to the login screen"
+    summary: "Starting the computer now shows one continuous Rime splash from the first second until the login screen fades in, with no text screens in between, and an encrypted disk's passphrase can be typed at the splash."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/220"
+    breaking: false
+knownIssues: []
+rollback: null

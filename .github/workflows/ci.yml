@@ -40,6 +40,15 @@ jobs:
       - name: Type check (astro check)
         run: npm run check
 
+      # Darkroom's page exists only once a version of the app is out, so both
+      # states are built: without a list, then with an example of one. The
+      # browser tests get the second.
+      - name: Build without Darkroom
+        run: npm run build && test ! -e dist/darkroom.html
+
+      - name: Bring in the example list of Darkroom versions
+        run: node scripts/sync-darkroom.mjs --from tests/fixtures/darkroom-feed.json
+
       # Vendored Shell hashes, generated tokens, astro build, then the postbuild
       # gate: release pages and JSON, links and anchors, alt text, CSP-safe
       # markup, the JS budget.

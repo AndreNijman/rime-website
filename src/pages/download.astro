@@ -8,6 +8,7 @@ import { software, webPage } from "../lib/seo";
 import { SITE } from "../data/site";
 import downloads from "../../content/downloads.json";
 import { installer as iso, gb, stickGB } from "../lib/installer";
+import { hasDarkroom } from "../lib/darkroom";
 import RemoteDownload from "../components/RemoteDownload.astro";
 const win = iso.windowsApp;
 const repo = downloads.repo.replace("https://github.com/", "");
@@ -19,14 +20,15 @@ const schema = [
 ];
 ---
 <Base title="Download" schema={schema} description={summary}>
-  <section class="container dl-hero">
-    <p class="eyebrow">Download</p>
+  <header class="page-hero">
     <h1>Get Rime.</h1>
     <p class="lead">One USB stick with the whole system on it, for 64-bit PCs. It installs without a connection. After that, <code>sudo rime update</code> takes each new release, checked against its signature first.</p>
+  </header>
 
+  <section class="container-wide dl-get" aria-label="Download the installer">
     <div class="dl-card">
       <div class="dl-main">
-        <p class="dl-kicker"><span class="chip">Recommended</span><span class="caption">Rime installer {iso.version} · published {date}</span></p>
+        <p class="dl-kicker"><span class="caption">Rime installer {iso.version}, published {date}</span></p>
         <h2 class="dl-file mono">{iso.name}</h2>
         <dl class="dl-facts">
           <div><dt>Architecture</dt><dd>x86_64</dd></div>
@@ -47,7 +49,7 @@ const schema = [
     <p class="caption measure">Already running Rime? You don't need this. <code>sudo rime update</code> keeps an install current. On an older, image-based one, see <a href="/docs/nixos">Moving an older install</a>.</p>
   </section>
 
-  <section class="container section-tight" id="requirements" aria-labelledby="req-h">
+  <section class="container-wide section-tight" id="requirements" aria-labelledby="req-h">
     <div class="dl-grid">
       <div>
         <h2 id="req-h">Requirements</h2>
@@ -72,7 +74,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="container section-tight" id="verify" aria-labelledby="ver-h">
+  <section class="container-wide section-tight" id="verify" aria-labelledby="ver-h">
     <h2 id="ver-h">Check the download</h2>
     <p class="muted measure">If the download was cut off, this carries on where it stopped:</p>
     <CommandChip cmd={`curl -C - -O ${iso.url}`} />
@@ -89,12 +91,12 @@ const schema = [
     <p class="muted measure">Before it touches a disk, the installer checks that the system on the stick is a signed Rime release. <code>rime update</code> makes the same check on every update. <a href="/docs/verify">How verification works</a></p>
   </section>
 
-  <section class="container section-tight" id="install" aria-labelledby="inst-h">
+  <section class="container-wide section-tight" id="install" aria-labelledby="inst-h">
     <h2 id="inst-h">Install</h2>
     <ol class="steps steps--plain">
       <li><strong>Write the ISO to a USB stick</strong> with an image writer, such as Rufus in DD mode, balenaEtcher or <code>dd</code>. Copying the file onto the stick is not enough, and everything on it is replaced.</li>
       <li><strong>Boot from the stick</strong> from your firmware's boot menu.</li>
-      <li><strong>Follow the installer.</strong> Keyboard and time zone come first. On the disk page you can include gaming, which adds Steam and Gaming Mode. The disk you pick is erased only after you type ERASE for that exact disk. Whole-disk encryption is on by default; write down the recovery key it shows you.</li>
+      <li><strong>Follow the installer.</strong> Keyboard and time zone come first. On the disk page you can include gaming, which adds Steam and Gaming Mode. The disk you pick is erased only after you type ERASE for that exact disk. Whole-disk encryption is on by default; write down the recovery key, because the installer shows it once.</li>
       <li><strong>Reboot into Rime.</strong> Encrypted disks ask for the passphrase before anything else. Updates come with <code>sudo rime update</code>, which checks each release's signature first.</li>
     </ol>
     <p><a class="btn" href="/docs/install">Full install guide <Icon name="arrow-right" /></a></p>
@@ -102,7 +104,7 @@ const schema = [
   </section>
 
   {win && (
-    <section class="container section-tight" id="windows" aria-labelledby="win-h">
+    <section class="container-wide section-tight" id="windows" aria-labelledby="win-h">
       <h2 id="win-h">Install from Windows, without a USB stick</h2>
       <p class="measure muted">The Rime installer for Windows puts Rime beside Windows on the same disk. It gives Rime its own boot partition, so Windows' boot files are never touched, and it starts Rime's installer once, at the next restart.</p>
       <div class="dl-card">
@@ -124,22 +126,30 @@ const schema = [
     </section>
   )}
 
-  <section class="container section-tight" id="remote" aria-labelledby="remote-h">
+  <section class="container-wide section-tight" id="remote" aria-labelledby="remote-h">
     <h2 id="remote-h">Rime Remote for Android</h2>
     <p class="measure muted">The phone app for your agent sessions: watch them, reply, pause, stop and start them from anywhere. It also brings the phone's notifications, messages, calls, photos and music to the computer, moves files and the clipboard both ways, and turns the phone into a touchpad and keyboard. Pair it from a Rime machine's Settings once it's installed. <a href="/agents#remote">What it does, and what it can't</a>.</p>
     <RemoteDownload heading={false} />
   </section>
 
-  <section class="container section-tight" id="first-update" aria-labelledby="fu-h">
+  {hasDarkroom && (
+    <section class="container-wide section-tight" id="darkroom" aria-labelledby="dr-h">
+      <h2 id="dr-h">Darkroom for Android, Windows and Linux</h2>
+      <p class="measure muted">Rime's photo and video editor. It doesn't need Rime.</p>
+      <p><a class="btn" href="/darkroom">Download Darkroom <Icon name="arrow-right" /></a></p>
+    </section>
+  )}
+
+  <section class="container-wide section-tight" id="first-update" aria-labelledby="fu-h">
     <h2 id="fu-h" class="h4">Installed from an old installer?</h2>
-    <p class="caption measure">A machine installed from a network installer (v3.0.0 to v3.2.2) needs nothing special: <code>sudo rime update</code> moves it. One installed from an APEX-OS ISO (v2.1.0 or older) needs one manual step first, because its update tool trusts only the old signer. <a href="/docs/install#the-first-update">The steps</a></p>
+    <p class="caption measure">A machine installed from a network installer (v3.0.0 to v3.2.2) runs the older, image-based system. Run <code>sudo rime update</code> and restart to get the newest image; the next <code>sudo rime update</code> <a href="/docs/nixos">moves it to NixOS</a>, if it can move. Image updates end on {SITE.imageEditionUntil}. A machine installed from an APEX-OS ISO (v2.1.0 or older) needs one manual step first, because its update tool trusts only the old signer. <a href="/docs/install#the-first-update">The steps</a></p>
+    <p class="caption measure">If you encrypted a disk with an installer from v2.0.0 to v3.2.2, that stick may hold a copy of your recovery key. <a href="/docs/install#a-stick-from-an-old-installer">Remove it</a></p>
   </section>
 </Base>
 
 <style>
-  .dl-hero { padding-top: calc(var(--notch-h) + clamp(40px, 6vw, 88px)); padding-bottom: 24px; display: grid; gap: 18px; }
-  .dl-hero .lead { max-width: 58ch; }
-  .dl-card { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(20px, 4vw, 48px); padding: clamp(24px, 4vw, 44px); border-radius: calc(var(--radius-xl) + 6px); background: var(--rime-surface-raised); box-shadow: inset 0 0 0 1px var(--rime-hairline); margin-top: 18px; }
+  .dl-get { padding-bottom: 24px; }
+  .dl-card { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(20px, 4vw, 48px); padding: clamp(24px, 4vw, 44px); border-radius: var(--radius-l); background: var(--rime-surface-raised); }
   @media (max-width: 900px) { .dl-card { grid-template-columns: 1fr; } }
   .dl-main { display: grid; gap: 16px; align-content: start; }
   .dl-kicker { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -157,7 +167,7 @@ const schema = [
   .h4 { font-size: 1.05rem; margin-bottom: 6px; }
   .steps { margin: 4px 0; padding-left: 1.3em; display: grid; gap: 16px; }
   .steps li > p { margin-bottom: 8px; }
-  .steps--plain { gap: 10px; max-width: 76ch; margin-bottom: 18px; }
+  .steps--plain { gap: 10px; max-width: 76ch; margin-block: 20px 18px; }
   .dl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 5vw, 72px); }
   @media (max-width: 900px) { .dl-grid { grid-template-columns: 1fr; } }
   .dl-grid h2, #verify h2, #install h2, #windows h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); margin-bottom: 16px; }
@@ -168,6 +178,4 @@ const schema = [
   .hw { margin: 0; padding-left: 1.2em; display: grid; gap: 10px; }
   .measure { max-width: 76ch; margin-block: 12px; }
   #verify .cmd { max-width: 900px; }
-  .dl-prev { padding-bottom: var(--section-pad); }
-  .prev-a { overflow-wrap: anywhere; margin-top: 6px; }
 </style>

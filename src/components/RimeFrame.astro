@@ -1,80 +1,69 @@
 ---
 // ─── RimeFrame ──────────────────────────────────────────────────────────────
-// The persistent top frame (spec §4.1): Rime Shell's bar — a strip across the
-// top and three notches hanging from it — drawn by the Shell's own
-// barSilhouette/barHairline at the Shell's own tokens. Left: home. Centre: the
-// section, and the site map + search that BLOOM out of it (CENTER_BLOOM).
-// Right: Updates, and Download, which POURS out of the right notch
-// (RIGHT_POUR). Phones get one centre capsule instead (§4.4).
+// Rime Shell's Drift bar, over the site: words in plain ink at both sides,
+// straight on the photograph, and three black plates hanging from the middle of
+// the top edge, parted by 30 degree cuts. The plates are drawn by the Shell's
+// own plates.js (src/geometry/bar.mjs). The middle one names the page and grows
+// into the site map and search, as the Shell's clock grows into its dashboard;
+// Download falls out of them as a card on a neck (frame.ts, motion/body.ts).
 //
-// Without JavaScript every trigger is a plain link (/sitemap, /download) and
-// the bar is drawn from a server-rendered path; frame.ts redraws it exactly
-// for the real width and wires the surfaces.
+// Without JavaScript every one of them is a plain link (/sitemap, /download).
 // ────────────────────────────────────────────────────────────────────────────
-import RimeMark from "./RimeMark.astro";
 import RimeLockup from "./RimeLockup.astro";
+import RimeMark from "./RimeMark.astro";
 import Icon from "./Icon.astro";
-import * as Geo from "../vendor/rime-shell/geometry.mjs";
-import { T1 } from "../geometry/theme.mjs";
+import { barGroup } from "../geometry/bar.mjs";
 import { NAV, sectionFor } from "../data/site";
 import { installer as iso } from "../lib/installer";
 import { latestRelease } from "../lib/releases";
 
-const path = Astro.url.pathname;
+const path = Astro.url.pathname.replace(/\.html$/, "");
 const section = sectionFor(path);
 const latest = await latestRelease();
 const win = iso.windowsApp;
 const gb = (b: number) => (b / 1e9).toFixed(1).replace(/\.0$/, "") + " GB";
-
-// Server-rendered bar at a nominal 1440 px. frame.ts replaces it on load.
-const W0 = 1440, L = 128, C = T1.cNotchMinWidth, R = 244;
-const ssr = Geo.barSilhouette({ w: W0, strip: T1.borderWidth, h: T1.notchHeight, shoulder: T1.notchShoulder,
-  bottom: T1.notchBottom, leftW: L, centerW: C, rightW: R, rightBottomL: T1.notchBottom });
-const ssrLine = Geo.barHairline({ w: W0, strip: T1.borderWidth, h: T1.notchHeight, shoulder: T1.notchShoulder,
-  bottom: T1.notchBottom, leftW: L, centerW: C, rightW: R, rightBottomL: T1.notchBottom, frameInset: 0 });
+const sizes = (["wide", "phone"] as const).map((size) => ({ size, g: barGroup(size) }));
+const LEFT = [["/shell", "Shell"], ["/system", "System"], ["/agents", "Agents"]];
+const RIGHT = [["/why", "Why Rime"], ["/docs", "Docs"], ["/updates", "Updates"]];
+const here = (href: string) => (path === href || path.startsWith(`${href}/`) ? "page" : undefined);
 ---
 <header class="rime-frame" data-frame data-section={section}>
   <a class="skip-link" href="#main">Skip to content</a>
-  <svg class="frame-bar" viewBox={`0 0 ${W0} ${T1.notchHeight}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <rect class="bar-strip" x="0" y="0" width="100%" height={T1.borderWidth} data-bar-strip />
-    <path class="bar-fill" d={ssr.path} />
-    <path class="bar-line" d={ssrLine.path} />
-  </svg>
-
-  <nav class="frame-zones" aria-label="Primary">
-    <div class="zone zone-left" data-zone="left">
+  <nav aria-label="Primary">
+    <div class="bar-side bar-left">
       <a href="/" class="frame-home" aria-label="Rime home">
-        <RimeLockup size={16} tone="role" />
+        <span class="home-wide"><RimeLockup size={17} tone="mono" /></span>
+        <span class="home-phone"><RimeMark size={18} tone="mono" /></span>
       </a>
+      {LEFT.map(([href, label]) => <a href={href} class="frame-link" aria-current={here(href)}>{label}</a>)}
     </div>
 
-    <div class="zone zone-center" data-zone="center">
-      <a href="/" class="frame-home frame-home--capsule" aria-label="Rime home"><RimeMark size={15} tone="role" /></a>
-      <a href="/sitemap" class="frame-trigger" data-bloom-trigger aria-haspopup="dialog" aria-controls="site-bloom" aria-expanded="false">
+    <div class="bar-plates" data-plates>
+      {sizes.map(({ size, g }) => (
+        <svg class={`plates-shape plates-${size}`} width={g.w} height={g.h} viewBox={`0 0 ${g.w} ${g.h}`} aria-hidden="true" focusable="false"><path d={g.path} /></svg>
+      ))}
+      <a href="/sitemap" class="plate plate-left" data-search-trigger aria-controls="site-bloom" aria-label="Search the site" title="Search (/)">
+        <Icon name="search" size={16} /><span class="plate-word">Search</span>
+      </a>
+      <a href="/sitemap" class="plate plate-clock frame-trigger" data-bloom-trigger aria-haspopup="dialog" aria-controls="site-bloom" aria-expanded="false">
         <span class="frame-section" data-frame-label>{section}</span>
-        <Icon name="chevron-down" size={16} class="frame-chev" />
+        <Icon name="chevron-down" size={15} class="frame-chev" />
       </a>
-      <button type="button" class="frame-search" data-search-trigger aria-controls="site-bloom" aria-label="Search the site" title="Search (/)">
-        <Icon name="search" size={16} />
-      </button>
-      <a href="/download" class="frame-get" data-pour-trigger aria-label="Download Rime"><Icon name="download" size={17} /></a>
+      <a href="/download" class="plate plate-right frame-download" data-pour-trigger aria-haspopup="dialog" aria-controls="download-pour" aria-expanded="false" aria-label="Download Rime">
+        <Icon name="download" size={16} /><span class="plate-word">Download</span>
+      </a>
     </div>
 
-    <div class="zone zone-right" data-zone="right">
-      <a href="/updates" class="frame-link" aria-current={path.startsWith("/updates") ? "page" : undefined}>Updates</a>
-      <a href="/download" class="frame-download" data-pour-trigger aria-haspopup="dialog" aria-controls="download-pour" aria-expanded="false">
-        <Icon name="download" size={16} />
-        <span>Download</span>
-      </a>
+    <div class="bar-side bar-right">
+      {RIGHT.map(([href, label]) => <a href={href} class="frame-link" aria-current={here(href)}>{label}</a>)}
     </div>
   </nav>
 </header>
 
-<!-- CENTER_BLOOM: the site map and search, out of the centre notch -->
+<!-- The site map and search: the plates themselves, grown (plates.js "sheet") -->
 <div class="fluid-layer" id="site-bloom" role="dialog" aria-modal="true" aria-label="Site map and search" tabindex="-1" hidden inert data-bloom>
   <div class="fluid-backdrop" data-close></div>
-  <svg class="fluid-shape" aria-hidden="true" focusable="false"><path data-path fill-rule="evenodd" /></svg>
-  <div class="fluid-hole" data-hole aria-hidden="true"></div>
+  <svg class="fluid-shape" aria-hidden="true" focusable="false"><path data-path /></svg>
   <div class="fluid-reveal" data-reveal>
     <div class="fluid-content bloom-content" data-content>
       <form class="lens" role="search" action="/sitemap" data-lens>
@@ -111,14 +100,16 @@ const ssrLine = Geo.barHairline({ w: W0, strip: T1.borderWidth, h: T1.notchHeigh
   </div>
 </div>
 
-<!-- RIGHT_POUR: the download surface, out of the right notch -->
+<!-- Download: a card that falls out of the plates on a neck (plates.js "card") -->
 <div class="fluid-layer" id="download-pour" role="dialog" aria-modal="true" aria-label="Download Rime" tabindex="-1" hidden inert data-pour>
   <div class="fluid-backdrop" data-close></div>
-  <svg class="fluid-shape" aria-hidden="true" focusable="false"><path data-path /></svg>
+  <svg class="fluid-shape" aria-hidden="true" focusable="false"><path data-path /><path data-neck /></svg>
   <div class="fluid-reveal" data-reveal>
     <div class="fluid-content pour-content" data-content>
-      <p class="eyebrow">Installer · x86_64</p>
-      <h2 class="pour-title">Get Rime</h2>
+      <div class="pour-head">
+        <h2 class="pour-title">Get Rime</h2>
+        <button type="button" class="lens-close pour-close" data-close aria-label="Close"><Icon name="x" size={20} /></button>
+      </div>
       <p class="pour-note">
         The whole system on one USB stick. It installs without a connection.
       </p>
@@ -161,82 +152,71 @@ const ssrLine = Geo.barHairline({ w: W0, strip: T1.borderWidth, h: T1.notchHeigh
 
 <style is:global>
   .rime-frame {
-    position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--notch-h);
-    pointer-events: none; color: var(--rime-text-primary);
+    position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--bar-h); color: var(--rime-text-primary); pointer-events: none;
+    transition: color var(--dur-state) var(--ease-effects);
   }
-  .frame-bar { position: absolute; inset: 0; width: 100%; height: var(--notch-h); overflow: visible; }
-  .bar-fill, .bar-strip { fill: var(--rime-surface-base); transition: fill var(--dur-state) var(--ease-effects); }
-  /* frame.ts turns the strip on at phone width, where the capsule hangs from it. */
-  .bar-strip:not([data-on]) { display: none; }
-  .bar-line { fill: none; stroke: var(--rime-hairline); stroke-width: 1; vector-effect: non-scaling-stroke; }
-  :root[data-scheme="light"] .bar-line, :root[data-scheme="auto"] .bar-line, :root:not([data-scheme]) .bar-line { stroke: var(--rime-outline-soft); }
-  .frame-zones { position: absolute; inset: 0; pointer-events: none; }
-  .zone {
-    position: absolute; top: 0; height: var(--notch-h); pointer-events: auto;
-    display: flex; align-items: center; gap: 4px; padding: var(--strip) 14px 0;
+  html:not(.js) .rime-frame { position: absolute; }
+  /* Under the sides, once the page has left the photograph: the page's own
+   * colour, so nothing scrolls through the words. The plates stay in it too,
+   * and it fades out below instead of ending on a line: no grey in the bar. */
+  .rime-frame::before {
+    content: ""; position: absolute; inset: 0 0 -14px; pointer-events: none;
+    background: linear-gradient(var(--rime-surface-base) var(--bar-h), transparent);
   }
-  .zone-left { left: 0; width: var(--l-w, 128px); padding-left: 18px; }
-  .zone-center { left: 50%; transform: translateX(-50%); width: var(--c-w, 300px); justify-content: center; padding-inline: 10px; }
-  .zone-right { right: 0; width: var(--r-w, 244px); justify-content: flex-end; padding-right: 10px; gap: 6px; }
+  .plates-shape path { fill: var(--rime-surface-base); }
+  /* Over the photograph: light ink on a soft shade. */
+  body:has(.page-hero) .rime-frame:not([data-past]) { color: var(--wall-ink); }
+  body:has(.page-hero) .rime-frame:not([data-past]) .bar-plates { color: var(--rime-text-primary); }
+  body:has(.page-hero) .rime-frame:not([data-past])::before {
+    background: linear-gradient(rgb(0 0 0 / 0.42), rgb(0 0 0 / 0.2) 50%, transparent); inset-block-end: -50%;
+  }
 
-  .frame-home { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; height: 30px; padding: 0 8px; border-radius: 999px; }
-  @media (hover: hover) { .frame-home:hover { background: var(--rime-hover); } }
-  .frame-home--capsule, .frame-search, .frame-get { display: none; }
-
-  .frame-trigger {
-    display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px 0 14px;
-    border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 0.92rem;
-    transition: background-color var(--dur-hover) var(--ease-effects);
+  .bar-side { position: absolute; top: 0; height: var(--bar-h); display: flex; align-items: center; gap: 4px; pointer-events: auto; }
+  .bar-left { left: clamp(8px, 1.4vw, 20px); }
+  .bar-right { right: clamp(8px, 1.4vw, 20px); }
+  .frame-home, .frame-link { display: inline-flex; align-items: center; height: 100%; padding: 0 12px; text-decoration: none; }
+  .home-phone { display: none; }
+  .frame-link { position: relative; font-weight: 500; font-size: 0.92rem; white-space: nowrap; }
+  /* The mark under the current one, as under the current workspace. */
+  .frame-link::after {
+    content: ""; position: absolute; left: 12px; right: 12px; bottom: 9px; height: 2px; border-radius: 1px; background: currentColor;
+    transform: scaleX(0); transition: transform var(--dur-state) var(--ease-standard);
   }
-  @media (hover: hover) { .frame-trigger:hover { background: var(--rime-hover); } }
-  .frame-trigger[aria-expanded="true"] { background: var(--rime-surface-selected); }
-  .frame-section { transition: opacity var(--dur-fade-out) var(--ease-effects); }
+  .frame-link[aria-current="page"]::after { transform: scaleX(1); }
+  @media (hover: hover) { .frame-link:hover::after { transform: scaleX(1); } }
+  .rime-frame a:focus-visible { outline-offset: -5px; box-shadow: none; outline-color: currentColor; }
+  @media (max-width: 1120px) { .frame-link { display: none; } }
+
+  .bar-plates { position: absolute; top: 0; left: 50%; height: var(--bar-h); pointer-events: auto; }
+  .plates-shape { position: absolute; top: 0; left: 0; transform: translateX(-50%); overflow: visible; max-width: none; pointer-events: none; }
+  .plates-phone { display: none; }
+  .plate {
+    position: absolute; top: 0; height: var(--bar-h); display: flex; align-items: center; justify-content: center; gap: 9px;
+    text-decoration: none; font-weight: 600; font-size: 0.92rem; white-space: nowrap; transition: opacity var(--dur-hover) var(--ease-effects);
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  }
+  @media (hover: hover) { .plate:hover { opacity: 0.72; } }
+  .plate-left { left: -237px; width: 130px; }
+  .plate-clock { left: -101px; width: 186px; }
+  .plate-right { left: 91px; width: 146px; }
+  .frame-section { overflow: hidden; text-overflow: ellipsis; }
   .frame-chev { color: var(--rime-text-secondary); transition: transform var(--dur-state) var(--ease-standard); }
-  .frame-trigger[aria-expanded="true"] .frame-chev { transform: rotate(180deg); }
+  /* A sheet is the plates, grown: while it is open its own outline draws them. */
+  .rime-frame[data-open="bloom"] .bar-plates { z-index: 1; }
+  .rime-frame[data-sheet] .plates-shape { visibility: hidden; }
+  .rime-frame[data-sheet] .plate { opacity: 0; transition-duration: var(--dur-micro); }
 
-  .frame-link, .frame-download {
-    display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 999px;
-    font-weight: 600; font-size: 0.9rem; text-decoration: none; white-space: nowrap;
-    transition: background-color var(--dur-hover) var(--ease-effects), color var(--dur-state) var(--ease-effects);
+  @media (max-width: 760px) {
+    .plates-wide, .plate-word, .home-wide { display: none; }
+    .plates-phone, .home-phone { display: block; }
+    .frame-home { padding: 0; width: 44px; justify-content: center; }
+    .bar-left { left: 0; }
+    .plate-left { left: -136px; width: 54px; }
+    .plate-clock { left: -76px; width: 152px; }
+    .plate-right { left: 82px; width: 54px; }
   }
-  @media (hover: hover) { .frame-link:hover { background: var(--rime-hover); } }
-  .frame-link[aria-current="page"] { background: var(--rime-surface-selected); }
-  .frame-download { background: var(--rime-accent-container); color: var(--rime-on-accent-container); }
-  @media (hover: hover) { .frame-download:hover { background: color-mix(in srgb, var(--rime-accent-container) 88%, var(--rime-text-primary)); } }
-  .frame-download[aria-expanded="true"] { background: var(--rime-surface-selected); color: var(--rime-text-primary); }
+  @media (max-width: 374px) { .bar-left { display: none; } }
 
-  /* phones: one centre capsule (spec §4.4); every control 44 px. The notch is
-   * 50 px here (global.css), so the capsule's inside is exactly one target
-   * tall; the transparent border keeps each drawn pill 4 px inside it. */
-  @media (max-width: 760px) {
-    .zone-left, .zone-right { display: none; }
-    .zone-center { width: var(--c-w, min(100vw - 38px, 340px)); justify-content: space-between; padding-inline: 4px; gap: 0; }
-    .frame-home--capsule, .frame-search, .frame-get, .frame-trigger {
-      height: 44px; border: 4px solid transparent; background-clip: padding-box; border-radius: 999px;
-      -webkit-tap-highlight-color: transparent; touch-action: manipulation;
-    }
-    .frame-home--capsule, .frame-search, .frame-get {
-      display: inline-flex; align-items: center; justify-content: center; flex: none;
-      width: 44px; padding: 0; color: var(--rime-text-primary); background-color: transparent;
-    }
-    @media (hover: hover) { .frame-home--capsule:hover, .frame-search:hover { background-color: var(--rime-hover); } }
-    .frame-home--capsule:active, .frame-search:active, .frame-trigger:active { background-color: var(--rime-hover); }
-    .frame-get { background-color: var(--rime-accent-container); color: var(--rime-on-accent-container); }
-    .frame-get[aria-expanded="true"] { background-color: var(--rime-surface-selected); color: var(--rime-text-primary); }
-    .frame-trigger { flex: 1; min-width: 0; justify-content: center; padding: 0 8px 0 12px; font-size: 0.98rem; }
-    .frame-section { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  }
-  /* The server drew the bar for 1440 px, which means nothing on a phone:
-   * until frame.ts draws the capsule (or without JavaScript), CSS draws it. */
-  @media (max-width: 760px) {
-    .rime-frame:not([data-drawn]) .frame-bar { display: none; }
-    .rime-frame:not([data-drawn])::before {
-      content: ""; position: absolute; inset: 0 0 auto 0; height: var(--strip); background: var(--rime-surface-base);
-    }
-    .rime-frame:not([data-drawn]) .zone-center {
-      background: var(--rime-surface-base); border-radius: 0 0 14px 14px; box-shadow: 0 1px 0 var(--rime-hairline);
-    }
-  }
   /* A phone or tablet has no Esc key: the hint becomes a close button in its
    * place, and the keyboard hints go. */
   .lens-close { display: none; }
@@ -252,25 +232,23 @@ const ssrLine = Geo.barHairline({ w: W0, strip: T1.borderWidth, h: T1.notchHeigh
     .lens input { font-size: 1.0625rem; }
   }
 
-  /* ── fluid surfaces ── */
+  /* ── what opens from the plates ── */
   .fluid-layer { position: fixed; inset: 0; z-index: 60; }
   .fluid-layer[hidden] { display: none; }
   .fluid-layer:focus-visible { outline: none; box-shadow: none; }
-  .fluid-backdrop { position: absolute; inset: 0; }
-  /* On a phone the surface covers most of the page: a light scrim says the
-   * page behind is not live while it is open. */
-  @media (max-width: 760px) {
-    .fluid-backdrop { background: rgb(0 0 0 / 0.32); transition: opacity var(--dur-state) var(--ease-effects); }
-    @starting-style { .fluid-backdrop { opacity: 0; } }
-    .rime-frame:not([data-open]) ~ .fluid-layer .fluid-backdrop { opacity: 0; }
-  }
+  .fluid-backdrop { position: absolute; inset: 0; background: rgb(0 0 0 / 0.46); transition: opacity var(--dur-state) var(--ease-effects); touch-action: none; }
+  @starting-style { .fluid-backdrop { opacity: 0; } }
+  .rime-frame:not([data-open]) ~ .fluid-layer .fluid-backdrop { opacity: 0; }
   .fluid-shape { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-  .fluid-shape path { fill: var(--rime-surface-base); pointer-events: visiblePainted; }
-  .fluid-hole { position: absolute; background: var(--rime-surface-base); pointer-events: none; }
-  .fluid-reveal { position: absolute; pointer-events: none; }
-  .fluid-content { position: absolute; inset: 0; pointer-events: auto; will-change: transform, opacity; }
+  .fluid-shape path { fill: var(--rime-surface-base); stroke: var(--rime-hairline); stroke-width: 1; pointer-events: visiblePainted; }
+  .fluid-shape path[data-neck] { stroke: none; }
+  /* Clipped to the body's own outline, every frame (frame.ts). */
+  .fluid-reveal { position: absolute; inset: 0; pointer-events: none; }
+  .fluid-content { position: absolute; pointer-events: auto; will-change: opacity; }
+  :root[data-motion="reduced"] .fluid-layer { transition: opacity var(--dur-state) var(--ease-effects); }
+  @starting-style { :root[data-motion="reduced"] .fluid-layer { opacity: 0; } }
 
-  .bloom-content { display: flex; flex-direction: column; gap: 18px; padding: 10px 14px 16px; }
+  .bloom-content { display: flex; flex-direction: column; gap: 18px; padding: 12px 14px 16px; }
   .lens {
     display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 12px 0 16px; flex: none;
     background: var(--rime-surface-high); border-radius: var(--radius-l);
@@ -318,7 +296,9 @@ const ssrLine = Geo.barHairline({ w: W0, strip: T1.borderWidth, h: T1.notchHeigh
   @media (max-width: 760px) { .bloom-hint { display: none; } .bloom-nav { grid-template-columns: repeat(2, 1fr); gap: 20px 12px; } }
 
   .pour-content { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .pour-head { display: flex; align-items: center; justify-content: space-between; min-height: 32px; }
   .pour-title { font-size: 1.6rem; }
+  .pour-close { margin: -8px -12px -8px 0; }
   .pour-note { font-size: 0.95rem; color: var(--rime-text-secondary); }
   .pour-note strong { color: var(--rime-text-primary); font-weight: 600; }
   .pour-facts { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; margin: 4px 0 0; }
@@ -337,7 +317,7 @@ const ssrLine = Geo.barHairline({ w: W0, strip: T1.borderWidth, h: T1.notchHeigh
 
   /* CAPSULE: tiny transient feedback, out of the top centre */
   .status-capsule {
-    position: fixed; z-index: 70; left: 50%; top: calc(var(--notch-h) + 10px);
+    position: fixed; z-index: 70; left: 50%; top: calc(var(--bar-h) + 10px);
     transform: translateX(-50%); padding: 10px 18px; border-radius: 999px;
     background: var(--rime-surface-high); color: var(--rime-text-primary); font-weight: 600; font-size: 0.92rem;
     box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.45), inset 0 0 0 1px var(--rime-hairline);
@@ -350,22 +330,12 @@ const ssrLine = Geo.barHairline({ w: W0, strip: T1.borderWidth, h: T1.notchHeigh
   @media (max-height: 600px), (max-width: 760px), (pointer: coarse) {
     .pour-content { overflow-y: auto; overscroll-behavior: contain; }
   }
-  /* Touch on the full bar (tablets, phones in landscape): the bar is 34 px
-   * inside, so each control's hit area reaches past its pill to 44 px. */
-  @media (pointer: coarse) and (min-width: 761px) {
-    .frame-home, .frame-trigger, .frame-link, .frame-download { position: relative; }
-    .frame-home::before, .frame-trigger::before, .frame-link::before, .frame-download::before {
-      content: ""; position: absolute; inset: -7px -3px;
-    }
-  }
-
   /* phones: the surfaces' own targets, after the rules they override */
   @media (max-width: 760px) {
     /* The sheet clears the home indicator; neither surface lets a swipe
      * scroll the page behind. */
-    .pour-content { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+    .pour-content { padding-bottom: 24px; }
     .bloom-nav, .lens-results { overscroll-behavior: contain; }
-    .fluid-backdrop { touch-action: none; }
     .pour-actions .btn { flex: 1 1 100%; }
     .bloom-group li a { display: flex; align-items: center; min-height: 44px; padding-block: 0; }
     .bloom-group h2 { margin-bottom: 0; }

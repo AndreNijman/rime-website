@@ -4,13 +4,13 @@ description: "What to do when an update misbehaves or the desktop will not start
 section: "Troubleshooting"
 order: 10
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/recovery.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/recover.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/main.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/rollback.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/Containerfile.base"
-  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/src/nexus/PageRegistry.qml"
-verified: "rime-os@865a3f478"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/recovery.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/recover.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/main.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/rollback.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/Containerfile.base"
+  - "https://github.com/AndreNijman/rime-shell/blob/ab1c5088/src/nexus/PageRegistry.qml"
+verified: "rime-os@75e674950"
 ---
 
 ## When an update misbehaves

@@ -1,0 +1,106 @@
+{
+  "format": 1,
+  "app": "darkroom",
+  "releases": [
+    {
+      "version": "0.1.10",
+      "date": "2027-01-04",
+      "notes": [
+        "Example note: text like <b>this</b> & this is shown as it is written.",
+        "Example note: a second sentence."
+      ],
+      "files": [
+        {
+          "system": "android",
+          "arch": "arm64",
+          "kind": "apk",
+          "name": "Darkroom-0.1.10.apk",
+          "url": "https://github.com/AndreNijman/rime-darkroom/releases/download/v0.1.10/Darkroom-0.1.10.apk",
+          "size": 58915951,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "system": "linux",
+          "arch": "x86_64",
+          "kind": "appimage",
+          "name": "Darkroom-0.1.10-x86_64.AppImage",
+          "url": "https://github.com/AndreNijman/rime-darkroom/releases/download/v0.1.10/Darkroom-0.1.10-x86_64.AppImage",
+          "size": 104823288,
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    },
+    {
+      "version": "0.1.9",
+      "date": "2027-01-02",
+      "notes": [
+        "Denoise takes a third less time on phones."
+      ],
+      "files": [
+        {
+          "system": "android",
+          "arch": "arm64",
+          "kind": "apk",
+          "name": "Darkroom-0.1.9.apk",
+          "url": "https://github.com/AndreNijman/rime-darkroom/releases/download/v0.1.9/Darkroom-0.1.9.apk",
+          "size": 58915951,
+          "sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+        },
+        {
+          "system": "windows",
+          "arch": "x86_64",
+          "kind": "setup",
+          "name": "Darkroom-0.1.9-setup.exe",
+          "url": "https://github.com/AndreNijman/rime-darkroom/releases/download/v0.1.9/Darkroom-0.1.9-setup.exe",
+          "size": 112972737,
+          "sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+        },
+        {
+          "system": "linux",
+          "arch": "x86_64",
+          "kind": "appimage",
+          "name": "Darkroom-0.1.9-x86_64.AppImage",
+          "url": "https://github.com/AndreNijman/rime-darkroom/releases/download/v0.1.9/Darkroom-0.1.9-x86_64.AppImage",
+          "size": 104823288,
+          "sha256": "9999999999999999999999999999999999999999999999999999999999999999"
+        }
+      ]
+    },
+    {
+      "version": "0.1.8",
+      "date": "2027-01-01",
+      "notes": [
+        "Example note of an older version."
+      ],
+      "files": [
+        {
+          "system": "android",
+          "arch": "arm64",
+          "kind": "apk",
+          "name": "Darkroom-0.1.8.apk",
+          "url": "https://github.com/AndreNijman/rime-darkroom/releases/download/v0.1.8/Darkroom-0.1.8.apk",
+          "size": 58915951,
+          "sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+        },
+        {
+          "system": "windows",
+          "arch": "x86_64",
+          "kind": "setup",
+          "name": "Darkroom-0.1.8-setup.exe",
+          "url": "https://github.com/AndreNijman/rime-darkroom/releases/download/v0.1.8/Darkroom-0.1.8-setup.exe",
+          "size": 112972737,
+          "sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+        },
+        {
+          "system": "linux",
+          "arch": "x86_64",
+          "kind": "appimage",
+          "name": "Darkroom-0.1.8-x86_64.AppImage",
+          "url": "https://github.com/AndreNijman/rime-darkroom/releases/download/v0.1.8/Darkroom-0.1.8-x86_64.AppImage",
+          "size": 104823288,
+          "sha256": "8888888888888888888888888888888888888888888888888888888888888888"
+        }
+      ]
+    }
+  ]
+}

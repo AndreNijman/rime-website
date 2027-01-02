@@ -5,6 +5,7 @@ import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { SITE } from "../data/site";
 import { latestRelease } from "../lib/releases";
+import { hasDarkroom } from "../lib/darkroom";
 
 export const GET: APIRoute = async () => {
   const docs = (await getCollection("docs")).sort((a, b) => a.data.order - b.data.order);
@@ -29,6 +30,7 @@ export const GET: APIRoute = async () => {
     link("Agents", "/agents", "sandboxed coding-agent sessions"),
     link("Personalise", "/personalise", "colours derived from the wallpaper"),
     link("Security", "/security", "signed releases, Secure Boot, disk encryption, reporting a vulnerability"),
+    ...(hasDarkroom ? [link("Darkroom", "/darkroom", "a photo and video editor for Android, Windows and Linux: downloads, release notes, earlier versions")] : []),
     "",
     "## Docs",
     ...docs.map((d) => link(d.data.title, `/docs/${d.id}`, d.data.description)),

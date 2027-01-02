@@ -1,10 +1,10 @@
 {
   "repo": "https://github.com/AndreNijman/rime-shell",
-  "ref": "9161e30c4c2928919d5ec4bfdefd0582869a4f8b",
-  "vendoredAt": "2026-09-29T03:25:32.569Z",
+  "ref": "e9f61027ce6ddb7b3957e0bdffd09efc6904ce57",
+  "vendoredAt": "2027-01-02T09:12:11.021Z",
   "files": {
     "src/theme/motion.js": {
-      "sha256": "2164dad00e08a599125082908aa772461b280d898bb6edb8cce3927c02d76326",
+      "sha256": "6d8765d318fada192e5e7bf9509d0b9a26334c72f0e5c76ae19a4787e06e855b",
       "exports": [
         "BASE",
         "LOOPS",
@@ -27,7 +27,7 @@
       ]
     },
     "src/theme/spring.js": {
-      "sha256": "c5aef423e19f657fb251dbb27f47f67ce912bbbec029dd404c6d1eef45df860e",
+      "sha256": "41dfe9c69f98b4a3ea301a190236dbb5112400889cea33249f2472df403b41a9",
       "exports": [
         "step",
         "atRest",
@@ -35,7 +35,7 @@
       ]
     },
     "src/theme/roles.js": {
-      "sha256": "706696a519577bd02729db87d9f81557816bbe7741163dc2618627546d9bc431",
+      "sha256": "d604bfaacb7e5dda389983c653021e5bbbcd73f1da8dc51d6e76d8654e2d99d4",
       "exports": [
         "rgb",
         "mix",
@@ -45,52 +45,29 @@
         "TARGETS",
         "hover",
         "pressed",
-        "resolve"
+        "resolve",
+        "BLACK",
+        "hex"
       ]
     },
-    "src/shapes/fluid/geometry.js": {
-      "sha256": "067f3e5a35c5efb7f97d61d901ba63439e1de388ecd8e8d580f1c45cec671d3b",
+    "src/bar/plates.js": {
+      "sha256": "8695dbdfe776f55906ba1639a9ba2cf7578a45d5736f20aa5b0508d0f4ac98c6",
       "exports": [
-        "KAPPA",
-        "Path",
-        "clamp01",
-        "lerp",
-        "span",
-        "smooth",
-        "decel",
-        "accel",
-        "curve",
-        "fastDecel",
-        "standard",
-        "softCap",
-        "size",
-        "notchHole",
-        "standardDecel",
-        "emphasizedDecel",
-        "barNotch",
-        "barSilhouette",
-        "barHairline",
-        "windowRounding",
-        "centerBloom",
-        "rightPourWidth",
-        "rightPour",
-        "leftSpill",
-        "edgeSpillRight",
-        "spillRidge",
-        "leftSpillWidth",
-        "edgeSpillWidth",
-        "riseRidge",
-        "bottomRise",
-        "bottomRiseHeight",
-        "cornerRise",
-        "cornerRiseWidth",
-        "cornerRiseHeight",
-        "notchExtrudeField",
-        "notchExtrudeDerived",
-        "dropField",
-        "sdRoundBox",
-        "sdRoundCone",
-        "smin"
+        "CUT",
+        "STYLES",
+        "style",
+        "room",
+        "layout",
+        "path",
+        "shape",
+        "bulge",
+        "group",
+        "start",
+        "home",
+        "rest",
+        "roles",
+        "gone",
+        "outline"
       ]
     }
   }

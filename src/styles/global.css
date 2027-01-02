@@ -1,4 +1,7 @@
 /* ─── rimeos.com global styles ──────────────────────────────────────────────
+ * The site is laid out as a Drift desktop: a photograph with the bar on it,
+ * then pure black. Words sit on black in rows, not in boxes; a box (.card,
+ * --rime-surface-raised) is only ever a card on a panel, as in the Shell.
  * Colour: only --rime-* roles (generated/scenes.css, from matugen via the
  * Shell's roles.js). Timing: only --dur-* / --ease-* (generated/motion.css,
  * from the Shell's motion.js). Geometry: the Shell's ThemeSet radii.
@@ -11,9 +14,8 @@
   --font-ui: "Noto Sans Variable", "Noto Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  --fs-display: clamp(2.9rem, 1.3rem + 5.4vw, 6.6rem);
-  --fs-h1: clamp(2.5rem, 1.5rem + 3.6vw, 4.6rem);
-  --fs-h2: clamp(1.95rem, 1.3rem + 2.3vw, 3.2rem);
+  --fs-h1: clamp(2.2rem, 1.5rem + 2.5vw, 3.7rem);
+  --fs-h2: clamp(1.75rem, 1.25rem + 1.8vw, 2.7rem);
   --fs-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
   --fs-lead: clamp(1.15rem, 1.02rem + 0.55vw, 1.45rem);
   --fs-body: 1.0625rem;
@@ -23,12 +25,12 @@
 
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
   --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
-  --section-pad: clamp(72px, 9vw, 144px);
+  --section-pad: clamp(64px, 8vw, 120px);
   --gutter: clamp(16px, 4vw, 48px);
   --measure: 66ch;
   --content: 1180px;
   --wide: 1520px;
-  --frame-h: calc(var(--notch-h) + 8px);
+  --wall-ink: #f2f2f2;   /* the bar's light ink (rime-shell ink.js, Theme.fixedLight) */
   --hit: 44px;
 }
 
@@ -38,7 +40,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--notch-h) + 24px);
+  scroll-padding-top: calc(var(--bar-h) + 24px);
   hanging-punctuation: first last;
 }
 body {
@@ -54,17 +56,41 @@ body {
   font-feature-settings: "kern", "liga", "calt";
   transition: background-color var(--dur-state) var(--ease-effects), color var(--dur-state) var(--ease-effects);
 }
-/* The Light Field (spec §2.4): the wallpaper's own light behind the whole
- * site, pre-blurred and pulled toward the base surface at build time just far
- * enough that primary text on it clears 7:1 at its worst pixel. The frame and
- * every surface sit on it the way Rime Shell sits on a wallpaper. */
-.page-field {
-  position: fixed; inset: -6vmax; z-index: -1; pointer-events: none;
-  background: var(--rime-surface-base) var(--rime-field) center / cover no-repeat;
-  /* static layer: blurred once when rasterised, never on scroll */
-  filter: blur(28px);
+/* The top of a page: the wallpaper, edge to edge, rounded off where the page
+ * begins. The words stand on its empty side; the shade under them is as strong
+ * as the picture needs for AA text and no stronger (build-scenes.mjs). */
+.page-hero {
+  position: relative; isolation: isolate; display: grid; align-content: end; gap: 16px; color: var(--wall-ink);
+  --rime-text-primary: var(--wall-ink); --rime-text-secondary: var(--wall-ink);
+  width: 100%; max-width: none; margin: 0;
+  padding: calc(var(--bar-h) + clamp(48px, 7vw, 104px)) max(var(--gutter), calc((100% - var(--wide)) / 2)) clamp(32px, 4vw, 56px);
+  min-height: clamp(380px, 58svh, 620px);
 }
-.page-field-next { position: absolute; inset: 0; opacity: 0; background: center / cover no-repeat; }
+.page-hero::before, .page-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
+.page-hero::before {
+  z-index: -2; background: #1b1613 var(--rime-wall) 0 52% / max(128vw, calc(58svh * 1.6)) auto no-repeat;
+}
+.page-hero::after { background: linear-gradient(90deg, rgb(0 0 0 / var(--rime-shade)) 46%, transparent 78%); }
+.page-hero > * { max-width: min(100%, 640px); }
+/* The padding is room for descenders, which the fade below would cut off. */
+.page-hero h1 { font-size: var(--fs-h1); max-width: 17ch; padding-bottom: 0.2em; margin-bottom: -0.2em; }
+.page-hero .lead { max-width: 46ch; font-size: clamp(1.08rem, 1rem + 0.35vw, 1.25rem); }
+/* On its way under the bar: gone by the bar's lower edge (frame.ts). */
+.page-hero > [data-under] {
+  --fade: linear-gradient(transparent var(--under), #000 calc(var(--under) + 24px));
+  -webkit-mask-image: var(--fade); mask-image: var(--fade);
+}
+.page-hero + * { margin-top: clamp(28px, 4vw, 56px); }
+/* A narrow screen has no empty side: the sky's colour carries the words, and the
+ * subject stands below them. */
+@media (max-width: 900px) {
+  .page-hero { --strip: 300px; --pic: 460px; min-height: 0; padding-bottom: calc(var(--strip) * 0.76); background: var(--rime-sky); border-radius: 0 0 var(--radius-xl) var(--radius-xl); }
+  .page-hero::before {
+    inset: auto 0 0; height: var(--strip); background: var(--rime-wall-phone) 54% calc(var(--pic) * -0.18) / auto var(--pic) no-repeat;
+    mask-image: linear-gradient(transparent, #000 22%); -webkit-mask-image: linear-gradient(transparent, #000 22%);
+  }
+  .page-hero::after { background: linear-gradient(rgb(0 0 0 / var(--rime-shade)) 62%, transparent 96%); }
+}
 
 img, svg, video, picture { display: block; max-width: 100%; }
 img, video { height: auto; }
@@ -77,23 +103,14 @@ h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); line-height: 1.25; letter-spacing: -0.012em; }
 h4 { font-size: 1.05rem; line-height: 1.3; letter-spacing: -0.005em; }
 p { margin: 0; text-wrap: pretty; }
-.display { font-size: var(--fs-display); line-height: 0.98; letter-spacing: -0.035em; font-weight: 620; }
+
 .lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--rime-text-secondary); max-width: 38ch; }
 .muted { color: var(--rime-text-secondary); }
 .small { font-size: var(--fs-small); }
 .caption { font-size: var(--fs-caption); color: var(--rime-text-secondary); }
 .mono, code, kbd, samp, pre { font-family: var(--font-mono); font-size: var(--fs-mono); font-variant-ligatures: none; }
 .tnum { font-variant-numeric: tabular-nums; }
-.eyebrow {
-  font: 500 var(--fs-caption)/1.4 var(--font-mono);
-  color: var(--rime-text-secondary);
-  letter-spacing: 0.01em;
-  display: inline-flex; align-items: center; gap: var(--space-2);
-}
-.eyebrow::before {
-  content: ""; width: 6px; height: 6px; border-radius: 50%;
-  background: var(--rime-accent); flex: none;
-}
+.eyebrow { font-size: var(--fs-small); color: var(--rime-text-secondary); }
 
 a { color: inherit; text-decoration-color: color-mix(in srgb, var(--rime-accent) 70%, transparent); text-underline-offset: 0.18em; text-decoration-thickness: 1.5px; }
 @media (hover: hover) { a:hover { text-decoration-color: var(--rime-accent); } }
@@ -111,10 +128,10 @@ a { color: inherit; text-decoration-color: color-mix(in srgb, var(--rime-accent)
 }
 
 .skip-link {
-  position: fixed; left: 50%; top: calc(var(--notch-h) + 8px); z-index: 100;
-  transform: translate(-50%, calc(-100% - var(--notch-h) - 9px));   /* wholly above the viewport until focused */
+  position: fixed; left: 50%; top: calc(var(--bar-h) + 8px); z-index: 100;
+  transform: translate(-50%, calc(-100% - var(--bar-h) - 9px));   /* wholly above the viewport until focused */
   background: var(--rime-surface-high); color: var(--rime-text-primary);
-  padding: 10px 16px; border-radius: 999px; text-decoration: none; font-weight: 600;
+  padding: 10px 16px; border-radius: var(--radius-m); text-decoration: none; font-weight: 600;
 }
 .skip-link:focus-visible { transform: translate(-50%, 0); }
 
@@ -128,7 +145,10 @@ a { color: inherit; text-decoration-color: color-mix(in srgb, var(--rime-accent)
 .container-wide { width: min(100% - 2 * var(--gutter), var(--wide)); margin-inline: auto; }
 .section { padding-block: var(--section-pad); position: relative; }
 .section-tight { padding-block: calc(var(--section-pad) * 0.6); }
-.stack > * + * { margin-top: var(--flow, 1em); }
+.stack > * + *, .stack > * + .facts, .stack > * + ol { margin-top: var(--flow, 1em); }
+p.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+/* The photograph's own edge parts it from the first section. */
+.page-hero + section.container-wide.section-tight { border-top: 0; }
 .cluster { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
 .grid-2 { display: grid; gap: clamp(24px, 4vw, 64px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: start; }
 .grid-3 { display: grid; gap: clamp(20px, 3vw, 40px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
@@ -142,8 +162,7 @@ main { display: block; }
 /* ── surfaces ───────────────────────────────────────────────────────────── */
 .surface {
   background: var(--rime-surface-raised);
-  border-radius: var(--radius-xl);
-  box-shadow: inset 0 0 0 1px var(--rime-hairline);
+  border-radius: var(--radius-l);
 }
 .surface-overlay { background: var(--rime-surface-overlay); }
 .hairline { border: 0; border-top: 1px solid var(--rime-hairline); margin: 0; }
@@ -151,7 +170,6 @@ main { display: block; }
   background: var(--rime-surface-raised);
   border-radius: var(--radius-l);
   padding: clamp(20px, 2.4vw, 32px);
-  box-shadow: inset 0 0 0 1px var(--rime-hairline);
 }
 .card > * + * { margin-top: var(--space-3); }
 
@@ -180,20 +198,29 @@ main { display: block; }
 @media (hover: hover) { .btn:hover::after { opacity: 0.07; } }
 .btn:active { transform: scale(var(--press-scale)); transition-duration: var(--dur-press-in), var(--dur-hover), var(--dur-state); }
 .btn:active::after { opacity: 0.11; }
-.btn-primary { --btn-bg: var(--rime-accent-container); --btn-fg: var(--rime-on-accent-container); }
+/* On, as a switched-on tile in quick settings: the accent, filled. */
+.btn-primary { --btn-bg: var(--rime-accent); --btn-fg: var(--rime-surface-base); }
+/* The photo stays dark in the light scheme, whose accent is dark too. */
+:root[data-scheme="light"] .page-hero .btn-primary { --btn-bg: #fff8f4; --btn-fg: #000; }
+@media (prefers-color-scheme: light) { :root[data-scheme="auto"] .page-hero .btn-primary { --btn-bg: #fff8f4; --btn-fg: #000; } }
+.page-hero .btn:not(.btn-primary) { --btn-bg: #000; --btn-fg: var(--wall-ink); }
 .btn-quiet { --btn-bg: transparent; }
 .btn-lg { min-height: 54px; padding: 0 26px; font-size: 1.05rem; border-radius: var(--radius-l); }
 .btn-sm { min-height: 36px; padding: 0 14px; font-size: 0.9rem; border-radius: var(--radius-s); }
 .btn svg { width: 18px; height: 18px; flex: none; }
 .btn[aria-disabled="true"], .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-.chip {
-  display: inline-flex; align-items: center; gap: 6px;
-  min-height: 28px; padding: 0 12px; border-radius: 999px;
-  background: var(--rime-surface-high); color: var(--rime-text-secondary);
-  font: 500 var(--fs-caption)/1 var(--font-ui);
-}
-.chip[data-kind="new"], .chip[data-kind="security"] { background: var(--rime-accent-container); color: var(--rime-on-accent-container); }
+/* A label is a word, not a capsule. */
+.chip { font: 500 var(--fs-caption)/1.3 var(--font-ui); color: var(--rime-text-secondary); }
+.chip[data-kind="new"], .chip[data-kind="security"] { color: var(--rime-accent-text); }
+
+/* Facts in rows, parted by a hairline. */
+.facts { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rime-hairline); }
+.facts > li { padding: 14px 0; border-bottom: 1px solid var(--rime-hairline); color: var(--rime-text-secondary); overflow-wrap: anywhere; }
+.facts strong { color: var(--rime-text-primary); }
+.h2s { font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.2rem); margin-bottom: 14px; }
+.split-2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(20px, 5vw, 80px); align-items: start; }
+@media (max-width: 900px) { .split-2 { grid-template-columns: minmax(0, 1fr); } }
 
 kbd {
   display: inline-block; min-width: 1.6em; padding: 0.1em 0.45em; border-radius: 6px;
@@ -215,7 +242,7 @@ kbd {
   overflow-wrap: anywhere;
 }
 .prose pre, pre.block {
-  background: var(--rime-surface-raised); box-shadow: inset 0 0 0 1px var(--rime-hairline);
+  background: var(--rime-surface-raised);
   border-radius: var(--radius-m); padding: 16px 18px; overflow-x: auto; line-height: 1.6;
   font-size: 0.84rem;
 }
@@ -290,12 +317,7 @@ details.disclosure > div { padding-bottom: 20px; }
   .btn-lg { min-height: 52px; }
 }
 
-/* ── phones and touch screens ──────────────────────────────────────────────
- * The capsule is one 44 px target tall (RimeFrame.astro); every page's top
- * padding, scroll-padding and the status capsule follow --notch-h. */
-@media (max-width: 760px) {
-  :root { --notch-h: 50px; }
-}
+/* ── phones and touch screens ───────────────────────────────────────────── */
 @media (max-width: 760px), (pointer: coarse) {
   .btn-sm { min-height: 44px; }
   .btn { touch-action: manipulation; }

@@ -5,18 +5,19 @@ section: "Use"
 order: 50
 sources:
   - "https://github.com/AndreNijman/rime-os/blob/f57aba29a/nix/pkgs/kernel/sources.nix"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/README.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/Containerfile.rime"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/Containerfile.core"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/gaming-and-sessions.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/modes-and-workloads.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/main.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rime/src/gaming.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/libexec/rime-gaming-session"
-  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/src/scripts/desktop-launch.sh"
-  - "https://github.com/AndreNijman/rime-shell/blob/e8eccbbf/src/services/PowerMenu.qml"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/rimed/rimed-core/src/profile.rs"
-verified: "rime-os@865a3f478"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/README.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/Containerfile.rime"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/Containerfile.core"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/gaming-and-sessions.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/modes-and-workloads.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/main.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/gaming.rs"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/libexec/rime-gaming-session"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/libexec/rime-session-select"
+  - "https://github.com/AndreNijman/rime-shell/blob/ab1c5088/src/scripts/desktop-launch.sh"
+  - "https://github.com/AndreNijman/rime-shell/blob/ab1c5088/src/services/PowerMenu.qml"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rimed-core/src/profile.rs"
+verified: "rime-os@75e674950"
 ---
 
 ## What ships, and what you install
@@ -62,10 +63,12 @@ straight to the display with no desktop compositor in between. The login screen
 offers **Rime Gaming Mode** once gamescope is installed.
 
 - **To enter it**, pick it at the login screen, or open the power menu (the Rime
-  mark at the top left) and choose **Gaming**, then **Enter Gaming Mode**. That
-  logs you out and brings back the login screen with Gaming Mode selected.
-- **To leave it**, quit Steam. The session ends and the login screen returns.
-- There is no automatic login, so each switch asks for your password once.
+  mark at the top left) and choose **Gaming Mode**, then **Switch**.
+  The power menu closes your desktop and starts Gaming Mode directly, without
+  the login screen or your password, so save your work first.
+- **To leave it**, quit Steam, or choose **Switch to Desktop** in Steam's power
+  menu. Both take you straight back to the desktop you came from.
+- If Rime can't make the switch back, the login screen appears instead.
 
 **Which screen.** Gaming Mode runs on the GPU that drives the connected monitor,
 and prefers an external monitor over the built-in panel. On a laptop whose

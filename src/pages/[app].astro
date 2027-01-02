@@ -1,0 +1,262 @@
+---
+// /darkroom: Rime's photo and video editor. The downloads, the release notes
+// and the earlier versions are the list Darkroom's own release workflow
+// publishes, brought in by scripts/sync-darkroom.mjs; no version, size or
+// address is typed here. A dynamic route so that there is no page at all until
+// that list has a version in it. What the page says the app does was checked
+// against rime-darkroom's FEATURES.md.
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import CommandChip from "../components/CommandChip.astro";
+import DarkroomPicture from "../components/DarkroomPicture.astro";
+import DarkroomCompare from "../components/DarkroomCompare.astro";
+import { SITE } from "../data/site";
+import { webPage } from "../lib/seo";
+import { darkroomReleases, hasDarkroom, newestFor, day, mb, SYSTEM } from "../lib/darkroom";
+
+export const getStaticPaths = () => (hasDarkroom ? [{ params: { app: "darkroom" } }] : []);
+
+const [latest, ...older] = darkroomReleases;
+const NEEDS = {
+  android: "Android 12 or later, on a 64-bit ARM phone or tablet",
+  windows: "Windows 10 (version 1809 or later) or Windows 11, 64-bit",
+  linux: "One file for 64-bit PCs: Ubuntu 22.04 or anything as new",
+};
+const KIND: Record<string, string> = { apk: "APK", setup: "installer", appimage: "AppImage" };
+const systems = (["android", "windows", "linux"] as const).map((system) => ({ system, name: SYSTEM[system], needs: NEEDS[system], got: newestFor(system) }));
+const linux = newestFor("linux")?.files[0];
+const sums = systems.flatMap((s) => s.got?.files ?? []);
+const release = (v: string) => `${SITE.repos.darkroom}/releases/tag/v${v}`;
+
+const description = "Darkroom is a free, open source photo and video editor for Android, Windows and Linux. It opens RAW files, reads Lightroom presets and .cube LUTs, and never changes your original.";
+const url = `${SITE.url}/darkroom`;
+const schema = [
+  webPage(url, "Darkroom", description),
+  {
+    "@type": "SoftwareApplication", "@id": `${url}#software`, name: "Rime Darkroom", url, description,
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: systems.filter((s) => s.got).map((s) => s.name).join(", "),
+    softwareVersion: latest?.version, datePublished: latest?.date, isAccessibleForFree: true,
+    license: "https://opensource.org/license/mit", codeRepository: SITE.repos.darkroom,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  },
+];
+---
+<Base title="Darkroom" description={description} schema={schema}>
+  <header class="page-hero">
+    <img class="dr-icon" src="/brand/darkroom-icon.svg" width="88" height="88" alt="" />
+    <p class="eyebrow">Darkroom {latest.version}</p>
+    <h1>A photo and video editor that opens your RAW files.</h1>
+    <p class="lead">Darkroom runs on Android, Windows and Linux. It reads Lightroom presets and <code>.cube</code> LUTs, grades colour in layers, and never changes your original. It's free and open source. It's also early, so expect rough edges.</p>
+  </header>
+
+  <section class="container-wide dr-get" id="get" aria-label="Download Darkroom">
+    <ul class="dr-systems">
+      {systems.map((s) => (
+        <li>
+          <div>
+            <h2>{s.name}</h2>
+            <p class="small muted">{s.needs}</p>
+          </div>
+          {s.got ? (
+            <div class="dr-files">
+              {s.got.files.map((f) => (
+                <a class="btn btn-primary" href={f.url} data-darkroom-download={s.system}>
+                  <Icon name="download" /> Download {KIND[f.kind]}
+                </a>
+              ))}
+              <p class="caption tnum">Version {s.got.version}, {s.got.files.map((f) => mb(f.size)).join("")}</p>
+            </div>
+          ) : <p class="dr-none small muted">No download yet.</p>}
+        </li>
+      ))}
+    </ul>
+    <p class="caption"><a href="#install">How to install it</a>, including the warning Windows shows.</p>
+  </section>
+
+  <figure class="container-wide dr-shot">
+    <DarkroomCompare id="darkroom-compare" eager width="(max-width: 1600px) 94vw, 1520px" />
+    <figcaption class="caption">Darkroom on a computer. Drag the line to see each photo before and after it was edited there.</figcaption>
+  </figure>
+
+  <section class="container-wide section-tight" id="notes" aria-labelledby="notes-h">
+    <div class="split-2">
+      <div>
+        <h2 id="notes-h" class="h2s">New in {latest.version}</h2>
+        <p class="muted"><time datetime={latest.date}>{day(latest.date)}</time></p>
+      </div>
+      <div class="stack">
+        {latest.notes.length ? <ul class="facts dr-notes">{latest.notes.map((n) => <li>{n}</li>)}</ul> : <p class="muted">No notes came with this version.</p>}
+        <p class="small"><a href={release(latest.version)}>This version on GitHub</a>{older.length > 0 && <> · <a href="#versions">Earlier versions</a></>}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-wide section-tight" id="does" aria-labelledby="does-h">
+    <h2 id="does-h" class="h2s">What it does</h2>
+    <dl class="dr-does">
+      <div><dt>Files</dt><dd>RAW files from most cameras, DNG, JPEG, HEIC, AVIF, JPEG XL, PNG and TIFF, and most video files. Photos save as JPEG, AVIF, JPEG XL, PNG, TIFF or DNG. Video saves as H.264, 10-bit HEVC or ProRes 422 HQ.</dd></div>
+      <div><dt>Light and colour</dt><dd>Exposure, curves, an eight-colour mixer, black and white, clarity, dehaze, grain and sharpening. Crop, straighten, perspective, lens correction and healing.</dd></div>
+      <div><dt>Colour grading</dt><dd>Grade layers in any order, each with its own strength, blend mode and mask. Lift, gamma, gain and offset wheels, hue curves, a colour warper, and a histogram, waveform, parade and vectorscope to check them on.</dd></div>
+      <div><dt>Presets and LUTs</dt><dd>Lightroom presets (<code>.xmp</code> and <code>.lrtemplate</code>) and <code>.cube</code> LUTs, one at a time or a whole pack in a zip. Any look you make can be saved as a <code>.cube</code>.</dd></div>
+      <div><dt>Masks</dt><dd>Brush, line, circle, colour and brightness, or let it find the subject, the sky or the background. Add masks together or take one away from another.</dd></div>
+      <div><dt>Noise</dt><dd>A learned denoiser for RAW photos and JPEGs, with sliders for grain and colour noise on top. Video is cleaned across frames.</dd></div>
+      <div><dt>Video</dt><dd>The same tools and presets as a photo, plus trimming, speed, and edits that change between keyframes.</dd></div>
+      <div><dt>Claude and ChatGPT</dt><dd>Ask for an edit in words, or draw on the picture to show what you mean. They move the same sliders you do, so you can undo or adjust any of it. You bring your own API key and pay its maker for what you use.</dd></div>
+    </dl>
+  </section>
+
+  <section class="container-wide section-tight" id="phone" aria-labelledby="phone-h">
+    <div class="split-2 dr-phone">
+      <div>
+        <h2 id="phone-h" class="h2s">Every tool is on the phone too</h2>
+        <p class="muted">The phone layout has the same tools as the computer's, with the everyday ones first. The grading wheels, curves and masks are further along the same row.</p>
+        <p class="muted">Every step can be undone, and a photo's history is still there when you open it again later.</p>
+      </div>
+      <figure>
+        <div class="dr-phones">
+          <DarkroomPicture name="phone-light" sizes="(max-width: 900px) 44vw, 280px" alt="Darkroom's phone layout: paper lanterns in front of a tower, before any edit, above the exposure, contrast and highlights sliders" />
+          <DarkroomPicture name="phone-grade" sizes="(max-width: 900px) 44vw, 280px" alt="Darkroom's phone layout: the edited lantern photo, now at sunset, above the lift, gamma, gain and offset wheels" />
+        </div>
+        <figcaption class="caption">The phone layout.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="container-wide section-tight" id="leaves" aria-labelledby="leaves-h">
+    <div class="split-2">
+      <h2 id="leaves-h" class="h2s">What leaves your device</h2>
+      <ul class="facts">
+        <li>There is no account and no cloud. Your photos and edits stay with you.</li>
+        <li>A picture goes to Claude or ChatGPT only when you ask for an edit. It is made smaller first, and where it was taken is removed.</li>
+        <li>Denoise fetches its model the first time you use it: 50 MB from Hugging Face, and another 112 MB for Fujifilm X-Trans files. The subject, sky and background masks fetch one too, after asking you.</li>
+        <li>It asks GitHub for the list of versions at most once in 20 hours, and sends nothing about you or your device.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container-wide section-tight" id="install" aria-labelledby="install-h">
+    <h2 id="install-h" class="h2s">Installing and updating</h2>
+    <dl class="dr-does">
+      <div><dt>Android</dt><dd>
+        <p>Open the APK. Android asks once whether your browser may install apps; allow it and go back.</p>
+        <p>The first time Darkroom updates, Android asks the same about Darkroom. After that it updates itself when you aren't using it.</p>
+      </dd></div>
+      <div><dt>Windows</dt><dd>
+        <p><strong>Windows will warn you about an unknown publisher.</strong> The installer isn't code-signed yet. Choose More info, then Run anyway. To be sure of the file first, compare it with its SHA-256 below.</p>
+        <p>New versions install after you close the last window, or straight away when you press Update.</p>
+      </dd></div>
+      <div><dt>Linux</dt><dd>
+        <p>Make the file executable and open it. It needs glibc 2.35 or later and FUSE.</p>
+        {linux && <CommandChip wrap cmd={`chmod +x ${linux.name} && ./${linux.name}`} />}
+        <p>Without FUSE, put <code>APPIMAGE_EXTRACT_AND_RUN=1</code> in front of the command. When there is a new version the file replaces itself, and the next start is the new one.</p>
+      </dd></div>
+    </dl>
+    <p class="small muted dr-after">On a phone's paid connection nothing is fetched until you press Update. If you'd rather decide every time, choose “When I press” under updates in the app. A copy installed with Nix, or one you built yourself, only tells you what is new. Before it installs anything, Darkroom checks the list of versions against its signature and the file against its size and SHA-256.</p>
+    {sums.length > 0 && (
+      <details class="dr-sums">
+        <summary>SHA-256 of each newest download</summary>
+        <dl>{sums.map((f) => <div><dt class="mono">{f.name}</dt><dd class="mono">{f.sha256}</dd></div>)}</dl>
+      </details>
+    )}
+  </section>
+
+  <section class="container-wide section-tight" id="not-yet" aria-labelledby="notyet-h">
+    <div class="split-2">
+      <h2 id="notyet-h" class="h2s">What it can't do yet</h2>
+      <ul class="facts">
+        <li>HDR video is brought down to standard range, and camera log isn't handled from start to finish.</li>
+        <li>Masks don't follow a moving subject through a video.</li>
+        <li>There is no panorama, HDR merge or focus stacking.</li>
+        <li>It doesn't do tethered shooting, Lightroom's cloud, or plug-ins made for Lightroom and DaVinci Resolve.</li>
+      </ul>
+    </div>
+  </section>
+
+  {older.length > 0 && (
+    <section class="container-wide section-tight" id="versions" aria-labelledby="versions-h">
+      <h2 id="versions-h" class="h2s">Earlier versions</h2>
+      <ul class="dr-versions">
+        {older.map((r) => (
+          <li id={`v${r.version}`}>
+            <details>
+              <summary><span class="dr-v">{r.version}</span><time class="small muted" datetime={r.date}>{day(r.date)}</time></summary>
+              <div class="dr-old">
+                {r.notes.length ? <ul class="facts">{r.notes.map((n) => <li>{n}</li>)}</ul> : <p class="muted">No notes came with this version.</p>}
+                <p class="small dr-oldfiles">
+                  {r.files.map((f) => <a href={f.url}>{SYSTEM[f.system]} ({mb(f.size)})</a>)}
+                  <a href={release(r.version)}>On GitHub</a>
+                </p>
+                {r.files.length > 0 && <dl class="small">{r.files.map((f) => <div><dt><span class="mono">{f.name}</span>, SHA-256</dt><dd class="mono">{f.sha256}</dd></div>)}</dl>}
+              </div>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="container-wide section-tight" id="source" aria-labelledby="source-h">
+    <div class="split-2">
+      <h2 id="source-h" class="h2s">Source</h2>
+      <div class="stack">
+        <p class="muted">Darkroom is at <a href={SITE.repos.darkroom}>AndreNijman/rime-darkroom</a>, under the MIT or Apache 2.0 licence, whichever you prefer. Its engine comes from <a href="https://github.com/storytold/lightcraft">LightCraft</a>, changed for Darkroom. It isn't made or endorsed by Adobe, Anthropic or OpenAI.</p>
+        <p><a class="btn" href={`${SITE.repos.darkroom}/issues`}>Report a problem <Icon name="arrow-up-right" /></a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  section.section-tight { border-top: 1px solid var(--rime-hairline); }
+  .split-2 > div > p + p { margin-top: 12px; }
+  .stack > * + * { margin-top: 14px; }
+  .dr-notes li { color: var(--rime-text-primary); }
+
+  .dr-icon { width: clamp(64px, 7vw, 88px); height: auto; }
+
+  .dr-get { padding-bottom: clamp(32px, 4vw, 56px); }
+  .dr-systems { list-style: none; margin: 0 0 14px; padding: 0; border-top: 1px solid var(--rime-hairline); }
+  .dr-systems > li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; padding: 18px 0; border-bottom: 1px solid var(--rime-hairline); }
+  .dr-systems h2 { font-size: 1.3rem; line-height: 1.3; margin-bottom: 2px; }
+  .dr-files { display: flex; flex-wrap: wrap; flex-direction: row-reverse; align-items: center; gap: 8px 18px; }
+  .dr-files .btn { min-width: 236px; }
+  @media (max-width: 720px) {
+    .dr-files { flex: 1 1 100%; flex-direction: column; align-items: stretch; }
+  }
+
+  .dr-shot { margin: 0 auto clamp(40px, 5vw, 72px); }
+  .dr-phone figure { margin: 0; }
+  figcaption { margin-top: 12px; }
+
+  .dr-does { margin: 0; border-top: 1px solid var(--rime-hairline); }
+  .dr-does > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 4px 32px; padding: 18px 0; border-bottom: 1px solid var(--rime-hairline); }
+  .dr-does dt { font-weight: 600; }
+  .dr-does dd { margin: 0; color: var(--rime-text-secondary); max-width: 68ch; display: grid; gap: 10px; min-width: 0; }
+  .dr-does dd > * { min-width: 0; }
+  .dr-does strong { color: var(--rime-text-primary); }
+  #does .dr-does dd { display: block; }
+  @media (max-width: 760px) { .dr-does > div { grid-template-columns: minmax(0, 1fr); } }
+  .dr-after { max-width: 76ch; margin-top: 18px; }
+
+  .dr-phone { align-items: center; }
+  .dr-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 280px)); gap: clamp(12px, 2vw, 24px); }
+  @media (max-width: 900px) { .dr-phone figure { margin-top: 20px; } }
+
+  summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 16px; min-height: 48px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; margin-left: auto; color: var(--rime-text-secondary); font-family: var(--font-mono); }
+  details[open] > summary::after { content: "−"; }
+  .dr-sums { margin-top: 18px; border-block: 1px solid var(--rime-hairline); }
+  .dr-sums summary { font-weight: 600; }
+  .dr-sums dl, .dr-old dl { margin: 0; display: grid; gap: 10px; }
+  .dr-sums dl { margin-bottom: 16px; }
+  .dr-sums dt, .dr-old dt { color: var(--rime-text-secondary); }
+  .dr-sums dd, .dr-old dd { margin: 0; overflow-wrap: anywhere; }
+  .dr-versions { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rime-hairline); }
+  .dr-versions > li { border-bottom: 1px solid var(--rime-hairline); scroll-margin-top: calc(var(--bar-h) + 24px); }
+  .dr-v { font-weight: 600; font-variant-numeric: tabular-nums; min-width: 4.5em; }
+  .dr-old { padding: 4px 0 22px; display: grid; gap: 14px; }
+  .dr-oldfiles { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  @media (max-width: 760px), (pointer: coarse) { .dr-oldfiles a { display: inline-flex; align-items: center; min-height: 44px; } }
+</style>

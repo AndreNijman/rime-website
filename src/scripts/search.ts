@@ -1,4 +1,4 @@
-// LENS_REVEAL — site search inside the centre bloom (spec §4.3). The field is
+// LENS_REVEAL — site search inside the sheet that grows from the clock's plate. The field is
 // there the moment the surface is; results arrive beneath it as ONE grouped
 // reveal (no row bounces in), and the keys work the way Rime's launcher does:
 // type, ↑/↓ to choose, Enter to open, Esc clears then closes.

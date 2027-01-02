@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.21. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.21.2"
+product: "rime"
+name: "Rime 2026.12.21.2"
+title: "Clone No_COW home files, refuse an unrepaired E in check"
+date: "2026-12-21T11:01:37Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "From rime-os pull request #264."
+predecessor: "2026.12.21"
+provenance:
+  osRevision: "17789bd9204c5868c62dc731afbeec4f4e4f1c56"
+  shellRevision: "242ecd15663cadb9be3a15197084eaffdbbac28b"
+  imageDigest: "sha256:00988d92579c7e1fc5f17452e2a3353a74b7d97e85fd55539bc542a26801d56a"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/50783117930"
+  iso: null
+  reissues: []
+highlights:
+  - "clone-no-cow-home-files-refuse-an-unrepaired-e-i"
+changes:
+  - id: "clone-no-cow-home-files-refuse-an-unrepaired-e-i"
+    area: "system"
+    kind: "fixed"
+    title: "Clone No_COW home files, refuse an unrepaired E in check"
+    summary: "From rime-os pull request #264."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/264"
+    breaking: false
+knownIssues: []
+rollback: null

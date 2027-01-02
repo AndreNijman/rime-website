@@ -9,11 +9,11 @@ sources:
   - "https://github.com/AndreNijman/rime-os/blob/f57aba29a/installer/rime-installer-gui"
   - "https://github.com/AndreNijman/rime-os/blob/f57aba29a/nix/release/floors.nix"
   - "https://github.com/AndreNijman/rime-os/releases/tag/v2.1.0"
-  - "https://github.com/AndreNijman/rime-os/blob/1672d059/README.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/README.md"
   - "https://github.com/AndreNijman/rime-os/blob/1672d059/installer/build-live-iso.sh"
-  - "https://github.com/AndreNijman/rime-os/blob/f57aba29a/docs/trust-enforcement.md"
-  - "https://github.com/AndreNijman/rime-os/blob/f57aba29a/files/system/libexec/rime-migrate-from-apex"
-verified: "rime-os@f57aba29a"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/trust-enforcement.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/libexec/rime-migrate-from-apex"
+verified: "rime-os@75e674950"
 ---
 
 The installer is one USB stick with the whole system on it, both the plain one
@@ -161,6 +161,11 @@ firmware setup.
 The stick starts with Secure Boot on or off, through Fedora's signed boot loader
 and kernel. Start it in UEFI mode.
 
+**"Verification failed: Security Violation"** instead of the menu means the
+computer did not read the stick correctly. Try another USB port on the computer
+itself, then write the ISO again, then try another stick. Leave Secure Boot on:
+it has just caught a damaged file.
+
 The menu has three entries:
 
 | Entry | Use it when |
@@ -186,7 +191,8 @@ apply: choosing a partition, disk encryption and Secure Boot.
    university and work networks also ask for a username.
 4. **Disk.** Choose where to install, and tick **Include gaming (Steam)** if you
    want Steam and Gaming Mode with the system. You can add them later with
-   `sudo rime install steam`. The installer never offers the stick you
+   `sudo rime install steam` and then `sudo rime update`. Nothing in the list is
+   chosen for you. The installer never offers the stick you
    booted from. An empty list usually means the drive is in RAID or RST mode in
    the firmware; switch it to **AHCI** and rescan.
 5. **Use.** The whole disk, or a partition you prepared.
@@ -214,13 +220,29 @@ disk when the passphrase does not, including when the keyboard produces the
 wrong characters.
 
 The installer does not keep a copy of the key. The last page offers to save it to
-a USB stick you choose. Anyone who has that stick can read the key and unlock the
-disk, so keep it away from the computer.
+a USB stick you choose, and writes it nowhere unless you ask. Anyone who has that
+stick can read the key and unlock the disk, so keep it away from the computer.
+
+### A stick from an old installer
+
+**Installers from v2.0.0 to v3.2.2 also tried to save a copy of the key on the
+USB stick, without asking.** If you encrypted a disk with one of them:
+
+1. Look on the stick's small EFI partition, labelled `RIMEEFI` or `APEXEFI`. A
+   file manager may not show it by itself.
+2. The file is `rime-recovery-key-NAME.txt`, or `apex-recovery-key-NAME.txt` from
+   a v2 installer. NAME is the computer's name. Store the key somewhere safe, away
+   from the computer.
+3. Erase the whole stick, or at least delete the file. A deleted file can
+   sometimes be recovered, so erasing the stick is safer.
+
+There may be no such file: the installer could fail to write it.
 
 ### If the install fails
 
-The installer prints what failed and drops to a root shell. A photo of the
-screen is usually enough to diagnose it.
+The last page says what failed and shows the end of the log. A photo of it is
+usually enough to diagnose the problem. **Try again** starts over. If the
+installer itself stops, the screen says so and how to open it again.
 
 - Ctrl+Alt+F2 gives a login prompt: user `root`, password `rime`. That
   password belongs to the live installer only, never to the installed system.
@@ -239,24 +261,27 @@ Then log in with the account you created.
 
 ### Secure Boot
 
-If you set a Secure Boot password, a blue **MOK management** screen appears once
-and waits for you. The firmware uses it to confirm that a person is at the
-machine.
+If you set a Secure Boot password, a blue **MOK management** screen appears
+once. If it says *Press any key*, press one within 10 seconds. Choose **Enroll
+MOK**, **Continue**, **Yes**, type the password, then **Reboot**. The screen is
+there to confirm that a person is at the machine, and it always uses the US
+keyboard layout. Do it soon: after about five minutes the computer may restart by
+itself, without the key. If the screen comes again without **Enroll MOK**, choose
+**Continue boot**, not **Reset MOK**.
 
-1. Choose **Enroll MOK**, then **Continue**, then **Yes**.
-2. Type the password you set in the installer.
-3. Choose **Reboot**.
+If Secure Boot is on and the key is not enrolled, because you skipped it or
+missed that screen, the computer stops at **bad shim signature**: the kernel is
+signed with Rime's own key, which the boot chain trusts only once it is
+enrolled. You can still enrol it, without the password:
 
-If you skipped it, or the key was not enrolled, Rime does not start while Secure
-Boot is on, and the machine stops at *bad shim signature*. Either turn Secure
-Boot off in the firmware settings, or enrol the key from Rime's boot menu, with
-no password:
+1. Press a key twice to get the boot menu, and choose **Enrol the Rime OS Secure
+   Boot key**.
+2. On the blue screen, press a key and choose **Enroll key from disk**.
+3. Open the EFI partition (`RIME-ESP`, or `EFI-SYSTEM` or `RIMEESP` on an older
+   install), then `EFI`, `rime` and `rime-mok.der`.
+4. Choose **Continue**, **Yes**, **Reboot**.
 
-1. Press a key twice to get to the boot menu.
-2. Choose **Enrol the Rime OS Secure Boot key** and press a key on the blue
-   screen.
-3. Choose **Enroll key from disk**, **RIME-ESP**, **EFI**, **rime**,
-   **rime-mok.der**, then **Continue**, **Yes** and **Reboot**.
+Or turn Secure Boot off in the firmware settings.
 
 [Verify what you run](/docs/verify) says what Secure Boot does and does not cover
 on Rime.

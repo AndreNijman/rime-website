@@ -3,8 +3,8 @@
 // Wallpaper → palette, the way Rime does it. Each scene's roles were produced
 // by Rime's own matugen command and the Shell's roles.js at build time
 // (scripts/build-scenes.mjs); nothing here picks a colour. Choosing a scene
-// retunes the stage it drives FIRST, then the site and its Light Field follow
-// (spec §2.4, §6.3). The choice is remembered in this browser.
+// changes the stage it drives first, then the site's palette and photograph.
+// The choice is remembered in this browser.
 //
 // A native radio group: arrow keys, Space, and screen readers work as they
 // always do. Without JavaScript it is a list of the scenes.
@@ -15,7 +15,6 @@ const { stage, variant = "side", name = `scene-${stage}` } = Astro.props;
 const list = scenes.scenes;
 const data = list.map((s) => ({
   id: s.id, name: s.name, kind: s.kind, note: s.note,
-  field: { dark: s.dark.field.src, light: s.light.field.src },
   roles: {
     dark: { base: s.dark.roles.surfaceBase, raised: s.dark.roles.surfaceRaised, selected: s.dark.roles.surfaceSelected, accent: s.dark.roles.accent, container: s.dark.roles.accentContainer, text: s.dark.roles.textPrimary, secondary: s.dark.roles.textSecondary },
     light: { base: s.light.roles.surfaceBase, raised: s.light.roles.surfaceRaised, selected: s.light.roles.surfaceSelected, accent: s.light.roles.accent, container: s.light.roles.accentContainer, text: s.light.roles.textPrimary, secondary: s.light.roles.textSecondary },
@@ -36,7 +35,7 @@ const def = list.find((s) => s.default)!;
         <label class="rail-item" data-kind={s.kind}>
           <input type="radio" name={name} value={s.id} checked={s.id === def.id} />
           <span class="rail-thumb"><img src={thumb(s)} alt="" width="160" height="90" loading="lazy" decoding="async" /></span>
-          <span class="rail-name">{s.name}<em>{s.kind === "shipped" ? "Ships with Rime" : "Site scene"}</em></span>
+          <span class="rail-name">{s.name}<em>{s.default ? "Rime's own default" : "The default until January 2027"}</em></span>
         </label>
       ))}
     </div>
@@ -69,7 +68,7 @@ const def = list.find((s) => s.default)!;
   @media (hover: hover) { .rail-item:hover { background: var(--rime-hover); } }
   .rail-item { -webkit-tap-highlight-color: transparent; }
   .rail-item input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .rail-thumb { display: block; border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 9; box-shadow: 0 0 0 1px var(--rime-hairline); transition: box-shadow var(--dur-state) var(--ease-effects); }
+  .rail-thumb { display: block; border-radius: var(--radius-s); overflow: hidden; aspect-ratio: 16 / 9; box-shadow: 0 0 0 1px var(--rime-hairline); transition: box-shadow var(--dur-state) var(--ease-effects); }
   .rail-thumb img { width: 100%; height: 100%; object-fit: cover; }
   .rail-name { display: grid; gap: 2px; font-weight: 600; font-size: 0.92rem; line-height: 1.2; }
   .rail-name em { font-style: normal; font-weight: 500; font-size: 0.76rem; color: var(--rime-text-secondary); }
@@ -79,7 +78,7 @@ const def = list.find((s) => s.default)!;
   .rail-roles-title { margin-bottom: 10px; }
   .swatches { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .swatches li { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 10px; font-size: 0.82rem; }
-  .sw { width: 22px; height: 22px; border-radius: 7px; box-shadow: inset 0 0 0 1px var(--rime-outline-soft); }
+  .sw { width: 22px; height: 22px; border-radius: var(--radius-s); box-shadow: inset 0 0 0 1px var(--rime-outline-soft); }
   .sw[data-sw="base"] { background: var(--rime-surface-base); }
   .sw[data-sw="raised"] { background: var(--rime-surface-raised); }
   .sw[data-sw="selected"] { background: var(--rime-surface-selected); }

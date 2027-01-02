@@ -32,9 +32,10 @@ test("release JSON matches its page", async ({ request }) => {
   expect(j.id).toBe("2026.09.28.4");
   expect(j.notes).toBe("https://rimeos.com/updates/2026.09.28.4");
   // The newest record, read from content/updates rather than typed here:
-  // releases now arrive without anyone editing this file.
+  // releases now arrive without anyone editing this file. Maintenance builds
+  // have a page but are never the latest.
   const records = readdirSync("content/updates").map((d) => parse(readFileSync(`content/updates/${d}/release.yaml`, "utf8")));
-  const newest = records.sort((a, b) => +new Date(b.date) - +new Date(a.date))[0];
+  const newest = records.filter((r) => !r.maintenance && r.changes.length).sort((a, b) => +new Date(b.date) - +new Date(a.date))[0];
   const idx = await (await request.get("/updates/index.json")).json();
   expect(idx.latest).toBe(newest.id);
   const latest = await (await request.get(`/updates/${newest.id}.json`)).json();
@@ -42,4 +43,22 @@ test("release JSON matches its page", async ({ request }) => {
   // …and one published fact that must never change.
   const first = await (await request.get("/updates/2026.09.29.json")).json();
   expect(first.provenance.imageDigest).toBe("sha256:4d6ab78de40e79e4111d899ff620e08b8039b91ad76e60da8efcca80a12ccd23");
+});
+
+test("the top photograph's words fade out before the bar's links", async ({ page }) => {
+  await page.goto("/docs");
+  const h1 = page.locator(".page-hero h1");
+  await expect(h1).not.toHaveAttribute("data-under", "");
+  // The heading's middle under the bar, the photograph still behind it.
+  await h1.evaluate((el) => { const r = el.getBoundingClientRect(); scrollTo({ top: r.top + r.height / 2 - 10, behavior: "instant" }); });
+  await expect(h1).toHaveAttribute("data-under", "");
+  const { under, bar, mask } = await h1.evaluate((el) => ({
+    under: el.getBoundingClientRect().top + parseFloat(el.style.getPropertyValue("--under")),
+    bar: document.querySelector("[data-frame]")!.getBoundingClientRect().bottom,
+    mask: getComputedStyle(el).maskImage,
+  }));
+  expect(Math.abs(under - bar)).toBeLessThanOrEqual(1);
+  expect(mask).toContain("linear-gradient");
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await expect(h1).not.toHaveAttribute("data-under", "");
 });

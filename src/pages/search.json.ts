@@ -1,13 +1,14 @@
 // The site-search index, built with the site and fetched on first use by the
-// LENS_REVEAL search (src/scripts/search.ts). Static; queries never leave the page.
+// site search (src/scripts/search.ts). Static; queries never leave the page.
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import { listedReleases } from "../lib/releases";
+import { darkroomReleases, hasDarkroom } from "../lib/darkroom";
 const PAGES = [
-  { title: "Rime", url: "/", text: "A Linux system that moves as one. One signed system, built on NixOS, that updates in one step and can go back, a fluid shell coloured by your wallpaper, sandboxed coding agents.", tags: "home overview" },
+  { title: "Rime", url: "/", text: "A Linux system that moves as one. One signed system, built on NixOS, that updates in one step and can go back, a desktop coloured by your wallpaper, sandboxed coding agents.", tags: "home overview" },
   { title: "Why Rime", url: "/why", text: "What Rime puts together, how it compares with Fedora Atomic, Universal Blue, Bazzite, NixOS, openSUSE, Ubuntu, CachyOS and SteamOS, and where Rime is still young.", tags: "compare comparison distro distribution alternative fedora silverblue bazzite nixos ubuntu cachyos arch why" },
   { title: "Agents", url: "/agents", text: "Coding agents as system sessions: the a command, the Agent Center, a bubblewrap sandbox, privilege requests approved at the machine, a credential broker, worktrees and checkpoints, the lid, other machines, and Rime Remote, the Android app (download the APK).", tags: "ai agent claude codex opencode gemini kimi sandbox remote phone android apk app sudo secret" },
-  { title: "Rime Shell", url: "/shell", text: "The frame, the Dashboard, Rime Search, the right panel, notifications, settings (the Nexus), the lock screen, motion families, Reduce Motion.", tags: "desktop bar notch dashboard launcher lock screen password shapes nexus settings" },
+  { title: "Rime Shell", url: "/shell", text: "Drift: the bar and its plates, the Dashboard, Rime Search, quick settings and the other panels, notifications, settings, the lock screen, motion, Reduce Motion.", tags: "desktop drift floe thaw classic bar plates notch dashboard launcher lock screen password shapes nexus settings" },
   { title: "System", url: "/system", text: "Built on NixOS: updates, signature checks, rollback, channels, rime install, Flatpak, capsules, recovery, sessions, gaming, lid.", tags: "update rollback nixos packages flatpak recovery gaming kernel lid" },
   { title: "Personalise", url: "/personalise", text: "Wallpaper to palette with matugen; what follows the wallpaper; light or dark; contrast rules.", tags: "colour color wallpaper matugen theme dark light palette" },
   { title: "Security", url: "/security", text: "Signed releases, update verification, Secure Boot, disk encryption, agent sandbox, reporting a vulnerability.", tags: "signature cosign secure boot luks tpm vulnerability report" },
@@ -17,6 +18,7 @@ const PAGES = [
   { title: "Source", url: "/source", text: "Repositories, licences, third-party code, how this site is built from the Shell's own files.", tags: "github licence license mit apache" },
   { title: "Brand", url: "/brand", text: "The name, the Drift mark, Rime Blue, the wordmark and the logo files.", tags: "logo mark name drift wordmark colour" },
   { title: "Journal", url: "/journal", text: "Engineering notes.", tags: "blog posts" },
+  ...(hasDarkroom ? [{ title: "Darkroom", url: "/darkroom", text: `Photo and video editor for Android, Windows and Linux. RAW files, Lightroom presets, LUTs, colour grading, masks, denoise. ${darkroomReleases[0].notes.join(" ")}`, tags: "photo photos video editor raw lightroom preset lut apk appimage app download" }] : []),
 ];
 export const GET: APIRoute = async () => {
   const docs = await getCollection("docs");

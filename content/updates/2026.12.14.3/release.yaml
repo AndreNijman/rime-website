@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.14.2. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.14.3"
+product: "rime"
+name: "Rime 2026.12.14.3"
+title: "An update no longer reports a failure after it has installed"
+date: "2026-12-14T09:42:17Z"
+channels:
+  - "apex"
+  - "daily"
+  - "edge"
+  - "gaming-mesa"
+  - "gaming-nvidia"
+  - "platform-apex"
+  - "platform-daily"
+  - "platform-gaming-mesa"
+  - "platform-gaming-nvidia"
+  - "platform-rime"
+  - "rime"
+editions:
+  - "bootc"
+maintenance: false
+summary: "rime update no longer reports a failed update when a release changes the phone relay. The relay restarts in your session if it is running; otherwise the update says it is installed and the new version starts the next time the relay does."
+predecessor: "2026.12.14.2"
+provenance:
+  osRevision: "dcf499872a2029ba9c852a466d12ee9c2f266927"
+  shellRevision: "bfb39cf8dbc84af106867fc8cc1baf4c555c034d"
+  imageDigest: "sha256:e7326358dd3e49c1344ea2d9d26009d144ebcf9acf83a251182b037d861eb6c2"
+  build: "https://github.com/AndreNijman/rime-os/actions/runs/49252811007"
+  iso: null
+  reissues: []
+highlights:
+  - "an-update-no-longer-reports-a-failure-after-it-h"
+changes:
+  - id: "an-update-no-longer-reports-a-failure-after-it-h"
+    area: "system"
+    kind: "fixed"
+    title: "An update no longer reports a failure after it has installed"
+    summary: "rime update no longer reports a failed update when a release changes the phone relay. The relay restarts in your session if it is running; otherwise the update says it is installed and the new version starts the next time the relay does."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/216"
+    breaking: false
+knownIssues: []
+rollback: null

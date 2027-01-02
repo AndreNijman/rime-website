@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2026.12.14.6. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2026.12.15"
+product: "rime"
+name: "Rime 2026.12.15"
+title: "New terminals reach a prompt in a third of the time, and shortcuts open apps sooner"
+date: "2026-12-14T16:34:19Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "2 changes, to the system and Rime Shell."
+predecessor: "2026.12.14.6"
+provenance:
+  osRevision: "224c753a94bc9d0b255bd70d5d081e67cdb54d0f"
+  shellRevision: "32013eff206d5b38ead2ca12b8a3aad9d9d3f703"
+  imageDigest: null
+  nixManifest: "sha256:61a4d6822df4941701b1f1e40924bb082b3016f04f71521935be10b6201d11da"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "new-terminals-reach-a-prompt-in-a-third-of-the-t"
+  - "shell-shortcuts-open-instantly-on-every-composit"
+changes:
+  - id: "new-terminals-reach-a-prompt-in-a-third-of-the-t"
+    area: "system"
+    kind: "improved"
+    title: "New terminals reach a prompt in a third of the time, and shortcuts open apps sooner"
+    summary: "A new terminal is ready about three times sooner. Rime no longer runs Fedora's shell start-up scripts as separate programs or re-runs the greeting each time, and when your terminal is already open the terminal key adds a window to it instead of starting another copy."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/218"
+    breaking: false
+  - id: "shell-shortcuts-open-instantly-on-every-composit"
+    area: "shell"
+    kind: "improved"
+    title: "Shell shortcuts open instantly on every compositor"
+    summary: "Rime Shell's panel shortcuts (the launcher, dashboard, notifications and the rest) open noticeably faster on every compositor. When your terminal is already open, the terminal shortcut adds a window to it instead of starting another copy."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/76"
+    breaking: false
+knownIssues: []
+rollback: null

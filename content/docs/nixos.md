@@ -4,14 +4,14 @@ description: "Rime is built on NixOS. How sudo rime update moves an older, image
 section: "Start"
 order: 15
 sources:
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/libexec/rime-nixos-move"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/libexec/rime-migrate"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/files/system/nixos-move/nixos-move.json"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/nixos/bridge.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/nixos/update-client.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/docs/nixos/fedora-defaults.md"
-  - "https://github.com/AndreNijman/rime-os/blob/865a3f478/nix/modules/security.nix"
-verified: "rime-os@865a3f478"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/libexec/rime-nixos-move"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/libexec/rime-migrate"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/nixos-move/nixos-move.json"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/nixos/bridge.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/nixos/update-client.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/nixos/fedora-defaults.md"
+  - "https://github.com/AndreNijman/rime-os/blob/75e674950/nix/modules/security.nix"
+verified: "rime-os@75e674950"
 ---
 
 ## Who this is for
@@ -23,11 +23,9 @@ Until the end of 2026 Rime was a container image built on Fedora's bootc. That
 image is being retired, and machines that still run it move to the current system
 through an ordinary update.
 
-> **The move is paused since 30 December 2026.** It could not finish on some
-> computers with an encrypted disk. Until it starts again, `sudo rime update`
-> keeps an older install up to date and does not move it. The date given here
-> earlier for its last updates, 21 January 2027, no longer applies. A new one is
-> announced at least 30 days before.
+> **The move is on again since 2 January 2027.** It was paused on 30 December
+> because it could not finish on some computers with an encrypted disk. Release
+> 2027.01.02.4 has the fix. Image updates end on **1 February 2027**.
 
 To see which one a machine runs:
 
@@ -37,7 +35,7 @@ grep ^ID= /etc/os-release     # ID=nixos means it is on the current system
 
 ## How a machine moves
 
-This is how it works when it is not paused. Update as usual, and restart:
+Update as usual, and restart:
 
 ```sh
 sudo rime update
@@ -49,11 +47,14 @@ If a newer image is waiting, `rime update` takes that first. The next
 
 The move downloads about 4.5 GB, builds the NixOS system beside the old one, and
 starts it at the next restart. The old system stays in the boot menu, and starts
-again by itself if the new one does not. The move never begins on its own, only
-inside an update you typed. It waits for a later update if the laptop is on battery, if the
+again by itself if nobody gets as far as logging in to the new one. The move
+never begins on its own, only inside an update you start. It waits for a later
+update if the laptop is on battery, if the
 battery is under 30 %, or if the machine is offline. A move that fails removes
 what it made, and the machine carries on as it was. That update then keeps the
-old system up to date, and the failed move is not tried again on its own.
+old system up to date, and the same move is not tried again on its own. A move
+that failed before the pause is tried once more, because 2027.01.02.4 moves
+machines to a newer NixOS system.
 
 To ask first, without changing anything:
 
@@ -74,9 +75,11 @@ usual ones:
 - **Secure Boot is on and Rime's key is not enrolled.** Enrol it, or turn Secure
   Boot off.
 
-A machine that cannot move keeps receiving image updates until they end. Clear
-what `check` names, or reinstall from the [current installer](/download): it
-erases the disk, so copy your files off first.
+A machine that cannot move keeps receiving image updates until **1 February
+2027**. After that date no more images are published. To stay on Rime, clear what
+`check` names before then, or reinstall from the [current installer](/download):
+it erases the disk, so copy your files off first. The date given here earlier,
+21 January 2027, no longer applies.
 
 ## What comes along
 
@@ -133,6 +136,7 @@ The old system stays on the disk and in the boot menu.
 | Download for an update | only the parts that changed | image layers |
 | Systems kept to go back to | the newest three, the one you booted, and pinned ones | the one you booted and one more, and pinned ones |
 | `rime install` | Rime's catalogue, then Flathub | Fedora, RPM Fusion, COPRs, Flathub, `.rpm`, `.deb`, AppImage |
+| An AppImage | make it executable and run it | install it with `rime install --allow-unsigned` |
 | GNOME, KDE Plasma, COSMIC | `sudo rime install gnome`, `kde` or `cosmic` | not available |
 | `rime env` | after `sudo rime install podman` | ready |
 | `rime trust --gate` | is the running system a signed Rime release? | would the next update be accepted? |
