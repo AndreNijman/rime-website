@@ -32,6 +32,7 @@ content/
   wallpapers.json             every scene the site may show, with source and licence
   darkroom.json               GENERATED, not committed: Darkroom's versions (npm run darkroom)
   downloads.json              GENERATED from the GitHub release (npm run downloads)
+  installer.json              the published installer: version, URL, size, SHA-256. The build fails until it is filled in
 assets/wallpapers/            scene sources (the wallpapers Rime ships: the bird and the city)
 src/
   vendor/rime-shell/          GENERATED: motion.js, spring.js, roles.js, plates.js + LICENSE @ SOURCE.json ref

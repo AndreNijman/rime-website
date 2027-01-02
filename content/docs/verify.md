@@ -11,54 +11,27 @@ sources:
   - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/trust/enforcement.conf"
   - "https://github.com/AndreNijman/rime-os/blob/75e674950/Containerfile.core"
   - "https://github.com/AndreNijman/rime-os/blob/75e674950/README.md"
-  - "https://github.com/AndreNijman/rime-os/releases/tag/v3.2.2"
-  - "https://github.com/AndreNijman/rime-os/blob/3bdb14ea8/.github/workflows/build-installer-iso.yml"
+  - "https://github.com/AndreNijman/rime-os/blob/63e30b065/docs/nixos/installer.md"
 verified: "rime-os@75e674950"
 ---
 
 ## The installer download
 
-The published installer is `rime-os-netinstall-x86_64.iso` (Rime OS v3.2.2),
-1,986,983,936 bytes, SHA-256
-`7fc69c27d8b3c53abbfe765f7b6f753dbeda0e2c80b67d14a9bb6e042c26b910`.
+The [download page](/download) shows the installer's size and SHA-256. Compare
+them with your file before you write the stick; the page has the commands. The
+checksum proves the download is complete and uncorrupted, not who made it.
 
-```sh
-sha256sum -c rime-os-netinstall-x86_64.iso.sha256
-```
+**What the installer checks.** Before it touches a disk, the installer checks that
+the system on the stick is a signed Rime release: the signature on the release's
+own list of parts, the certificate chain up to a root pinned on the stick, and
+the signer. It then checks every part of the system against that list. If
+anything does not match, it stops and leaves the disks as they are.
 
-The checksum sits on the same release page as the file, so it proves the
-download is complete and uncorrupted, not who made it.
+**What nothing checks.** Your machine does not check the ISO itself before it
+starts. Secure Boot covers the boot chain on the stick (Fedora's signed boot
+loader and kernel), not the rest of it. That is why the checksum matters.
 
-**Where it came from.** The ISO is built by GitHub Actions
-(`.github/workflows/build-installer-iso.yml` in `rime-os`), which boots it in a
-virtual machine from a USB stick with Secure Boot on, from a USB stick on
-legacy BIOS and from a CD, before a release can be drafted. Installing from it
-is tested by hand for each release; the release notes say how. GitHub signs a build-provenance attestation for the
-file: a record, in Sigstore's public log, of the repository, workflow, commit
-and run that produced these exact bytes. Check it with the
-[GitHub CLI](https://cli.github.com/):
-
-```sh
-gh attestation verify rime-os-netinstall-x86_64.iso -R AndreNijman/rime-os
-```
-
-The ISO itself is not signed the way the system image is: nothing on your
-machine checks it before it boots. Secure Boot checks the boot chain on the
-stick (Fedora's signed shim and kernel), not the rest of the ISO.
-
-**What it installs.** The ISO downloads the system image by digest,
-`sha256:eeb25d821aed993c467a64cfb3e12df84ab814a0c5ef8039279440333a27d073`, pinned in the registry as
-`ghcr.io/andrenijman/rime-os:netinstall-v3.2.2`. The workflow that gives a
-release image that permanent tag checks its signature first. You can check the
-signature yourself:
-
-```sh
-cosign verify ghcr.io/andrenijman/rime-os:netinstall-v3.2.2 \
-  --certificate-identity-regexp '^https://github\.com/AndreNijman/(apex|rime)-os/\.github/workflows/build-image\.yml@' \
-  --certificate-oidc-issuer https://token.actions.githubusercontent.com
-```
-
-## On the NixOS edition
+## The system you are running
 
 ```sh
 rime trust --gate     # is the system I am running a signed Rime release?
@@ -73,13 +46,13 @@ https://github.com/AndreNijman/rime-os/.github/workflows/nix-release.yml@refs/he
 
 `sudo rime update` checks the same signature on the next release before it
 installs anything, and every part it downloads against that release. See
-[Updating](/docs/updating#on-the-nixos-edition).
+[Updating](/docs/updating).
 
 The rest of this page, except [the kernel at run
-time](#what-it-does-not-check), describes the **image-based edition**.
-[The move to NixOS](/docs/nixos) says which one you have.
+time](#what-it-does-not-check), is about [older, image-based
+installs](/docs/nixos). That page says how to tell.
 
-## The system image
+## The image on an older install
 
 Every Rime image is signed by CI with cosign, keyless, under a GitHub Actions
 identity. CI verifies its own signature and attestation before it moves any tag.

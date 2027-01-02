@@ -32,12 +32,12 @@ turn it off.
 | Rime Remote relay | Rime's relay on Cloudflare | always, per account | `systemctl --user mask --now rime-remoted.service` |
 | Update check | GitHub's container registry | 2 minutes after start, then every 6 hours | mask its timer |
 | Connectivity check | Fedora | every 5 minutes while online | a NetworkManager setting |
-| Count Me (image-based edition only) | Fedora's mirrors | weekly | mask Fedora's timer |
+| Count Me (older, image-based installs only) | Fedora's mirrors | weekly | mask Fedora's timer |
 | Flathub setup | Flathub | once, at first boot | runs once |
 | Clock | a public time server pool | while online | your system's time setting |
 
-The clock uses NixOS's servers (`nixos.pool.ntp.org`) on the
-[NixOS edition](/docs/nixos) and Fedora's default on the image-based one.
+The clock uses NixOS's servers (`nixos.pool.ntp.org`) and,
+on [older, image-based installs](/docs/nixos), Fedora's default.
 
 ### Rime Remote relay
 
@@ -83,7 +83,7 @@ ExecStart=
 ExecStart=/usr/bin/rime-remoted
 ```
 
-On the NixOS edition the program is
+The program is
 `/run/current-system/sw/bin/rime-remoted`.
 
 Rime Remote also starts Rime's agent runtime. If you turn Rime Remote off and
@@ -95,13 +95,13 @@ run `rime agent enable`.
 Two minutes after the machine starts, and every six hours after that, Rime asks
 GitHub's container registry (`ghcr.io`) for a small file that names the newest
 release, and tells you if there is one. It downloads no update and installs
-nothing. On the image-based edition you can stop it with:
+nothing. On an older, image-based install you can stop it with:
 
 ```sh
 sudo systemctl mask --now rime-update-check.timer
 ```
 
-On the NixOS edition system units are read-only, so that command does not work
+On Rime as it is now, system units are read-only, so that command does not work
 there, and Rime has no setting for it yet.
 
 ### NetworkManager's connectivity check
@@ -124,7 +124,7 @@ show as a connection that does not load.
 
 ### Fedora Count Me
 
-This applies to the image-based edition only. rpm-ostree's Count Me sends Fedora's mirrors a weekly anonymous ping so Fedora
+This applies to older, image-based installs only. rpm-ostree's Count Me sends Fedora's mirrors a weekly anonymous ping so Fedora
 can count installations. Rime leaves it on and only stops a failed ping from
 marking the system as degraded. To turn it off, mask Fedora's timer:
 
@@ -140,12 +140,12 @@ It installs nothing from it.
 ## Contacts only when you ask
 
 - **`rime update`** updates Flatpaks and asks fwupd for firmware. The system itself
-  comes from GitHub's container registry (`ghcr.io`) on the image-based edition,
-  and from Rime's build cache (`cache.rimeos.com`), NixOS's (`cache.nixos.org`) and
-  GitHub on the NixOS edition.
+  comes from GitHub's container registry (`ghcr.io`),
+  Rime's build cache (`cache.rimeos.com`), NixOS's (`cache.nixos.org`) and GitHub.
+  Older, image-based installs use only the first.
 - **`rime install`** and **`rime search`** reach Flathub, and Rime's and NixOS's
-  build caches on the NixOS edition or Fedora, RPM Fusion and any COPR you enabled
-  on the image-based one.
+  build caches, or Fedora, RPM Fusion and any COPR you enabled on an older,
+  image-based install.
 - **Rime Search answers** (queries starting with `?`) go to Wolfram|Alpha only
   when local arithmetic cannot answer and you have supplied your own Wolfram|Alpha
   AppID.

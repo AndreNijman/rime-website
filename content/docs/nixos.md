@@ -1,6 +1,6 @@
 ---
-title: "The move to NixOS"
-description: "Rime is built on NixOS now. What sudo rime update does to an older install, what comes along, what does not, and how to go back."
+title: "Moving an older install"
+description: "Rime is built on NixOS. How sudo rime update moves an older, image-based install to it, what comes along, what does not, and how to go back."
 section: "Start"
 order: 15
 sources:
@@ -14,34 +14,28 @@ sources:
 verified: "rime-os@75e674950"
 ---
 
-## Two editions, for now
+## Who this is for
+
+Rime is built on **NixOS**. Installs made with the [current installer](/download)
+already are, and need nothing from this page.
+
+Until the end of 2026 Rime was a container image built on Fedora's bootc. That
+image is being retired, and machines that still run it move to the current system
+through an ordinary update.
 
 > **The move is on again since 2 January 2027.** It was paused on 30 December
 > because it could not finish on some computers with an encrypted disk. Release
-> 2027.01.02.4 has the fix.
+> 2027.01.02.4 has the fix. Image updates end on **1 February 2027**.
 
-Rime began as a container image built on Fedora's bootc. It continues on a system
-built on **NixOS**. Until the move is over there are two editions:
-
-| | NixOS edition | Image-based edition |
-|---|---|---|
-| Built on | NixOS | Fedora, delivered with bootc |
-| Who has it | every machine that has moved | every new install until its first updates, and every machine that cannot move |
-| Updates | yes | until 1 February 2027 |
-
-Rime Shell and the `rime` command are the same in both. You can tell which one a
-machine runs with:
+To see which one a machine runs:
 
 ```sh
-grep ^ID= /etc/os-release     # ID=nixos on the NixOS edition
+grep ^ID= /etc/os-release     # ID=nixos means it is on the current system
 ```
-
-The [installer](/download) still puts down the image-based edition. No NixOS
-installer has been published.
 
 ## How a machine moves
 
-You start it, by updating as usual:
+Update as usual, and restart:
 
 ```sh
 sudo rime update
@@ -49,12 +43,13 @@ sudo systemctl reboot
 ```
 
 If a newer image is waiting, `rime update` takes that first. The next
-`sudo rime update` after the restart moves the machine. So on a new install you
-update and restart twice.
+`sudo rime update` after the restart moves the machine.
 
 The move downloads about 4.5 GB, builds the NixOS system beside the old one, and
-starts it at the next restart. It never begins on its own, only inside an update
-you start. It waits for a later update if the laptop is on battery, if the
+starts it at the next restart. The old system stays in the boot menu, and starts
+again by itself if nobody gets as far as logging in to the new one. The move
+never begins on its own, only inside an update you start. It waits for a later
+update if the laptop is on battery, if the
 battery is under 30 %, or if the machine is offline. A move that fails removes
 what it made, and the machine carries on as it was. That update then keeps the
 old system up to date, and the same move is not tried again on its own. A move
@@ -73,7 +68,7 @@ sudo rime migrate check
 usual ones:
 
 - **Not enough space.** It needs 19 GB free plus the size of the old system, and
-  room for the download. On a new install that is about 33 GB.
+  room for the download.
 - **Another system's boot loader**, such as Windows', on the same boot partition
   as Rime's.
 - **LVM, RAID or a separate `/home` filesystem.**
@@ -82,8 +77,9 @@ usual ones:
 
 A machine that cannot move keeps receiving image updates until **1 February
 2027**. After that date no more images are published. To stay on Rime, clear what
-`check` names before then. The date given here earlier, 21 January 2027, no longer
-applies.
+`check` names before then, or reinstall from the [current installer](/download):
+it erases the disk, so copy your files off first. The date given here earlier,
+21 January 2027, no longer applies.
 
 ## What comes along
 
@@ -101,7 +97,8 @@ applies.
   are. Install what you need again; see [Installing software](/docs/packages).
   `/var/lib/rime/carry/var-report.txt` lists what was left behind.
 - **Gaming and virtualisation.** Both start switched off:
-  `sudo rime install steam` and `sudo rime install podman` bring them back.
+  `sudo rime install steam` or `sudo rime install podman`, then `sudo rime update`,
+  brings them back.
 
 ## If NixOS does not work out
 
@@ -134,7 +131,7 @@ The old system stays on the disk and in the boot menu.
 
 ## What is different afterwards
 
-| | NixOS edition | Image-based edition |
+| | Rime now | Older, image-based install |
 |---|---|---|
 | Download for an update | only the parts that changed | image layers |
 | Systems kept to go back to | the newest three, the one you booted, and pinned ones | the one you booted and one more, and pinned ones |

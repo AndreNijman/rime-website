@@ -1,26 +1,25 @@
 ---
 // Get Rime (spec §12 row 8): requirements and one clear action. The facts come
-// from the published release (content/downloads.json and its notes).
+// from the published installer (content/installer.json).
 import Icon from "./Icon.astro";
-import downloads from "../../content/downloads.json";
+import { installer as iso } from "../lib/installer";
 interface Props { headingId?: string }
 const { headingId } = Astro.props;
-const iso = downloads.current.artifacts.find((a) => a.kind === "iso")!;
 const gb = (iso.bytes / 1e9).toFixed(1);
 ---
 <div class="get">
   <div class="get-copy">
     <h2 id={headingId}>Get Rime.</h2>
-    <p class="lead">A network installer for 64-bit PCs. It downloads the signed system while it installs.</p>
+    <p class="lead">One USB stick with the whole system on it, for 64-bit PCs. It installs without a connection.</p>
     <div class="get-actions">
       <a class="btn btn-primary btn-lg" href="/download"><Icon name="download" /> Download, {gb} GB</a>
       <a class="btn btn-lg" href="/docs/install">Install guide</a>
     </div>
   </div>
   <dl class="get-req">
-    <div><dt>Computer</dt><dd>64-bit PC with UEFI (legacy BIOS can boot the stick)</dd></div>
-    <div><dt>Disk</dt><dd>12 GB minimum, 50 GB recommended</dd></div>
-    <div><dt>Network</dt><dd>Needed during the install</dd></div>
+    <div><dt>Computer</dt><dd>64-bit PC with UEFI</dd></div>
+    <div><dt>Disk</dt><dd>{iso.disk.plain} GB, or {iso.disk.gaming} GB with gaming, plus room for your files</dd></div>
+    <div><dt>Network</dt><dd>Not needed to install</dd></div>
     <div><dt>Encryption</dt><dd>Whole-disk encryption is on by default, with a recovery key</dd></div>
   </dl>
 </div>

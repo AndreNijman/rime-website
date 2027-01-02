@@ -94,7 +94,7 @@ const AGENTS = ["Claude Code", "Codex", "OpenCode", "Gemini CLI", "Kimi CLI"];
     <div class="split-2">
       <div>
         <h2 id="p-h" class="h2s">Root only when you say so, at the machine.</h2>
-        <p class="muted">Inside a session <code>sudo</code> does not work: no process in it can gain privileges. When an agent needs something from the system, it asks, in a closed vocabulary of eight requests (install, remove, upgrade, rebuild or roll back packages, pin, roll back the system, update). There is no request that runs a command. The agent waits, the request appears at the top of the Agent Center, and you approve it from your own terminal. On the image-based edition <code>sudo</code> asks for your password there; on the NixOS edition an administrator's terminal doesn't ask.</p>
+        <p class="muted">Inside a session <code>sudo</code> does not work: no process in it can gain privileges. When an agent needs something from the system, it asks, in a closed vocabulary of eight requests (install, remove, upgrade, rebuild or roll back packages, pin, roll back the system, update). There is no request that runs a command. The agent waits, the request appears at the top of the Agent Center, and you approve it from your own terminal. An administrator's terminal does not ask for a password there; on an older, image-based install <code>sudo</code> does.</p>
         <p class="muted">One thing sits outside the list, for when you need it: break-glass lifts one session's sandbox so it can become root. It takes your administrator password every time, cannot be granted from a remote or inactive session, and lasts an hour at most: when it runs out, the session ends.</p>
       </div>
       <div class="stack">

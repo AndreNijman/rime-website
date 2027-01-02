@@ -1,98 +1,82 @@
 ---
 title: "Install Rime"
-description: "Download and check the installer, write it to a USB stick, and install. Plus the one extra step for machines installed from the old APEX-OS ISO."
+description: "Download and check the offline USB installer, write it to a stick, and install Rime. No connection needed. Plus the one extra step for machines installed from the old APEX-OS ISO."
 section: "Start"
 order: 10
 sources:
-  - "https://github.com/AndreNijman/rime-os/releases/tag/v3.2.2"
-  - "https://github.com/AndreNijman/rime-os/blob/3bdb14ea8/installer/rime-install"
-  - "https://github.com/AndreNijman/rime-os/blob/3bdb14ea8/installer/build-live-iso.sh"
-  - "https://github.com/AndreNijman/rime-os/blob/3bdb14ea8/installer/rime-installer-gui"
-  - "https://github.com/AndreNijman/rime-os/blob/3bdb14ea8/.github/workflows/build-installer-iso.yml"
+  - "https://github.com/AndreNijman/rime-os/blob/63e30b065/docs/nixos/installer.md"
+  - "https://github.com/AndreNijman/rime-os/blob/63e30b065/installer/rime-install-nixos.sh"
+  - "https://github.com/AndreNijman/rime-os/blob/63e30b065/installer/rime-installer-gui"
+  - "https://github.com/AndreNijman/rime-os/blob/63e30b065/installer/rime-installer-ended"
+  - "https://github.com/AndreNijman/rime-os/blob/63e30b065/nix/release/floors.nix"
   - "https://github.com/AndreNijman/rime-os/releases/tag/v2.1.0"
   - "https://github.com/AndreNijman/rime-os/blob/75e674950/README.md"
-  - "https://github.com/AndreNijman/rime-os/blob/1672d059/README.md"
   - "https://github.com/AndreNijman/rime-os/blob/1672d059/installer/build-live-iso.sh"
   - "https://github.com/AndreNijman/rime-os/blob/75e674950/docs/trust-enforcement.md"
-  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/trust.rs"
-  - "https://github.com/AndreNijman/rime-os/blob/75e674950/rimed/rime/src/ops.rs"
   - "https://github.com/AndreNijman/rime-os/blob/75e674950/files/system/libexec/rime-migrate-from-apex"
 verified: "rime-os@75e674950"
 ---
 
-The installer is a network installer: a small ISO that boots a live
-installer and downloads the signed Rime OS image while it installs. It installs
-Rime's image-based edition; your first updates then
-[move the machine to NixOS](/docs/nixos). To install
-beside Windows without a USB stick, use the
-[Rime installer for Windows](#from-windows-without-a-usb-stick) instead.
+The installer is one USB stick with the whole system on it, both the plain one
+and the one with gaming. It installs without a connection.
 
-Already running a machine installed from the old **APEX-OS** ISO (v2.1.0 or
-older)? Skip to [Installed from an APEX-OS ISO](#installed-from-an-apex-os-iso).
+Already running Rime? You don't need it. `sudo rime update` keeps an install
+current. For an older, image-based one, see
+[Moving an older install](/docs/nixos). Only a machine installed from an old
+**APEX-OS** ISO (v2.1.0 or older) needs
+[an extra step](#installed-from-an-apex-os-iso).
 
 ## What you need
 
-- A 64-bit PC with UEFI. Legacy BIOS machines can also boot the stick.
-- A USB stick of 4 GB or more. Writing the ISO erases it.
-- At least **12 GB** of disk. The installer refuses a smaller disk before it
-  erases anything. Rime takes 5.4 GB once installed.
-- **50 GB recommended.** Rime keeps the previous version for rollback: after one
-  full update the system and its rollback copy take about 9 GB. The
-  [move to NixOS](/docs/nixos) then wants about 33 GB free. A smaller disk
-  works, but that machine cannot move, and image updates end on 1 February
-  2027.
-- A network connection for the whole install. The OS downloads during it.
-- About 30 minutes, most of it waiting.
+- A 64-bit PC with **UEFI**. A PC that can only start in legacy BIOS mode can't
+  run Rime.
+- A USB stick that holds the ISO. The [download page](/download#requirements)
+  names the size. Writing the ISO erases the stick.
+- **17 GB** of disk, or **19 GB** with gaming. The installer refuses a smaller
+  disk before it erases anything. That covers the system and room for one update
+  beside it. Your files, apps and games come on top.
 
-The installer cannot handle three things yet:
+| You install | Whole disk | Into an existing partition |
+|---|---|---|
+| Rime | 17 GB | 15 GB |
+| Rime with gaming | 19 GB | 17 GB |
 
-- USB Wi-Fi adapters that need out-of-tree drivers (RTL8812AU, 88x2bu, 8188eu).
-  Use Ethernet or USB tethering from a phone.
-- Captive-portal Wi-Fi, such as hotel or airport sign-in pages. The installer
-  has no browser.
+You need a connection afterwards, for updates and apps.
+
+The installer cannot handle two things yet:
+
+- Captive-portal Wi-Fi, such as hotel or airport sign-in pages. Skip the network
+  page and connect after installing.
 - Tablets with no physical keyboard. The account page needs one.
 
 ## Download and check it
 
-Take both files from the [download page](/download) or the
-[v3.2.2 release](https://github.com/AndreNijman/rime-os/releases/tag/v3.2.2):
-
-| File | Size | SHA-256 |
-|---|---|---|
-| `rime-os-netinstall-x86_64.iso` | 1,986,983,936 bytes | `7fc69c27d8b3c53abbfe765f7b6f753dbeda0e2c80b67d14a9bb6e042c26b910` |
-| `rime-os-netinstall-x86_64.iso.sha256` | | |
+Take the ISO from the [download page](/download). It shows the file's size and
+SHA-256.
 
 Check the download before you write it. A truncated ISO fails much later, in
-ways that look like hardware faults.
+ways that look like hardware faults. Compare the result with the SHA-256 on the
+download page:
 
 ```sh
-sha256sum -c rime-os-netinstall-x86_64.iso.sha256
+sha256sum rime-os-x86_64.iso
 # macOS:
-shasum -a 256 -c rime-os-netinstall-x86_64.iso.sha256
+shasum -a 256 rime-os-x86_64.iso
 ```
 
-On Windows, in PowerShell, compare the output with the contents of the
-`.sha256` file:
+On Windows, in PowerShell:
 
 ```powershell
-Get-FileHash .\rime-os-netinstall-x86_64.iso -Algorithm SHA256
+Get-FileHash .\rime-os-x86_64.iso -Algorithm SHA256
 ```
 
-The checksum tells you the file arrived intact, not who made it. The ISO was
-built by GitHub Actions from the `rime-os` repository, and GitHub signed a
-record of that build. With the [GitHub CLI](https://cli.github.com/):
-
-```sh
-gh attestation verify rime-os-netinstall-x86_64.iso -R AndreNijman/rime-os
-```
-
-It names the workflow and commit that built the file.
-[Verify what you run](/docs/verify) covers what else you can check, including
-the image the ISO downloads.
+The checksum tells you the file arrived intact, not who made it.
+[Verify what you run](/docs/verify) covers what else is checked.
 
 ## Write it to a USB stick
 
-Writing the ISO erases the whole stick. On Linux and macOS, naming the wrong
+Copying the file onto a stick is not enough: it has to be written as an image.
+Writing it erases the whole stick. On Linux and macOS, naming the wrong
 device erases that device instead, with no confirmation and no undo.
 
 **Windows.** Use [Rufus](https://rufus.ie/):
@@ -111,7 +95,7 @@ the drive, Flash.
 
 ```sh
 lsblk        # find the stick by its SIZE, not only its name
-sudo dd if=rime-os-netinstall-x86_64.iso of=/dev/sdX bs=4M oflag=direct status=progress
+sudo dd if=rime-os-x86_64.iso of=/dev/sdX bs=4M oflag=direct status=progress
 sync
 ```
 
@@ -122,56 +106,48 @@ Write to the whole disk (`/dev/sdX`), never to a partition (`/dev/sdX1`).
 ```sh
 diskutil list                  # find the disk, for example /dev/disk4
 diskutil unmountDisk /dev/diskN
-sudo dd if=rime-os-netinstall-x86_64.iso of=/dev/rdiskN bs=4m
+sudo dd if=rime-os-x86_64.iso of=/dev/rdiskN bs=4m
 ```
 
-## From Windows, without a USB stick
+## Keeping Windows
 
-`rime-windows-installer.exe` (on the [download page](/download#windows), from
-the same release as the ISO) does the Windows half of an install and lets Rime's
-own installer do the rest:
+The simplest way is a second disk: give Rime the whole of it and leave Windows'
+disk alone.
 
-1. **Shrink C:.** Right-click Start, Disk Management, right-click `C:`,
-   *Shrink Volume*, at least 30,000 MB, or 50,000 MB to leave room for the
-   [move to NixOS](/docs/nixos). Leave the space **Unallocated**, or make an empty
-   partition in it: the installer takes either. It refuses a partition that
-   holds data.
-2. **Run the installer** (it asks for administrator rights) and choose that
-   space. It downloads the ISO it was built for, checks its SHA-256, makes Rime
-   its own boot partition in the space, and asks the firmware to start Rime's
-   installer once. Windows' partitions and boot files are not changed.
-3. **Restart.** Rime's installer starts by itself, already pointed at that
-   space. Choose your keyboard, connect, create your account and confirm.
+On one disk, Rime needs its **own EFI system partition** of at least 1 GB, beside
+the partition it is installed into. It refuses to use Windows', because Rime
+keeps its kernels there and never writes beside Windows' boot files. The
+installer does not shrink Windows or make these partitions for you. Windows'
+own tools can make both.
 
-BitLocker is handled for you: the app suspends it for one restart only when its
-settings would otherwise ask for the recovery key after the partition change.
-On a BitLocker machine, start Windows from the firmware's boot menu afterwards
-rather than from Rime's, which would make BitLocker ask for the key.
+Back up first. Then, in Windows:
 
-Changed your mind before restarting? Run the app again and choose *Remove the
-prepared setup*.
-
-## Keeping Windows on the same disk, from a USB stick
-
-Skip this section if Rime gets the whole disk, or if you used the Windows app.
-
-The installer can install into an existing partition, but it does not shrink
-Windows for you. Do that from Windows first:
-
-1. **Suspend BitLocker.** Control Panel, BitLocker, *Suspend protection*. If you
-   change the boot configuration while BitLocker is active, Windows asks for
-   its 48-digit recovery key at the next boot.
+1. **Suspend BitLocker.** Control Panel, BitLocker, *Suspend protection*.
+   Otherwise Windows can ask for its 48-digit recovery key at the next boot.
 2. **Turn off Fast Startup.** Control Panel, Power Options, *Choose what the
    power buttons do*, untick **Turn on fast startup**. Fast Startup leaves the
    Windows partition half-hibernated, which is unsafe to resize.
-3. **Shrink C:.** Right-click Start, Disk Management, right-click `C:`,
-   *Shrink Volume*. Give Rime at least 10 GB; 18 GB leaves room for image
-   updates (see [What you need](#what-you-need)). A machine that shares its boot
-   partition with Windows cannot move to NixOS.
-4. **Create a partition in the free space.** Right-click the unallocated space,
-   *New Simple Volume*, accept the defaults. The installer lists partitions,
-   not unallocated space.
-5. Restart into Windows once, cleanly, before you install.
+3. **Make room.** Right-click Start, open Disk Management, right-click `C:` and
+   choose *Shrink Volume*. Shrink it by at least 17,000 MB, or 19,000 MB with
+   gaming, for both partitions together. Your own files need more on top.
+4. **Make the EFI partition.** Disk Management can't, so open *Terminal (Admin)*,
+   run `diskpart` and type these lines. `N` is the number of the disk you just
+   shrank, from the list:
+
+   ```text
+   list disk
+   select disk N
+   create partition efi size=2048
+   format quick fs=fat32
+   exit
+   ```
+
+   `create` only uses free space. If it reports an error, stop and do not type
+   the `format` line.
+5. **Make the partition for Rime.** Back in Disk Management, right-click the rest
+   of the unallocated space, choose *New Simple Volume* and accept the defaults.
+   The installer erases this partition. It cannot use unallocated space.
+6. **Restart into Windows once**, cleanly, before you install.
 
 An install into an existing partition cannot be encrypted. The installer
 refuses that combination.
@@ -183,8 +159,8 @@ F10 or Esc (ThinkPad F12, Dell F12, HP F9, Acer F12, MSI F11, ASUS Esc). Pick
 the USB entry. If the stick is not listed, turn off **Fast Boot** in the
 firmware setup.
 
-The stick boots with Secure Boot on or off, on UEFI or legacy BIOS: it starts
-through Fedora's signed shim and kernel.
+The stick starts with Secure Boot on or off, through Fedora's signed boot loader
+and kernel. Start it in UEFI mode.
 
 **"Verification failed: Security Violation"** instead of the menu means the
 computer did not read the stick correctly. Try another USB port on the computer
@@ -199,7 +175,8 @@ The menu has three entries:
 | **Install Rime OS (safe graphics …)** | The screen goes black after the menu. |
 | **Install Rime OS (troubleshoot …)** | The stick is not found. It drops to a debug shell. |
 
-The graphical installer appears after 30 to 60 seconds.
+The graphical installer appears after 30 to 60 seconds. From a slow stick it can
+take a few minutes, and the screen says so.
 
 ## The installer, page by page
 
@@ -210,30 +187,32 @@ apply: choosing a partition, disk encryption and Secure Boot.
 2. **Keyboard and time zone.** Pick the layout, its variant and your time zone,
    then type into the test field and check what comes out. The disk passphrase
    prompt uses this layout at every boot, before anything else has loaded.
-3. **Network.** Pick a Wi-Fi network and enter its password. School, university
-   and work networks also ask for a username. For a hidden network, type its
-   name into the hidden-network field. On Ethernet, the page says you are
-   connected. Do not skip this page: the download needs it, and the installer
-   copies the connection into the installed system.
-4. **Disk.** Choose where to install. The installer never offers the stick you
+3. **Network.** Pick a Wi-Fi network and enter its password, or skip the page.
+   The install itself needs no connection. The installer copies the connection
+   into the installed system, so you are online at the first start. School,
+   university and work networks also ask for a username.
+4. **Disk.** Choose where to install, and tick **Include gaming (Steam)** if you
+   want Steam and Gaming Mode with the system. You can add them later with
+   `sudo rime install steam` and then `sudo rime update`. Nothing in the list is
+   chosen for you. The installer never offers the stick you
    booted from. An empty list usually means the drive is in RAID or RST mode in
    the firmware; switch it to **AHCI** and rescan.
-5. **Use.** The whole disk, or the partition you prepared from Windows.
+5. **Use.** The whole disk, or a partition you prepared.
 6. **Account.** Choose a username: lowercase, starting with a letter or an
    underscore, no spaces. Set a password and a computer name.
    - **Encrypt this disk** (whole-disk installs only). LUKS2 over the whole
      system, ticked by default. You can say no. Use the eye icon to check the
      passphrase as you type it, because you will type it again at a boot prompt
      with one keyboard layout.
-   - **Secure Boot** (UEFI machines). Choose a one-time password to enrol Rime's
+   - **Secure Boot.** Choose a one-time password to enrol Rime's
      signing key, or skip. Enrol even if Secure Boot is off today, so you can
      turn it on later without reinstalling.
 7. **Confirm.** Every partition is listed as **ERASED**, **KEPT** or **SHARED**.
    Nothing has been written yet. Type `ERASE` to start. The confirmation is tied
    to the disk itself: the installer records each device's serial number, size
    and partition IDs on this page and checks them again before the first
-   write, so a different drive swapped in during the download cannot be erased
-   in its place.
+   write, so a different drive swapped in meanwhile cannot be erased in its
+   place.
 
 ### The recovery key
 
@@ -242,24 +221,44 @@ stays locked until you tick that you have written it down. The key opens the
 disk when the passphrase does not, including when the keyboard produces the
 wrong characters.
 
-**Installers from v2.0.0 to v3.2.2 also try to save a copy on the USB stick,
-without asking.** Anyone who has that file and your computer can unlock the disk.
-If you encrypted a disk with one of them:
+The installer does not keep a copy of the key. The last page offers to save it to
+a USB stick you choose, and writes it nowhere unless you ask. Anyone who has that
+stick can read the key and unlock the disk, so keep it away from the computer.
+
+### A stick from an old installer
+
+**Installers from v2.0.0 to v3.2.2 also tried to save a copy of the key on the
+USB stick, without asking.** If you encrypted a disk with one of them:
 
 1. Look on the stick's small EFI partition, labelled `RIMEEFI` or `APEXEFI`. A
    file manager may not show it by itself.
-2. The file is `rime-recovery-key-<computer name>.txt`, or
-   `apex-recovery-key-<computer name>.txt` from a v2 installer. Store the key
-   somewhere safe, away from the computer.
+2. The file is `rime-recovery-key-NAME.txt`, or `apex-recovery-key-NAME.txt` from
+   a v2 installer. NAME is the computer's name. Store the key somewhere safe, away
+   from the computer.
 3. Erase the whole stick, or at least delete the file. A deleted file can
    sometimes be recovered, so erasing the stick is safer.
 
-There may be no such file: the installer can fail to write it.
+There may be no such file: the installer could fail to write it.
 
 ### If the install fails
 
-The installer prints what failed and drops to a root shell. A photo of the
-screen is usually enough to diagnose it.
+The last page says what failed and shows the end of the log. A photo of it is
+usually enough to diagnose the problem. **Try again** starts over.
+
+If the installer itself stops before it has changed a disk, it starts again by
+itself, twice at most. After that, or if you close it, the screen says how far the
+install got and what you can type:
+
+- **Enter** opens the installer again. After a finished install it opens the last
+  page, with the recovery key if there is one.
+- **r**, then Enter, restarts the computer. Only after a finished install.
+- **c**, then Enter, gives a command line. `exit` goes back.
+
+What an unfinished install leaves behind can't be used. Open the installer and
+install again.
+
+If the installer keeps stopping, try another USB port on the computer itself, then
+another stick. To look closer:
 
 - Ctrl+Alt+F2 gives a login prompt: user `root`, password `rime`. That
   password belongs to the live installer only, never to the installed system.
@@ -273,14 +272,18 @@ photo or the log.
 
 ## First boot
 
-The install takes 10 to 25 minutes, depending on your connection. When it
-finishes, remove the stick and restart.
+Remove the stick and restart. An encrypted disk asks for its passphrase first.
+Then log in with the account you created.
+
+### Secure Boot
 
 If you set a Secure Boot password, a blue **MOK management** screen appears
 once. If it says *Press any key*, press one within 10 seconds. Choose **Enroll
 MOK**, **Continue**, **Yes**, type the password, then **Reboot**. The screen is
-there to confirm that a person is at the machine. Do it soon: after about five
-minutes the computer may restart by itself, without the key.
+there to confirm that a person is at the machine, and it always uses the US
+keyboard layout. Do it soon: after about five minutes the computer may restart by
+itself, without the key. If the screen comes again without **Enroll MOK**, choose
+**Continue boot**, not **Reset MOK**.
 
 If Secure Boot is on and the key is not enrolled, because you skipped it or
 missed that screen, the computer stops at **bad shim signature**: the kernel is
@@ -290,23 +293,21 @@ enrolled. You can still enrol it, without the password:
 1. Press a key twice to get the boot menu, and choose **Enrol the Rime OS Secure
    Boot key**.
 2. On the blue screen, press a key and choose **Enroll key from disk**.
-3. Open the EFI partition (`EFI-SYSTEM`, `RIME-ESP` or `RIMEESP`), then `EFI`,
-   `rime` and `rime-mok.der`.
+3. Open the EFI partition (`RIME-ESP`, or `EFI-SYSTEM` or `RIMEESP` on an older
+   install), then `EFI`, `rime` and `rime-mok.der`.
 4. Choose **Continue**, **Yes**, **Reboot**.
 
 Or turn Secure Boot off in the firmware settings.
-[Verify what you run](/docs/verify) says what Secure Boot does and does not
-cover on Rime.
 
-Log in with the account you created.
+[Verify what you run](/docs/verify) says what Secure Boot does and does not cover
+on Rime.
 
 ## Updates
 
-The installed machine starts on the exact build the installer was tested with.
-`sudo rime update` and a restart bring it to the newest image. The next
-`sudo rime update` moves it to the NixOS edition, if the machine can move. Every
-update, the first one included, is checked against its signature before it is
-installed. See [Updating](/docs/updating) and [The move to NixOS](/docs/nixos).
+The installed machine starts on the release the stick carries. Connect to the
+internet and run `sudo rime update` to get the newest one. Every release is
+checked against its signature before it is installed. See
+[Updating](/docs/updating).
 
 ## Installed from an APEX-OS ISO
 
@@ -314,7 +315,7 @@ Until 2026-09-28, Rime was APEX-OS, and the installers published before v3.0.0
 (APEX-OS v2.1.0, v2.0.0 and older) install an APEX-OS image. A machine
 installed from one of them says APEX until its first update, and its command is
 `apex`, not `rime`. That first update needs the steps below. Machines installed
-from the Rime installer skip all of this.
+from a Rime installer skip all of this.
 
 ### The first update
 
@@ -330,8 +331,7 @@ Machines installed from v2.0.0 are in the same position. A machine that ran
 release that trusts both names, and is not affected.
 
 **If the machine has nothing on it yet**, the simplest route is to reinstall
-from the Rime installer, which records the new image name and ships an update
-client that trusts the new signer.
+from the [Rime installer](/download).
 
 **Why not `apex update --allow-unverified`.** That would get past the check, but
 it runs the rest of the old client too, including its boot-migration step. On a
@@ -405,7 +405,8 @@ rime trust --gate
 ```
 
 It should report a verified signature, and from now on `sudo rime update` checks
-every image itself. See [Updating](/docs/updating).
+every image itself. The updates that follow also
+[move the machine to NixOS](/docs/nixos), if it can move.
 
 If anything is wrong after the restart, `sudo rime rollback` and a reboot take
 you back to the v2.1.0 image. See [Rollback](/docs/rollback).

@@ -41,7 +41,7 @@ function describe_built() {
   });
   t("download JSON-LD points at the published installer", () => {
     const sw = ld(read("download.html"))["@graph"].find((n: any) => n["@type"] === "SoftwareApplication");
-    expect(sw.downloadUrl).toMatch(/^https:\/\/github\.com\/AndreNijman\/rime-os\/releases\/download\/.+\.iso$/);
+    expect(sw.downloadUrl).toMatch(/^https:\/\/downloads\.rimeos\.com\/.+\.iso$/);
   });
   t("robots.txt lets the AI search bots in and repeats the one disallow in every group", () => {
     const r = read("robots.txt");

@@ -1,56 +1,52 @@
 ---
-// /download (spec §6.6, §16). Renders ONLY what content/downloads.json holds,
-// and that file is generated from the published GitHub release
-// (scripts/fetch-downloads.mjs), checksums cross-checked. Nothing here
-// advertises an installer, architecture or method CI did not publish.
+// /download (spec §6.6, §16). The installer comes from content/installer.json
+// and nowhere else; src/lib/installer.ts stops the build while it is incomplete.
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import CommandChip from "../components/CommandChip.astro";
 import { software, webPage } from "../lib/seo";
 import { SITE } from "../data/site";
 import downloads from "../../content/downloads.json";
+import { installer as iso, gb, stickGB } from "../lib/installer";
 import { hasDarkroom } from "../lib/darkroom";
 import RemoteDownload from "../components/RemoteDownload.astro";
-const cur = downloads.current, iso = cur.artifacts.find((a) => a.kind === "iso")!;
-// Present only when the release carries a verified Windows app.
-const win = cur.artifacts.find((a) => a.kind === "windows-installer");
-const prev = downloads.previous;
-const gb = (b: number) => (b / 1e9).toFixed(2) + " GB";
-const date = new Date(cur.publishedAt).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric", timeZone: "Australia/Perth" });
-const shortName = cur.name.split(" — ")[0];
+const win = iso.windowsApp;
+const repo = downloads.repo.replace("https://github.com/", "");
+const date = new Date(iso.publishedAt).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric", timeZone: "Australia/Perth" });
+const summary = `Download the Rime installer (x86_64, ${gb(iso.bytes)}): the whole system on one USB stick, no connection needed. Requirements, checksum and install steps.`;
 const schema = [
-  webPage(`${SITE.url}/download`, "Download Rime", `Download the Rime network installer (${iso.arch}, ${gb(iso.bytes)}), check it, and install.`),
-  { ...software({ version: cur.tag, downloadUrl: iso.url, fileSize: iso.bytes, datePublished: cur.publishedAt, releaseNotes: cur.url }), "@id": `${SITE.url}/download#software` },
+  webPage(`${SITE.url}/download`, "Download Rime", summary),
+  { ...software({ version: iso.version, downloadUrl: iso.url, fileSize: iso.bytes, datePublished: iso.publishedAt, releaseNotes: iso.notesUrl ?? undefined }), "@id": `${SITE.url}/download#software` },
 ];
 ---
-<Base title="Download" schema={schema} description={`Download the Rime network installer (${iso.arch}, ${gb(iso.bytes)}), check it, and install.`}>
+<Base title="Download" schema={schema} description={summary}>
   <header class="page-hero">
     <h1>Get Rime.</h1>
-    <p class="lead">A network installer for 64-bit PCs. It downloads the signed system while it installs. After that, <code>sudo rime update</code> takes each new release, checked against its signature first.</p>
+    <p class="lead">One USB stick with the whole system on it, for 64-bit PCs. It installs without a connection. After that, <code>sudo rime update</code> takes each new release, checked against its signature first.</p>
   </header>
 
   <section class="container-wide dl-get" aria-label="Download the installer">
     <div class="dl-card">
       <div class="dl-main">
-        <p class="dl-kicker"><span class="caption">{shortName}, published {date}</span></p>
+        <p class="dl-kicker"><span class="caption">Rime installer {iso.version}, published {date}</span></p>
         <h2 class="dl-file mono">{iso.name}</h2>
         <dl class="dl-facts">
-          <div><dt>Architecture</dt><dd>{iso.arch}</dd></div>
+          <div><dt>Architecture</dt><dd>x86_64</dd></div>
           <div><dt>Size</dt><dd class="tnum">{gb(iso.bytes)} <span class="caption">({iso.bytes.toLocaleString("en-AU")} bytes)</span></dd></div>
-          <div><dt>Kind</dt><dd>Network installer (needs a connection)</dd></div>
+          <div><dt>Kind</dt><dd>Offline USB installer, with and without gaming</dd></div>
         </dl>
         <div class="dl-actions">
           <a class="btn btn-primary btn-lg" href={iso.url} data-download-start><Icon name="download" /> Download ISO</a>
-          <a class="btn btn-lg" href={iso.checksumUrl}>Checksum file</a>
+          {iso.checksumUrl && <a class="btn btn-lg" href={iso.checksumUrl}>Checksum file</a>}
         </div>
       </div>
       <div class="dl-sha">
         <p class="caption">SHA-256</p>
         <CommandChip cmd={iso.sha256} prompt="" label="SHA-256 copied" wrap />
-        <p class="caption">From GitHub's own record of the file, and it matches the published <code>.sha256</code>.</p>
+        <p class="caption">Compare it with your download before you write the stick. <a href="#verify">How</a></p>
       </div>
     </div>
-    <p class="caption measure">This installer is from {date}. It puts down Rime's image-based edition, which starts with Rime's older look. Run <code>sudo rime update</code> and restart to get the newest image, and the desktop shown on this site. The next <code>sudo rime update</code> moves the machine to the NixOS edition, which is where Rime continues. Image updates end on {SITE.imageEditionUntil}. <a href="/docs/nixos">The move to NixOS</a>.</p>
+    <p class="caption measure">Already running Rime? You don't need this. <code>sudo rime update</code> keeps an install current. On an older, image-based one, see <a href="/docs/nixos">Moving an older install</a>.</p>
   </section>
 
   <section class="container-wide section-tight" id="requirements" aria-labelledby="req-h">
@@ -58,17 +54,17 @@ const schema = [
       <div>
         <h2 id="req-h">Requirements</h2>
         <dl class="req-list">
-          <div><dt>Computer</dt><dd>A 64-bit PC with UEFI. Legacy BIOS can also boot the stick.</dd></div>
-          <div><dt>Disk</dt><dd>At least 12 GB (a 10 GB partition beside Windows). 50 GB recommended: Rime keeps the previous version for rollback, and the move to NixOS wants about 33 GB free on a new install.</dd></div>
-          <div><dt>Network</dt><dd>A connection during the install.</dd></div>
-          <div><dt>USB stick</dt><dd>One that holds {gb(iso.bytes)}. It is overwritten.</dd></div>
-          <div><dt>Secure Boot</dt><dd>Optional. The installer offers to enrol Rime's Secure Boot key; with Secure Boot on, the Rime kernel boots only after that key is enrolled. You can skip it and leave Secure Boot off.</dd></div>
+          <div><dt>Computer</dt><dd>A 64-bit PC with UEFI. A PC that can only start in legacy BIOS mode can't run Rime.</dd></div>
+          <div><dt>Disk</dt><dd>At least {iso.disk.plain} GB, or {iso.disk.gaming} GB with gaming. The installer refuses a smaller disk before it erases anything. That covers the system and room for one update beside it; your files, apps and games come on top.</dd></div>
+          <div><dt>Network</dt><dd>Not needed to install. You need one afterwards, for updates and apps.</dd></div>
+          <div><dt>USB stick</dt><dd>{stickGB} GB or larger. Everything on it is erased.</dd></div>
+          <div><dt>Secure Boot</dt><dd>Can stay on. The stick starts with it on, and the installer offers to enrol Rime's key, which you confirm once on a blue screen at the next start. Until the key is enrolled, Rime starts only with Secure Boot off. <a href="/docs/install#secure-boot">The steps</a></dd></div>
         </dl>
       </div>
       <div>
         <h2>Known hardware notes</h2>
         <ul class="hw">
-          <li>Wi-Fi networks with a captive portal (sign-in page) don't work in the installer. Use a normal network or Ethernet.</li>
+          <li>Wi-Fi networks with a captive portal (sign-in page) don't work in the installer. Skip the network there and connect after installing.</li>
           <li>USB Wi-Fi adapters that need out-of-tree drivers don't work in the installer.</li>
           <li>Tablets without a keyboard can't complete the account page.</li>
           <li>NVIDIA's driver is part of the system and signed with Rime's key, so it loads with Secure Boot on once that key is enrolled. It supports GTX 16 and RTX 20 cards and newer; older NVIDIA cards (GTX 750 to GTX 1080 Ti) get no driver, so a desktop with only such a card runs without graphics acceleration.</li>
@@ -80,61 +76,53 @@ const schema = [
 
   <section class="container-wide section-tight" id="verify" aria-labelledby="ver-h">
     <h2 id="ver-h">Check the download</h2>
-    <p class="muted measure">Put the ISO and its checksum file in one folder and run:</p>
-    <CommandChip cmd={`sha256sum -c ${iso.name}.sha256`} />
-    <p class="muted measure">It prints <code>{iso.name}: OK</code>. Or compare the file's SHA-256 with the one above by eye.</p>
-    {iso.provenance && (
+    <p class="muted measure">If the download was cut off, this carries on where it stopped:</p>
+    <CommandChip cmd={`curl -C - -O ${iso.url}`} />
+    <p class="muted measure">Then, in the folder you downloaded it to, on Linux:</p>
+    <CommandChip cmd={`echo "${iso.sha256}  ${iso.name}" | sha256sum -c`} wrap />
+    <p class="muted measure">It prints <code>{iso.name}: OK</code>. On Windows, run this in PowerShell and compare the result with the SHA-256 above:</p>
+    <CommandChip cmd={`Get-FileHash .\\${iso.name} -Algorithm SHA256`} prompt="" />
+    {iso.attested && (
       <>
-        <p class="muted measure">The checksum proves the file arrived whole, not who made it. GitHub signed a record of that: the ISO was built by <code>{iso.provenance.workflow}</code> on <code>{iso.provenance.ref.replace("refs/heads/", "")}</code>. With the GitHub CLI:</p>
-        <CommandChip cmd={`gh attestation verify ${iso.name} -R ${downloads.repo.replace("https://github.com/", "")}`} />
+        <p class="muted measure">The checksum proves the file arrived whole, not who made it. GitHub signed a record of that. With the GitHub CLI:</p>
+        <CommandChip cmd={`gh attestation verify ${iso.name} -R ${repo}`} />
       </>
     )}
-    <p class="muted measure">The system image the ISO downloads is signed too, and <code>rime update</code> checks the signature of every update. <a href="/docs/verify">How verification works</a></p>
+    <p class="muted measure">Before it touches a disk, the installer checks that the system on the stick is a signed Rime release. <code>rime update</code> makes the same check on every update. <a href="/docs/verify">How verification works</a></p>
   </section>
 
   <section class="container-wide section-tight" id="install" aria-labelledby="inst-h">
     <h2 id="inst-h">Install</h2>
     <ol class="steps steps--plain">
-      <li><strong>Write the ISO to a USB stick</strong> with a USB image writer. Everything on the stick is replaced.</li>
+      <li><strong>Write the ISO to a USB stick</strong> with an image writer, such as Rufus in DD mode, balenaEtcher or <code>dd</code>. Copying the file onto the stick is not enough, and everything on it is replaced.</li>
       <li><strong>Boot from the stick</strong> from your firmware's boot menu.</li>
-      <li><strong>Follow the installer.</strong> Keyboard and time zone come first. <strong>Pick the disk or partition yourself:</strong> in this version the first one in the list is already selected when the page opens, so check it before you continue. The disk you pick is erased only after you type ERASE for that exact disk. Whole-disk encryption is on by default; write down the recovery key it shows you. <strong>This version also tries to save that key on the USB stick</strong>, so <a href="/docs/install#the-recovery-key">remove it from the stick</a> afterwards.</li>
+      <li><strong>Follow the installer.</strong> Keyboard and time zone come first. On the disk page you can include gaming, which adds Steam and Gaming Mode. The disk you pick is erased only after you type ERASE for that exact disk. Whole-disk encryption is on by default; write down the recovery key, because the installer shows it once.</li>
       <li><strong>Reboot into Rime.</strong> Encrypted disks ask for the passphrase before anything else. Updates come with <code>sudo rime update</code>, which checks each release's signature first.</li>
     </ol>
     <p><a class="btn" href="/docs/install">Full install guide <Icon name="arrow-right" /></a></p>
-    <p class="caption measure">Installing beside Windows from a USB stick: shrink Windows yourself first, then choose the installer's option to install into an existing partition. The first partition in the list, usually one that belongs to Windows, is selected when that page opens. Select the space you made for Rime, and check the name on the last page before you type ERASE. Or skip the stick and use the Windows app below.</p>
+    <p class="caption measure">Keeping Windows? The simplest way is a second disk. Rime can share a disk with Windows only if it gets its own EFI system partition. <a href="/docs/install#keeping-windows">What that takes</a></p>
   </section>
 
   {win && (
     <section class="container-wide section-tight" id="windows" aria-labelledby="win-h">
       <h2 id="win-h">Install from Windows, without a USB stick</h2>
-      <p class="measure muted">The Rime installer for Windows puts Rime OS beside Windows on the same disk. It gives Rime its own boot partition, so Windows' boot files are never touched, and it starts Rime's installer once, at the next restart.</p>
+      <p class="measure muted">The Rime installer for Windows puts Rime beside Windows on the same disk. It gives Rime its own boot partition, so Windows' boot files are never touched, and it starts Rime's installer once, at the next restart.</p>
       <div class="dl-card">
         <div class="dl-main">
-          <p class="dl-kicker"><span class="chip">Windows 10 or 11</span><span class="caption">{shortName}</span></p>
+          <p class="dl-kicker"><span class="chip">Windows 10 or 11</span></p>
           <h3 class="dl-file mono">{win.name}</h3>
           <dl class="dl-facts">
             <div><dt>Size</dt><dd class="tnum">{(win.bytes / 1e6).toFixed(1)} MB</dd></div>
-            <div><dt>Needs</dt><dd>UEFI, administrator rights, internet</dd></div>
-            <div><dt>Installs</dt><dd>{iso.name}, checked against its SHA-256</dd></div>
+            <div><dt>Needs</dt><dd>UEFI and administrator rights</dd></div>
           </dl>
-          <div class="dl-actions">
-            <a class="btn btn-primary btn-lg" href={win.url}><Icon name="download" /> Download for Windows</a>
-            <a class="btn btn-lg" href={win.checksumUrl}>Checksum file</a>
-          </div>
+          <div class="dl-actions"><a class="btn btn-primary btn-lg" href={win.url}><Icon name="download" /> Download for Windows</a></div>
         </div>
         <div class="dl-sha">
           <p class="caption">SHA-256</p>
           <CommandChip cmd={win.sha256} prompt="" label="SHA-256 copied" wrap />
-          {win.provenance && <p class="caption">Built by <code>{win.provenance.workflow}</code>, attested by GitHub like the ISO.</p>}
         </div>
       </div>
-      <ol class="steps steps--plain">
-        <li><strong>Make room.</strong> Right-click Start, open Disk Management, right-click C: and choose Shrink Volume. Shrink it by at least 30,000 MB, or 50,000 MB to leave room for the move to NixOS. Leave the new space Unallocated, or as an empty partition.</li>
-        <li><strong>Run the installer</strong> and choose that space. It names the disk by model and serial number; check it is the one you meant.</li>
-        <li><strong>Restart.</strong> Rime's installer starts once, by itself. Choose your keyboard, connect to the internet, create your account and confirm.</li>
-        <li><strong>Afterwards</strong> the computer starts Rime. Windows is in Rime's boot menu, or, if Windows uses BitLocker or Device encryption, in your firmware's boot menu (usually F12, F11, F9 or Esc), so BitLocker never asks for its recovery key.</li>
-      </ol>
-      <p class="caption measure">Windows may warn that the app is from an unknown publisher: it is not code-signed yet. The SHA-256 above, and <code>gh attestation verify {win.name} -R {downloads.repo.replace("https://github.com/", "")}</code>, prove it is the file GitHub built. Changed your mind before restarting? Run it again and choose Remove the prepared setup.</p>
+      <p class="caption measure"><a href="/docs/install#from-windows-without-a-usb-stick">The steps</a></p>
     </section>
   )}
 
@@ -153,19 +141,10 @@ const schema = [
   )}
 
   <section class="container-wide section-tight" id="first-update" aria-labelledby="fu-h">
-    <h2 id="fu-h" class="h4">Installed from the APEX-OS installer?</h2>
-    <p class="caption measure">Machines installed from an APEX-OS ISO (v2.1.0 or older) run an APEX-OS image until their first update, and that first update needs one manual step, because the old update tool trusts only the old signer. Machines installed from this installer are not affected. <a href="/docs/install#the-first-update">The steps</a></p>
+    <h2 id="fu-h" class="h4">Installed from an old installer?</h2>
+    <p class="caption measure">A machine installed from a network installer (v3.0.0 to v3.2.2) runs the older, image-based system. Run <code>sudo rime update</code> and restart to get the newest image; the next <code>sudo rime update</code> <a href="/docs/nixos">moves it to NixOS</a>, if it can move. Image updates end on {SITE.imageEditionUntil}. A machine installed from an APEX-OS ISO (v2.1.0 or older) needs one manual step first, because its update tool trusts only the old signer. <a href="/docs/install#the-first-update">The steps</a></p>
+    <p class="caption measure">If you encrypted a disk with an installer from v2.0.0 to v3.2.2, that stick may hold a copy of your recovery key. <a href="/docs/install#a-stick-from-an-old-installer">Remove it</a></p>
   </section>
-
-  {prev && (
-    <section class="container-wide section-tight dl-prev" aria-labelledby="prev-h">
-      <h2 id="prev-h" class="h4">Previous installer</h2>
-      <p class="caption">For recovery only. <a href={prev.url}>{prev.name}</a>, published {new Date(prev.publishedAt).toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric", timeZone: "Australia/Perth" })}.</p>
-      {prev.artifacts.map((a) => (
-        <p class="caption mono prev-a"><a href={a.url}>{a.name}</a> · {a.bytes.toLocaleString("en-AU")} bytes · sha256 {a.sha256}</p>
-      ))}
-    </section>
-  )}
 </Base>
 
 <style>
@@ -199,6 +178,4 @@ const schema = [
   .hw { margin: 0; padding-left: 1.2em; display: grid; gap: 10px; }
   .measure { max-width: 76ch; margin-block: 12px; }
   #verify .cmd { max-width: 900px; }
-  .dl-prev { padding-bottom: var(--section-pad); }
-  .prev-a { overflow-wrap: anywhere; margin-top: 6px; }
 </style>

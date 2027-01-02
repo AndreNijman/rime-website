@@ -14,14 +14,13 @@ import RimeMark from "./RimeMark.astro";
 import Icon from "./Icon.astro";
 import { barGroup } from "../geometry/bar.mjs";
 import { NAV, sectionFor } from "../data/site";
-import downloads from "../../content/downloads.json";
+import { installer as iso } from "../lib/installer";
 import { latestRelease } from "../lib/releases";
 
 const path = Astro.url.pathname.replace(/\.html$/, "");
 const section = sectionFor(path);
 const latest = await latestRelease();
-const iso = downloads.current.artifacts.find((a) => a.kind === "iso")!;
-const win = downloads.current.artifacts.find((a) => a.kind === "windows-installer");
+const win = iso.windowsApp;
 const gb = (b: number) => (b / 1e9).toFixed(1).replace(/\.0$/, "") + " GB";
 const sizes = (["wide", "phone"] as const).map((size) => ({ size, g: barGroup(size) }));
 const LEFT = [["/shell", "Shell"], ["/system", "System"], ["/agents", "Agents"]];
@@ -112,13 +111,12 @@ const here = (href: string) => (path === href || path.startsWith(`${href}/`) ? "
         <button type="button" class="lens-close pour-close" data-close aria-label="Close"><Icon name="x" size={20} /></button>
       </div>
       <p class="pour-note">
-        The published installer is the <strong>{downloads.current.name.split(" — ")[0]}</strong> network installer.
-        It installs the signed system image and needs a connection while it runs.
+        The whole system on one USB stick. It installs without a connection.
       </p>
       <dl class="pour-facts">
         <div><dt>File</dt><dd class="mono">{iso.name}</dd></div>
         <div><dt>Size</dt><dd class="tnum">{gb(iso.bytes)}</dd></div>
-        <div><dt>Published</dt><dd class="tnum">{downloads.current.publishedAt.slice(0, 10)}</dd></div>
+        <div><dt>Published</dt><dd class="tnum">{iso.publishedAt.slice(0, 10)}</dd></div>
       </dl>
       <div class="pour-sha">
         <span class="caption">SHA-256</span>

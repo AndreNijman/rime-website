@@ -134,12 +134,12 @@ const osrc = (p: string) => `${SITE.repos.os}/blob/${SITE.pinned.os}/${p}`;
         </article>
         <article class="work-row">
           <h3>Development capsules</h3>
-          <p>Rootless containers for other distributions and toolchains, with GPU access when you ask for it. On the NixOS edition they need <code>sudo rime install podman</code> first.</p>
+          <p>Rootless containers for other distributions and toolchains, with GPU access when you ask for it. They need <code>sudo rime install podman</code> and <code>sudo rime update</code> first.</p>
           <CommandChip cmd="rime env create fedora" />
         </article>
         <article class="work-row">
           <h3>Gaming Mode</h3>
-          <p>Steam's big-screen interface in gamescope, on Rime's own build of the CachyOS kernel with the BORE scheduler and NTSYNC. Steam and gamescope install on demand; Gaming Mode appears at the login screen once they're there.</p>
+          <p>Steam's big-screen interface in gamescope, on Rime's own build of the CachyOS kernel with the BORE scheduler and NTSYNC. Steam and gamescope install on demand and arrive with the next <code>sudo rime update</code>; then Gaming Mode appears at the login screen.</p>
           <CommandChip cmd="sudo rime install steam gamescope mangohud gamemode" />
         </article>
         <article class="work-row">

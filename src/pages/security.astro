@@ -18,16 +18,16 @@ const identity = `${SITE.repos.os}/.github/workflows/build-image.yml@refs/heads/
     <div class="split-2">
       <div>
         <h2 id="sig-h" class="h2s">Signed releases</h2>
-        <p class="muted">Every release is signed in CI, keyless: the signature is tied to the GitHub Actions workflow that built it, not to a key someone holds. The two editions are built by two workflows, so they have two identities.</p>
+        <p class="muted">Every release is signed in CI, keyless: the signature is tied to the GitHub Actions workflow that built it, not to a key someone holds.</p>
       </div>
       <ul class="facts">
-        <li>NixOS edition: <code class="wrap">{nixIdentity}</code></li>
-        <li>Image-based edition: <code class="wrap">{identity}</code></li>
-        <li>Every image carries a signed SPDX software bill of materials, recorded in the public Rekor log.</li>
+        <li>Rime releases: <code class="wrap">{nixIdentity}</code></li>
+        <li>The older, image-based installs: <code class="wrap">{identity}</code></li>
+        <li>Every one of those older images carries a signed SPDX software bill of materials, recorded in the public Rekor log.</li>
         <li>During the rename, clients accept both the old <code>apex-os</code> and the new <code>rime-os</code> identity.</li>
       </ul>
     </div>
-    <p class="small muted">To check the image-based edition from any computer:</p>
+    <p class="small muted">To check the older image from any computer:</p>
     <CommandChip wrap cmd={`cosign verify ghcr.io/andrenijman/rime-os:rime --certificate-identity ${identity} --certificate-oidc-issuer https://token.actions.githubusercontent.com`} />
   </section>
 
@@ -35,12 +35,12 @@ const identity = `${SITE.repos.os}/.github/workflows/build-image.yml@refs/heads/
     <div class="split-2">
       <div>
         <h2 id="up-h" class="h2s">Checked before every update</h2>
-        <p class="muted"><code>rime update</code> verifies the release it is about to install: the signature, the certificate chain up to a Fulcio root pinned inside the system, and the signer's identity and issuer. On NixOS, every part it then downloads must match the hash in the signed release and carry the signature of Rime's or NixOS's build cache. Anything that fails or is missing is refused.</p>
+        <p class="muted"><code>rime update</code> verifies the release it is about to install: the signature, the certificate chain up to a Fulcio root pinned inside the system, and the signer's identity and issuer. Every part it then downloads must match the hash in the signed release and carry the signature of Rime's or NixOS's build cache. Anything that fails or is missing is refused.</p>
       </div>
       <div class="stack">
         <CommandChip cmd="rime trust --gate" />
         <Evidence links={[{ label: "docs/trust-enforcement.md", href: os("docs/trust-enforcement.md") }, { label: "docs/nixos/update-client.md", href: os("docs/nixos/update-client.md") }]}>
-          Not checked: the Rekor transparency log. On the image-based edition, bootc's own policy accepts any image, so a <code>bootc upgrade</code> run by hand skips Rime's check. Use <code>rime update</code>.
+          Not checked: the Rekor transparency log. On an older, image-based install, bootc's own policy accepts any image, so a <code>bootc upgrade</code> run by hand skips Rime's check. Use <code>rime update</code>.
         </Evidence>
       </div>
     </div>
@@ -80,7 +80,7 @@ const identity = `${SITE.repos.os}/.github/workflows/build-image.yml@refs/heads/
       </div>
       <ul class="facts">
         <li>The sandbox is meant for a cooperating but fallible agent, not a determined kernel attacker.</li>
-        <li>Ordinary terminals are never sandboxed. On the NixOS edition an administrator's own terminal uses <code>sudo</code> without typing a password, so any program you run there outside a session can too. Inside a session <code>sudo</code> never works.</li>
+        <li>Ordinary terminals are never sandboxed. An administrator's own terminal uses <code>sudo</code> without typing a password, so any program you run there outside a session can too. Inside a session <code>sudo</code> never works.</li>
         <li><a href="/agents">Agents</a> covers the sandbox, privilege requests and the credential broker in full.</li>
       </ul>
     </div>

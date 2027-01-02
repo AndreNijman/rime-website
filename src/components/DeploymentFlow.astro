@@ -2,7 +2,7 @@
 // Two systems, four moments (spec §5.3, §12 row 4): what is on disk as a Rime
 // machine updates, reboots and rolls back. Static and complete without
 // JavaScript. Commands are the real ones (rime-os rimed/rime/src/main.rs:
-// update, rollback), the same in both editions.
+// update, rollback).
 import CommandChip from "./CommandChip.astro";
 interface Props { from?: string; to?: string }
 const { from = "2026.09.28.3", to = "2026.09.28.4" } = Astro.props;
