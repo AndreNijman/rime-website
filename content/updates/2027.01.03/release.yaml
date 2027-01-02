@@ -1,0 +1,46 @@
+# Written by scripts/sync-releases.mjs from the published release and the pull
+# requests merged since 2027.01.02.6. Edit freely: the script never
+# touches a record that exists.
+schema: 1
+id: "2027.01.03"
+product: "rime"
+name: "Rime 2027.01.03"
+title: "An update brings its release notes with it"
+date: "2027-01-02T17:27:40Z"
+channels:
+  - "edge"
+editions:
+  - "nixos"
+maintenance: false
+summary: "2 changes, to the system and Rime Shell."
+predecessor: "2027.01.02.6"
+provenance:
+  osRevision: "9ad31f13254706dae112dd20b68cb5653dc67c58"
+  shellRevision: "5992e25ae3e83f206d89da102f06f32807bbaf43"
+  imageDigest: null
+  nixManifest: "sha256:d1f3bdaa67a435cbb2dc040f68fe190260d537490cc9bfcc69726a8bfac0e791"
+  build: null
+  iso: null
+  reissues: []
+highlights:
+  - "an-update-brings-its-release-notes-with-it"
+  - "what-s-in-an-update-opens-in-its-own-window-with"
+changes:
+  - id: "an-update-brings-its-release-notes-with-it"
+    area: "system"
+    kind: "new"
+    title: "An update brings its release notes with it"
+    summary: "An update now brings its release notes with it, so Rime can show what changed before you download it and without a network."
+    source:
+      - "https://github.com/AndreNijman/rime-os/pull/351"
+    breaking: false
+  - id: "what-s-in-an-update-opens-in-its-own-window-with"
+    area: "shell"
+    kind: "new"
+    title: "What's in an update opens in its own window, without a network"
+    summary: "What's in this update now opens in its own Rime window instead of the browser. The notes are already on your computer, so it opens straight away, even with no Wi-Fi."
+    source:
+      - "https://github.com/AndreNijman/rime-shell/pull/147"
+    breaking: false
+knownIssues: []
+rollback: null
